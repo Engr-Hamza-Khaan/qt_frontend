@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle, Tag, ChevronLeft } from 'lucide-react';
+import { CheckCircle, Tag, ChevronLeft, ImagePlus } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { storeApi } from '../api';
 import { formatCurrency } from '../../utils/formatters';
@@ -170,8 +170,8 @@ function CheckoutPage() {
               <p className="text-sm font-semibold text-white mb-3">Delivery Zone</p>
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { value: 'karachi', label: '🏙️ Karachi', sub: 'Standard delivery' },
-                  { value: 'out_of_city', label: '📦 Out of City', sub: 'Standard delivery' },
+                  { value: 'karachi', label: 'Karachi', sub: 'Standard delivery' },
+                  { value: 'out_of_city', label: 'Out of City', sub: 'Standard delivery' },
                 ].map(({ value, label, sub }) => (
                   <button
                     key={value}
@@ -200,28 +200,6 @@ function CheckoutPage() {
               <option>Cash on Delivery</option>
               <option>Bank Transfer</option>
             </select>
-            {paymentMethod === 'Bank Transfer' && (
-              <div className="mb-4 p-4 rounded-xl border border-neon-purple/30 bg-white/5 space-y-3">
-                {BANK_DETAILS.qrImage && (
-                  <img src={BANK_DETAILS.qrImage} alt="Bank transfer QR" className="w-full max-w-xs mx-auto rounded-lg" />
-                )}
-                <p className="text-xs font-bold text-white uppercase tracking-wider">Account Details</p>
-                <dl className="text-xs space-y-1.5">
-                  {[
-                    ['Account Title', BANK_DETAILS.accountTitle],
-                    ['IBAN Number', BANK_DETAILS.iban],
-                    ['Account Number', BANK_DETAILS.accountNumber],
-                    ['Bank', BANK_DETAILS.bank],
-                    ['Branch', BANK_DETAILS.branch],
-                  ].map(([k, v]) => (
-                    <div key={k} className="flex flex-wrap gap-x-2">
-                      <dt className="text-gray-400">{k}:</dt>
-                      <dd className="text-white font-medium break-all">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            )}
             <textarea className="store-input" rows={3} placeholder="Order notes (optional)" value={customerNotes} onChange={(e) => setCustomerNotes(e.target.value)} />
           </section>
         </div>
@@ -314,6 +292,39 @@ function CheckoutPage() {
               .
             </p>
           </div>
+
+          {paymentMethod === 'Bank Transfer' && (
+            <div className="mt-6 p-4 sm:p-5 store-glass-panel space-y-4">
+              <div className="flex items-center justify-center h-40 rounded-xl border border-dashed border-neon-purple/40 bg-white/5 overflow-hidden">
+                {BANK_DETAILS.qrImage ? (
+                  <img src={BANK_DETAILS.qrImage} alt="Bank transfer QR" className="h-full w-full object-contain" />
+                ) : (
+                  <div className="flex flex-col items-center gap-2 text-gray-500">
+                    <ImagePlus className="w-9 h-9" />
+                    <span className="text-xs">Insert image here</span>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <p className="text-xs font-bold text-white uppercase tracking-wider mb-2">Account Details</p>
+                <dl className="text-xs space-y-1.5">
+                  {[
+                    ['Account Title', BANK_DETAILS.accountTitle],
+                    ['IBAN Number', BANK_DETAILS.iban],
+                    ['Account Number', BANK_DETAILS.accountNumber],
+                    ['Bank', BANK_DETAILS.bank],
+                    ['Branch', BANK_DETAILS.branch],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex flex-wrap gap-x-2">
+                      <dt className="text-gray-400">{k}:</dt>
+                      <dd className="text-white font-medium break-all">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          )}
         </div>
       </form>
     </div>
