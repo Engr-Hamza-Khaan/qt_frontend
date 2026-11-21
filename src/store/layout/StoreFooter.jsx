@@ -59,14 +59,6 @@ function StoreFooter() {
                 alt="Quick Turn Logo"
                 className="h-10 w-auto object-contain drop-shadow-[0_0_12px_rgba(75,125,255,0.3)] group-hover:scale-105 transition-transform"
               />
-              <div className="flex flex-col justify-center">
-                <span className="font-outfit font-black text-xl text-white tracking-wider uppercase leading-none group-hover:text-blue-200 transition-colors">
-                  QUICK TURN
-                </span>
-                <span className="text-[10px] text-gray-300 tracking-wider font-medium leading-tight mt-0.5">
-                  Where Deals Turn Right.
-                </span>
-              </div>
             </Link>
             <p className="text-sm leading-relaxed mb-5 text-gray-300 max-w-sm">
               Consoles, Games, Accessories &amp; Gaming Merch.

@@ -75,14 +75,15 @@ function ProductCard({ product }) {
   return (
     <Link
       to={`/product/${product.id}`}
-      className="store-product-card group block"
+      className="store-game-card group"
     >
-      <div className="store-product-card__media--top">
+      <div className="store-game-card__media">
         {image ? (
           <img
             src={image}
             alt={product.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-fill block transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-500 text-sm bg-[#0a0f5c]">
@@ -126,7 +127,7 @@ function ProductCard({ product }) {
         )}
       </div>
 
-      <div className="store-product-card__body">
+      <div className="store-game-card__body">
         <h3 className="w-full text-center text-sm sm:text-base font-extrabold text-[#0a0f5c] leading-tight truncate font-display">
           {product.title}
         </h3>
