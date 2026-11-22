@@ -409,9 +409,7 @@ function StoreHeader({ embedded = false }) {
       const slot = slotRef.current;
       if (!slot) return;
       setPinned(slot.getBoundingClientRect().top <= 0);
-      if (headerRef.current && !slot.dataset.locked) {
-        setSlotHeight(headerRef.current.offsetHeight);
-      }
+      if (headerRef.current) setSlotHeight(headerRef.current.offsetHeight);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -438,7 +436,7 @@ function StoreHeader({ embedded = false }) {
               <img
                 src={qtLogo}
                 alt="Quick Turn Logo"
-                className="h-7 sm:h-8 md:h-9 w-auto object-contain drop-shadow-[0_0_12px_rgba(75,125,255,0.4)] group-hover:scale-105 transition-transform"
+                className="h-6 sm:h-7 md:h-8 w-auto object-contain drop-shadow-[0_0_12px_rgba(75,125,255,0.4)] group-hover:scale-105 transition-transform"
               />
               {/* <div className="flex flex-col justify-center">
                 <span className="font-outfit font-black text-sm sm:text-base md:text-lg text-white tracking-wider uppercase leading-none group-hover:text-blue-200 transition-colors">
@@ -450,7 +448,7 @@ function StoreHeader({ embedded = false }) {
               </div> */}
             </Link>
 
-            <div className="hidden xl:flex flex-1 justify-center min-w-0 pl-6 pr-2">
+            <div className="hidden xl:flex flex-1 justify-center min-w-0 pl-12 pr-2">
               <nav className="store-navbar w-fit px-3 py-1.5">
                 <div className="store-nav-items">
                   {storeNav.map((item) => (
