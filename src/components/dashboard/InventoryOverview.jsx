@@ -10,7 +10,7 @@ function InventoryOverview({ inventory = {}, cards = {} }) {
     { icon: Package, label: 'Total Stock Units', value: formatNumber(totalStock), color: 'text-blue-500' },
     { icon: TrendingUp, label: 'Products Sold', value: formatNumber(cards.totalProductsSold), color: 'text-emerald-500' },
     { icon: Clock, label: 'Pending Orders', value: formatNumber(cards.pendingOrders), color: 'text-amber-500' },
-    { icon: Package, label: 'Active SKUs', value: formatNumber(totalSkus), color: 'text-purple-500' },
+    { icon: Package, label: 'Active SKUs', value: formatNumber(totalSkus), color: 'text-[#60a5fa]' },
   ];
 
   return (

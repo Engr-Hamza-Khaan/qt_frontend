@@ -307,7 +307,7 @@
   }
 
   .store-filter-accordion--active {
-    @apply text-neon-purple font-medium;
+    @apply text-[#60a5fa] font-medium;
     background: rgba(176, 38, 255, 0.15);
   }
 
@@ -330,7 +330,7 @@
   }
 
   .store-filter-accordion--active .store-filter-accordion-chevron {
-    @apply text-neon-purple opacity-100;
+    @apply text-[#60a5fa] opacity-100;
   }
 
   .store-filter-accordion-chevron--open {
@@ -554,7 +554,7 @@
   }
 
   .hero-neon-text {
-    @apply text-neon-purple;
+    @apply text-[#60a5fa];
     text-shadow: 0 0 20px rgba(176, 38, 255, 0.65), 0 0 40px rgba(176, 38, 255, 0.35);
   }
 
@@ -744,7 +744,7 @@
   }
 
   .support-chat-sender {
-    @apply block text-[10px] font-bold text-neon-purple mb-0.5 uppercase tracking-wider;
+    @apply block text-[10px] font-bold text-[#60a5fa] mb-0.5 uppercase tracking-wider;
   }
 
   .support-chat-time {

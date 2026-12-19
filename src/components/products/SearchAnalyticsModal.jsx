@@ -105,7 +105,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
         {/* Header */}
         <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20">
+            <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] flex items-center justify-center border border-purple-500/20">
               <TrendingUp className="w-5 h-5" />
             </div>
             <div>
@@ -141,7 +141,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
             <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider">
               Unique Queries
             </span>
-            <p className="text-xl sm:text-2xl font-extrabold text-purple-600 dark:text-purple-400 mt-1">
+            <p className="text-xl sm:text-2xl font-extrabold text-[#60a5fa] dark:text-[#60a5fa] mt-1">
               {Number(analytics.uniqueQueries || 0).toLocaleString()}
             </p>
           </div>
@@ -187,7 +187,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
             onClick={() => setActiveTab('popular')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
               activeTab === 'popular'
-                ? 'border-purple-600 text-purple-600 dark:text-purple-400'
+                ? 'border-purple-600 text-[#60a5fa] dark:text-[#60a5fa]'
                 : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
             }`}
           >
@@ -213,7 +213,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-2">
           {loading ? (
             <div className="py-12 text-center text-slate-400 flex items-center justify-center gap-2">
-              <RefreshCw className="w-4 h-4 animate-spin text-purple-500" />
+              <RefreshCw className="w-4 h-4 animate-spin text-[#60a5fa]" />
               <span>Loading search statistics...</span>
             </div>
           ) : error ? (
@@ -235,7 +235,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
                       title={item.isPinned ? 'Unpin search term' : 'Pin search term to storefront'}
                       className={`p-1.5 rounded-lg border transition ${
                         item.isPinned
-                          ? 'bg-purple-500/20 text-purple-500 border-purple-500/40 shadow-sm'
+                          ? 'bg-purple-500/20 text-[#60a5fa] border-purple-500/40 shadow-sm'
                           : 'text-slate-400 hover:text-slate-600 border-slate-200 dark:border-slate-800'
                       }`}
                     >
@@ -248,7 +248,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
                           {item.term}
                         </span>
                         {item.isPinned && (
-                          <span className="px-1.5 py-0.2 bg-purple-500/15 text-purple-600 dark:text-purple-400 text-[10px] font-bold rounded-md border border-purple-500/30">
+                          <span className="px-1.5 py-0.2 bg-purple-500/15 text-[#60a5fa] dark:text-[#60a5fa] text-[10px] font-bold rounded-md border border-purple-500/30">
                             Featured Suggestion
                           </span>
                         )}

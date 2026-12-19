@@ -110,10 +110,10 @@ function CheckoutPage() {
   if (success) {
     return (
       <div className="max-w-lg mx-auto px-4 py-20 text-center">
-        <CheckCircle className="w-16 h-16 text-neon-purple mx-auto mb-4" />
+        <CheckCircle className="w-16 h-16 text-[#60a5fa] mx-auto mb-4" />
         <h1 className="store-page-title mb-2">Order Placed!</h1>
         <p className="store-muted mb-2">Thank you for your purchase.</p>
-        <p className="text-lg font-bold text-neon-purple mb-1">Order #{success.orderNumber}</p>
+        <p className="text-lg font-bold text-[#60a5fa] mb-1">Order #{success.orderNumber}</p>
         <p className="text-gray-400 mb-8">Total: {formatCurrency(success.totalAmount)}</p>
         <Link to="/shop" className="store-btn-primary">Continue Shopping</Link>
       </div>
@@ -127,7 +127,7 @@ function CheckoutPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-      <Link to="/cart" className="inline-flex items-center gap-1 text-sm store-muted hover:text-neon-purple mb-6 transition">
+      <Link to="/cart" className="inline-flex items-center gap-1 text-sm store-muted hover:text-[#60a5fa] mb-6 transition">
         <ChevronLeft className="w-4 h-4" /> Back to Cart
       </Link>
 
@@ -226,7 +226,7 @@ function CheckoutPage() {
                 <span className="text-white">{formatCurrency(subtotal)}</span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-sm text-neon-purple">
+                <div className="flex justify-between text-sm text-[#60a5fa]">
                   <span>Discount ({discount.code})</span>
                   <span>-{formatCurrency(discountAmount)}</span>
                 </div>
@@ -285,7 +285,7 @@ function CheckoutPage() {
                   e.preventDefault();
                   openTermsModal();
                 }}
-                className="text-neon-purple hover:underline"
+                className="text-[#60a5fa] hover:underline"
               >
                 Terms &amp; Conditions
               </button>

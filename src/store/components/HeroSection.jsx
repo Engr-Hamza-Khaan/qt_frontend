@@ -2,6 +2,171 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import StoreHeader from '../layout/StoreHeader';
+import { getMediaUrl } from '../utils';
+
+const DEFAULT_IMAGE_SLIDES = [
+  {
+    id: 'img-slide-1',
+    webImage: '/home_banner.png',
+    mobileImage: '/home_banner.png',
+    alt: 'Quickturn Gaming Banner',
+    link: '/shop',
+  },
+];
+
+function ImageBannerSlider({ imageSliderConfig = {} }) {
+  const slides = (Array.isArray(imageSliderConfig?.slides) && imageSliderConfig.slides.length > 0)
+    ? imageSliderConfig.slides
+    : DEFAULT_IMAGE_SLIDES;
+  const autoplayInterval = Math.max(2000, Number(imageSliderConfig?.autoplayInterval) || 5000);
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef(null);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    if (currentSlide >= slides.length) setCurrentSlide(0);
+  }, [slides.length, currentSlide]);
+
+  useEffect(() => {
+    if (isPaused || slides.length <= 1) return;
+    timerRef.current = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, autoplayInterval);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [isPaused, slides.length, autoplayInterval]);
+
+  const handlePrev = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  const handleNext = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diffX) > 40) {
+      if (diffX > 0) handleNext();
+      else handlePrev();
+    }
+    touchStartX.current = null;
+  };
+
+  const resolveSrc = (val) => {
+    if (!val) return '';
+    if (val.startsWith('http') || val.startsWith('data:')) return val;
+    if (val.startsWith('/uploads/')) return getMediaUrl(val);
+    return val;
+  };
+
+  return (
+    <section
+      className="relative bg-[#050c38] text-white overflow-hidden select-none"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      aria-roledescription="carousel"
+      aria-label="Homepage Image Banner Slider"
+    >
+      {/* Navigation Header placed cleanly above the banner image */}
+      <div className="relative z-50">
+        <StoreHeader embedded />
+      </div>
+
+      {/* Responsive Image Slider Frame: Mobile 1200x800 (3:2) | Web 1755x544 */}
+      <div className="relative w-full aspect-[1200/800] md:aspect-[1755/544] bg-[#050c38] overflow-hidden">
+        {slides.map((slide, idx) => {
+          const isActive = idx === currentSlide;
+          const webSrc = resolveSrc(slide.webImage || slide.mobileImage);
+          const mobileSrc = resolveSrc(slide.mobileImage || slide.webImage);
+          const isExternal = typeof slide.link === 'string' && /^https?:\/\//i.test(slide.link);
+
+          const media = (
+            <picture className="block w-full h-full">
+              {webSrc && <source media="(min-width: 768px)" srcSet={webSrc} />}
+              <img
+                src={mobileSrc || webSrc}
+                alt={slide.alt || `Banner Slide ${idx + 1}`}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                className="w-full h-full object-cover block"
+              />
+            </picture>
+          );
+
+          return (
+            <div
+              key={slide.id || idx}
+              className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
+                isActive ? 'opacity-100 z-20 pointer-events-auto' : 'opacity-0 z-10 pointer-events-none'
+              }`}
+              aria-hidden={!isActive}
+            >
+              {slide.link ? (
+                isExternal ? (
+                  <a href={slide.link} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
+                    {media}
+                  </a>
+                ) : (
+                  <Link to={slide.link} className="block w-full h-full">
+                    {media}
+                  </Link>
+                )
+              ) : (
+                media
+              )}
+            </div>
+          );
+        })}
+
+        {/* Prev / Next Arrows */}
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/45 hover:bg-black/70 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition shadow-xl"
+              aria-label="Previous slide"
+            >
+              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/45 hover:bg-black/70 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition shadow-xl"
+              aria-label="Next slide"
+            >
+              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+          </>
+        )}
+
+        {/* Dots */}
+        {slides.length > 1 && (
+          <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 shadow-xl">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setCurrentSlide(i)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === currentSlide
+                    ? 'w-7 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]'
+                    : 'w-2 bg-white/40 hover:bg-white/75'
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
 
 const DEFAULT_PLATFORMS = [
   {
@@ -98,9 +263,24 @@ const DEFAULT_SLIDES = [
 
 function HeroSection({ heroConfig = {} }) {
   const useStandardSlider = Boolean(heroConfig?.useStandardSlider);
+  const sliderType = heroConfig?.sliderConfig?.type || 'standard';
 
   // ==========================================
-  // 1. STANDARD SLIDER (CAROUSEL) MODE
+  // 1. STANDARD SLIDER (supports 'standard' or 'image' mode)
+  // ==========================================
+  if (useStandardSlider && sliderType === 'image') {
+    const imgConfig = {
+      ...(heroConfig?.imageSliderConfig || {}),
+      autoplayInterval:
+        heroConfig?.sliderConfig?.autoplayInterval ||
+        heroConfig?.imageSliderConfig?.autoplayInterval ||
+        5000,
+    };
+    return <ImageBannerSlider imageSliderConfig={imgConfig} />;
+  }
+
+  // ==========================================
+  // 1B. STANDARD SLIDER (TEXT + IMAGE CAROUSEL)
   // ==========================================
   if (useStandardSlider) {
     const sliderConfig = heroConfig?.sliderConfig || {};
@@ -480,7 +660,7 @@ function HeroSection({ heroConfig = {} }) {
                   <span
                     className={`block font-outfit sm:font-display font-black text-sm xs:text-base sm:text-2xl md:text-3xl lg:text-[2rem] tracking-wider uppercase transition-all duration-200 ${
                       isActive
-                        ? `${platform.activeColor || 'text-purple-600'} scale-105 drop-shadow-sm`
+                        ? `${platform.activeColor || 'text-[#60a5fa]'} scale-105 drop-shadow-sm`
                         : 'text-[#050c38] opacity-90 hover:opacity-100 hover:scale-[1.02]'
                     }`}
                   >

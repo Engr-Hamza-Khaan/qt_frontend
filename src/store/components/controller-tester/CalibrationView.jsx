@@ -141,9 +141,9 @@ export default function CalibrationView({
             <button
               type="button"
               onClick={handleCircularity}
-              className="w-full py-2.5 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 hover:border-purple-500/50 text-xs font-medium text-purple-200 transition-all flex items-center justify-center gap-2 active:scale-95 shadow-[0_0_15px_rgba(168,85,247,0.15)]"
+              className="w-full py-2.5 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 hover:border-purple-500/50 text-xs font-medium text-[#60a5fa] transition-all flex items-center justify-center gap-2 active:scale-95 shadow-[0_0_15px_rgba(168,85,247,0.15)]"
             >
-              <Compass className="w-4 h-4 text-purple-400" />
+              <Compass className="w-4 h-4 text-[#60a5fa]" />
               <span>Check Stick Circularity</span>
             </button>
 
@@ -153,11 +153,11 @@ export default function CalibrationView({
               onClick={handleVibrate}
               className={`w-full py-2.5 rounded-full border transition-all flex items-center justify-center gap-2 text-xs font-medium active:scale-95 ${
                 isVibrating
-                  ? 'border-purple-400 bg-purple-600/30 text-purple-200 shadow-[0_0_20px_rgba(168,85,247,0.7)] scale-[0.98]'
+                  ? 'border-purple-400 bg-purple-600/30 text-[#60a5fa] shadow-[0_0_20px_rgba(168,85,247,0.7)] scale-[0.98]'
                   : 'border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/30 text-gray-200'
               }`}
             >
-              <Vibrate className={`w-4 h-4 ${isVibrating ? 'animate-bounce text-purple-300' : ''}`} />
+              <Vibrate className={`w-4 h-4 ${isVibrating ? 'animate-bounce text-[#60a5fa]' : ''}`} />
               <span>Haptic Vibration</span>
             </button>
 

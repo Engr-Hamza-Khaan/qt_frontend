@@ -153,7 +153,7 @@ export default function PlayStationTouchpad({
         {/* Dynamic Status / Hardware Connection */}
         <div className="flex items-center gap-2">
           {isDualTouch ? (
-            <span className="bg-purple-500/20 text-purple-300 border border-purple-400/50 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide flex items-center gap-1 shadow-[0_0_10px_rgba(168,85,247,0.4)]">
+            <span className="bg-purple-500/20 text-[#60a5fa] border border-purple-400/50 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide flex items-center gap-1 shadow-[0_0_10px_rgba(168,85,247,0.4)]">
               <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping" />
               2 FINGERS
             </span>
@@ -338,7 +338,7 @@ export default function PlayStationTouchpad({
               </div>
             ))}
             {touchDistance !== null && (
-              <div className="pt-1 border-t border-white/10 flex items-center justify-between text-[10px] text-purple-300">
+              <div className="pt-1 border-t border-white/10 flex items-center justify-between text-[10px] text-[#60a5fa]">
                 <span>Multi-touch Spread:</span>
                 <span className="font-mono">{touchDistance}%</span>
               </div>

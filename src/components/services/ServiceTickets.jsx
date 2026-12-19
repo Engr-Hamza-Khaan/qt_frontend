@@ -32,6 +32,7 @@ function ServiceTickets() {
   const [ticketStatus, setTicketStatus] = useState('');
   const [ticketPriority, setTicketPriority] = useState('Normal');
   const [ticketCost, setTicketCost] = useState('');
+  const [ticketRepairingCost, setTicketRepairingCost] = useState('');
   const [ticketValuation, setTicketValuation] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -82,6 +83,7 @@ function ServiceTickets() {
   };
 
   useEffect(() => {
+    setStatusFilter('All');
     fetchData(activeTab);
   }, [activeTab]);
 
@@ -130,8 +132,13 @@ function ServiceTickets() {
     setTicketNotes(ticket.notes || '');
     setTicketPriority(ticket.priority || 'Normal');
     setTicketCost(ticket.estimatedCost !== undefined && ticket.estimatedCost !== null ? ticket.estimatedCost : '');
+    setTicketRepairingCost(ticket.repairingCost !== undefined && ticket.repairingCost !== null ? ticket.repairingCost : '');
     setTicketValuation(ticket.valuation !== undefined && ticket.valuation !== null ? ticket.valuation : '');
   };
+
+  const parsedEstimatedCost = ticketCost === '' ? 0 : parseFloat(ticketCost) || 0;
+  const parsedRepairingCost = ticketRepairingCost === '' ? 0 : parseFloat(ticketRepairingCost) || 0;
+  const computedProfit = parsedEstimatedCost - parsedRepairingCost;
 
   const handleUpdateTicket = async (e) => {
     e.preventDefault();
@@ -143,7 +150,9 @@ function ServiceTickets() {
           status: ticketStatus,
           notes: ticketNotes,
           priority: ticketPriority,
-          estimatedCost: ticketCost === '' ? 0 : parseFloat(ticketCost) || 0
+          estimatedCost: parsedEstimatedCost,
+          repairingCost: parsedRepairingCost,
+          profit: parseFloat(computedProfit.toFixed(2))
         });
       } else {
         res = await api.services.updateSell(selectedTicket.id, {
@@ -634,7 +643,7 @@ function ServiceTickets() {
                           {/* Photos */}
                           <td className="p-4 align-top text-center">
                             {hasPhotos ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-semibold">
+                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] text-xs font-semibold">
                                 <Camera className="w-3.5 h-3.5" />
                                 {rep.mediaUrls.length}
                               </span>
@@ -800,7 +809,7 @@ function ServiceTickets() {
                                 </span>
                               )}
                               {sell.storage && (
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-300">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-purple-50 dark:bg-purple-950/40 text-[#60a5fa] dark:text-[#60a5fa]">
                                   {sell.storage}
                                 </span>
                               )}
@@ -865,7 +874,7 @@ function ServiceTickets() {
                           {/* Photos */}
                           <td className="p-4 align-top text-center">
                             {hasPhotos ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-semibold">
+                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] text-xs font-semibold">
                                 <Camera className="w-3.5 h-3.5" />
                                 {sell.mediaUrls.length}
                               </span>
@@ -1479,6 +1488,38 @@ function ServiceTickets() {
                 )}
 
               </div>
+
+              {/* Repairing Cost & Auto-Calculated Profit (Repairs) */}
+              {activeTab === 'repairs' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase">Repairing Cost ($)</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      placeholder="0.00"
+                      value={ticketRepairingCost}
+                      onChange={(e) => setTicketRepairingCost(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none dark:text-white"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase">Profit ($)</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      readOnly
+                      value={computedProfit.toFixed(2)}
+                      title="Auto-calculated: Estimated Quote - Repairing Cost"
+                      className={`w-full px-3 py-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs sm:text-sm font-bold focus:outline-none cursor-not-allowed ${
+                        computedProfit >= 0
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* Technician Diagnostic Notes */}
               <div className="space-y-1">

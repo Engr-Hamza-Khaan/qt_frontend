@@ -18,11 +18,11 @@ const THEME_STYLES = {
   'neon-purple': {
     wrapper:
       'bg-slate-950/95 border border-purple-500/40 shadow-[0_0_50px_rgba(168,85,247,0.35)] text-white',
-    badge: 'bg-purple-500/20 text-purple-300 border border-purple-500/40',
+    badge: 'bg-purple-500/20 text-[#60a5fa] border border-purple-500/40',
     primaryBtn:
       'bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-[0_0_25px_rgba(168,85,247,0.5)]',
-    accent: 'text-purple-400',
-    codeBg: 'bg-purple-950/70 border-purple-500/40 text-purple-200',
+    accent: 'text-[#60a5fa]',
+    codeBg: 'bg-purple-950/70 border-purple-500/40 text-[#60a5fa]',
     progressBar: 'bg-gradient-to-r from-purple-500 to-fuchsia-500',
   },
   'cyber-flame': {

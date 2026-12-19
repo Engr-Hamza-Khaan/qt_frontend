@@ -25,9 +25,26 @@ import {
   Clock,
   Navigation,
   ArrowRight,
+  Upload,
 } from 'lucide-react';
 import { api } from '../../api/client';
+import { getMediaUrl } from '../../store/utils';
 import LoadingSpinner from '../ui/LoadingSpinner';
+
+const DEFAULT_IMAGE_SLIDER_SLIDES = [
+  {
+    id: 'img-slide-1',
+    webImage: '/home_banner.png',
+    mobileImage: '/home_banner.png',
+    alt: 'Quickturn Gaming Banner',
+    link: '/shop',
+  },
+];
+
+const DEFAULT_IMAGE_SLIDER_CONFIG = {
+  autoplayInterval: 5000,
+  slides: DEFAULT_IMAGE_SLIDER_SLIDES,
+};
 
 const DEFAULT_SLIDER_SLIDES = [
   {
@@ -142,6 +159,8 @@ const DEFAULT_LANDING_PAGE = {
       },
     ],
     useStandardSlider: false,
+    useImageSlider: false,
+    imageSliderConfig: DEFAULT_IMAGE_SLIDER_CONFIG,
     sliderConfig: DEFAULT_SLIDER_CONFIG,
   },
   trustBar: [
@@ -205,6 +224,7 @@ const TABS = [
 export default function LandingPageSettings() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingImageKey, setUploadingImageKey] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [activeTab, setActiveTab] = useState('order');
   const [form, setForm] = useState(DEFAULT_LANDING_PAGE);
@@ -225,6 +245,14 @@ export default function LandingPageSettings() {
             ...DEFAULT_LANDING_PAGE.hero,
             ...(res.data.hero || {}),
             useStandardSlider: Boolean(res.data.hero?.useStandardSlider),
+            useImageSlider: Boolean(res.data.hero?.useImageSlider),
+            imageSliderConfig: {
+              ...DEFAULT_IMAGE_SLIDER_CONFIG,
+              ...(res.data.hero?.imageSliderConfig || {}),
+              slides: (Array.isArray(res.data.hero?.imageSliderConfig?.slides) && res.data.hero.imageSliderConfig.slides.length > 0)
+                ? res.data.hero.imageSliderConfig.slides
+                : DEFAULT_IMAGE_SLIDER_CONFIG.slides,
+            },
             sliderConfig: {
               ...DEFAULT_SLIDER_CONFIG,
               ...(res.data.hero?.sliderConfig || {}),
@@ -282,13 +310,110 @@ export default function LandingPageSettings() {
 
   // Standard Slider Helpers
   const toggleStandardSlider = () => {
+    setForm((prev) => {
+      const nextVal = !prev.hero.useStandardSlider;
+      return {
+        ...prev,
+        hero: {
+          ...prev.hero,
+          useStandardSlider: nextVal,
+          ...(nextVal ? { useImageSlider: false } : {}),
+        },
+      };
+    });
+  };
+
+  // Image-Based Slider Helpers (Web: 1755x544 px, Mobile: 1200x800 px)
+  const toggleImageSlider = () => {
+    setForm((prev) => {
+      const nextVal = !prev.hero.useImageSlider;
+      return {
+        ...prev,
+        hero: {
+          ...prev.hero,
+          useImageSlider: nextVal,
+          ...(nextVal ? { useStandardSlider: false } : {}),
+        },
+      };
+    });
+  };
+
+  const updateImageSliderConfig = (field, value) => {
     setForm((prev) => ({
       ...prev,
       hero: {
         ...prev.hero,
-        useStandardSlider: !prev.hero.useStandardSlider,
+        imageSliderConfig: {
+          ...(prev.hero.imageSliderConfig || DEFAULT_IMAGE_SLIDER_CONFIG),
+          [field]: value,
+        },
       },
     }));
+  };
+
+  const updateImageSlide = (index, field, value) => {
+    const currentSlides = [...(form.hero.imageSliderConfig?.slides || DEFAULT_IMAGE_SLIDER_SLIDES)];
+    currentSlides[index] = {
+      ...currentSlides[index],
+      [field]: value,
+    };
+    updateImageSliderConfig('slides', currentSlides);
+  };
+
+  const addImageSlide = () => {
+    const currentSlides = [...(form.hero.imageSliderConfig?.slides || DEFAULT_IMAGE_SLIDER_SLIDES)];
+    updateImageSliderConfig('slides', [
+      ...currentSlides,
+      {
+        id: `img-slide-${Date.now()}`,
+        webImage: '',
+        mobileImage: '',
+        alt: '',
+        link: '/shop',
+      },
+    ]);
+  };
+
+  const removeImageSlide = (index) => {
+    const currentSlides = [...(form.hero.imageSliderConfig?.slides || DEFAULT_IMAGE_SLIDER_SLIDES)];
+    if (currentSlides.length <= 1) {
+      alert('At least one slide is required in the image slider.');
+      return;
+    }
+    updateImageSliderConfig('slides', currentSlides.filter((_, i) => i !== index));
+  };
+
+  const moveImageSlide = (index, direction) => {
+    const currentSlides = [...(form.hero.imageSliderConfig?.slides || DEFAULT_IMAGE_SLIDER_SLIDES)];
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= currentSlides.length) return;
+    const temp = currentSlides[index];
+    currentSlides[index] = currentSlides[targetIndex];
+    currentSlides[targetIndex] = temp;
+    updateImageSliderConfig('slides', currentSlides);
+  };
+
+  const handleImageSlideUpload = async (e, index, field) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const key = `${index}-${field}`;
+    setUploadingImageKey(key);
+    try {
+      const formData = new FormData();
+      formData.append('files', file);
+      const res = await api.services.uploadMedia(formData);
+      const uploadedUrl = res?.fileUrl || res?.fileUrls?.[0];
+      if (res?.success && uploadedUrl) {
+        updateImageSlide(index, field, uploadedUrl);
+      } else {
+        alert('Upload failed — no file URL returned.');
+      }
+    } catch (err) {
+      alert(err.message || 'Failed to upload image');
+    } finally {
+      setUploadingImageKey(null);
+      e.target.value = '';
+    }
   };
 
   const updateSliderConfig = (field, value) => {
@@ -328,7 +453,7 @@ export default function LandingPageSettings() {
       secondaryBtnLink: '/shop',
       image: '/SLim.png',
       alt: 'Gaming Collection',
-      activeColor: 'text-purple-500',
+      activeColor: 'text-[#60a5fa]',
       glowColor: 'from-purple-600/45 via-purple-600/25 to-transparent',
       ambientGlow: 'bg-purple-600/35',
     };
@@ -544,7 +669,7 @@ export default function LandingPageSettings() {
                 Reorder sections using the Up/Down buttons or toggle visibility ON/OFF.
               </p>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-neon-purple border border-purple-200 dark:border-purple-800">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-900/30 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-200 dark:border-purple-800">
               {form.sectionsOrder.filter((s) => s.enabled).length} of {form.sectionsOrder.length} Active
             </span>
           </div>
@@ -830,6 +955,59 @@ export default function LandingPageSettings() {
 
             {/* Slider Behavior Controls Grid */}
             <div className="grid grid-cols-1 gap-4 pt-1">
+              {/* Slider Type Selector: Standard vs Image-Based */}
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 space-y-3">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                    Slider Type
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Choose which slider renders on the storefront when Standard Slider is enabled
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => updateSliderConfig('type', 'standard')}
+                    className={`p-3.5 rounded-xl border text-left transition ${
+                      (form.hero.sliderConfig?.type || 'standard') === 'standard'
+                        ? 'border-purple-500 bg-purple-500/10 text-slate-900 dark:text-white ring-1 ring-purple-500/40'
+                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider">Standard Slider</span>
+                      {(form.hero.sliderConfig?.type || 'standard') === 'standard' && (
+                        <Check className="w-4 h-4 text-[#60a5fa]" />
+                      )}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                      Text, badge, CTA buttons & console image carousel
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => updateSliderConfig('type', 'image')}
+                    className={`p-3.5 rounded-xl border text-left transition ${
+                      form.hero.sliderConfig?.type === 'image'
+                        ? 'border-blue-500 bg-blue-500/10 text-slate-900 dark:text-white ring-1 ring-blue-500/40'
+                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider">Image-Based Slider</span>
+                      {form.hero.sliderConfig?.type === 'image' && (
+                        <Check className="w-4 h-4 text-blue-500" />
+                      )}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                      Full-width banners (Web: 1755×544 px, Mobile: 1200×800 px)
+                    </p>
+                  </button>
+                </div>
+              </div>
+
               {/* Slide Duration / Interval */}
               <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -862,7 +1040,172 @@ export default function LandingPageSettings() {
             </div>
           </div>
 
-          {/* Slides Manager List Card */}
+          {/* Image-Based Slides Manager (shown when Slider Type === 'image') */}
+          {form.hero.sliderConfig?.type === 'image' ? (
+            <div className="glass-card p-5 sm:p-6 space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    Banner Slides ({(form.hero.imageSliderConfig?.slides || DEFAULT_IMAGE_SLIDER_SLIDES).length})
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Upload separate <strong>Web (1755 × 544 px)</strong> and <strong>Mobile (1200 × 800 px)</strong> banner images for each slide.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={addImageSlide}
+                  className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Add Slide</span>
+                </button>
+              </div>
+
+              <div className="space-y-5">
+                {(form.hero.imageSliderConfig?.slides || DEFAULT_IMAGE_SLIDER_SLIDES).map((slide, idx) => {
+                  const slidesList = form.hero.imageSliderConfig?.slides || DEFAULT_IMAGE_SLIDER_SLIDES;
+                  const webPreview = slide.webImage?.startsWith('/uploads/') ? getMediaUrl(slide.webImage) : slide.webImage;
+                  const mobilePreview = slide.mobileImage?.startsWith('/uploads/') ? getMediaUrl(slide.mobileImage) : slide.mobileImage;
+
+                  return (
+                    <div
+                      key={slide.id || idx}
+                      className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-4"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                          Slide #{idx + 1}
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => moveImageSlide(idx, -1)}
+                            disabled={idx === 0}
+                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40"
+                            title="Move Up"
+                          >
+                            <ArrowUp className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveImageSlide(idx, 1)}
+                            disabled={idx === slidesList.length - 1}
+                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40"
+                            title="Move Down"
+                          >
+                            <ArrowDown className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeImageSlide(idx)}
+                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                            title="Delete Slide"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        {/* Web Image (1755 x 544) */}
+                        <div className="lg:col-span-8 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                              Web Banner Image <span className="text-[11px] font-normal text-slate-500">(1755 × 544 px)</span>
+                            </label>
+                            <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer transition">
+                              <Upload className="w-3 h-3" />
+                              <span>{uploadingImageKey === `${idx}-webImage` ? 'Uploading...' : 'Upload'}</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                disabled={uploadingImageKey !== null}
+                                onChange={(e) => handleImageSlideUpload(e, idx, 'webImage')}
+                              />
+                            </label>
+                          </div>
+                          <input
+                            type="text"
+                            value={slide.webImage || ''}
+                            onChange={(e) => updateImageSlide(idx, 'webImage', e.target.value)}
+                            placeholder="/uploads/... or https://..."
+                            className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 dark:text-white"
+                          />
+                          <div className="w-full aspect-[1755/544] rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex items-center justify-center">
+                            {webPreview ? (
+                              <img src={webPreview} alt={slide.alt || 'Web preview'} className="w-full h-full object-cover" />
+                            ) : (
+                              <span className="text-xs text-slate-400">Web Preview (1755 × 544 px)</span>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Mobile Image (1200 x 800) */}
+                        <div className="lg:col-span-4 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                              Mobile Banner <span className="text-[11px] font-normal text-slate-500">(1200 × 800 px)</span>
+                            </label>
+                            <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer transition">
+                              <Upload className="w-3 h-3" />
+                              <span>{uploadingImageKey === `${idx}-mobileImage` ? 'Uploading...' : 'Upload'}</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                disabled={uploadingImageKey !== null}
+                                onChange={(e) => handleImageSlideUpload(e, idx, 'mobileImage')}
+                              />
+                            </label>
+                          </div>
+                          <input
+                            type="text"
+                            value={slide.mobileImage || ''}
+                            onChange={(e) => updateImageSlide(idx, 'mobileImage', e.target.value)}
+                            placeholder="/uploads/... or https://..."
+                            className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 dark:text-white"
+                          />
+                          <div className="w-full aspect-[1200/800] rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex items-center justify-center">
+                            {mobilePreview ? (
+                              <img src={mobilePreview} alt={slide.alt || 'Mobile preview'} className="w-full h-full object-cover" />
+                            ) : (
+                              <span className="text-xs text-slate-400">Mobile Preview (1200 × 800 px)</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-bold text-slate-500 uppercase">Slide Link (Optional)</label>
+                          <input
+                            type="text"
+                            value={slide.link || ''}
+                            onChange={(e) => updateImageSlide(idx, 'link', e.target.value)}
+                            placeholder="/shop or https://..."
+                            className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 dark:text-white"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-bold text-slate-500 uppercase">Alt Text (Optional)</label>
+                          <input
+                            type="text"
+                            value={slide.alt || ''}
+                            onChange={(e) => updateImageSlide(idx, 'alt', e.target.value)}
+                            placeholder="e.g. PS5 Summer Sale Banner"
+                            className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 dark:text-white"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+          /* Slides Manager List Card */
           <div className="glass-card p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
               <div>
@@ -1131,7 +1474,7 @@ export default function LandingPageSettings() {
                               { label: 'PlayStation Blue', ambient: 'bg-[#0070d1]/35', active: 'text-[#0070d1]' },
                               { label: 'Xbox Green', ambient: 'bg-[#107c10]/30', active: 'text-[#107c10]' },
                               { label: 'Nintendo Red', ambient: 'bg-[#e60012]/35', active: 'text-[#e60012]' },
-                              { label: 'Cyberpunk Purple', ambient: 'bg-purple-600/35', active: 'text-purple-500' },
+                              { label: 'Cyberpunk Purple', ambient: 'bg-purple-600/35', active: 'text-[#60a5fa]' },
                               { label: 'Amber Gold', ambient: 'bg-amber-500/35', active: 'text-amber-400' },
                             ].map((preset) => (
                               <button
@@ -1159,6 +1502,7 @@ export default function LandingPageSettings() {
               })}
             </div>
           </div>
+          )}
         </div>
       )}
 
@@ -1252,7 +1596,7 @@ export default function LandingPageSettings() {
                         className="input-field dark:bg-slate-950 dark:border-slate-800 dark:text-white text-xs font-mono"
                       />
                       <p className="text-[11px] text-slate-400">
-                        Tip: You can use built-in images like <code className="text-purple-400">/Xbox Both.png</code>, <code className="text-purple-400">/SLim.png</code>, <code className="text-purple-400">/Nintendo PNG.png</code>, or any public web image URL.
+                        Tip: You can use built-in images like <code className="text-[#60a5fa]">/Xbox Both.png</code>, <code className="text-[#60a5fa]">/SLim.png</code>, <code className="text-[#60a5fa]">/Nintendo PNG.png</code>, or any public web image URL.
                       </p>
                     </div>
 

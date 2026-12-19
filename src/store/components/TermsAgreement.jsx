@@ -18,14 +18,14 @@ function TermsAgreement({ checked, onChange }) {
         required
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 rounded border-neon-purple/40 bg-transparent text-neon-purple focus:ring-neon-purple/30 shrink-0"
+        className="mt-0.5 rounded border-neon-purple/40 bg-transparent text-[#60a5fa] focus:ring-neon-purple/30 shrink-0"
       />
       <span>
         I have read and agree to the{' '}
         <button
           type="button"
           onClick={handleOpenTerms}
-          className="text-neon-purple hover:underline hover:text-purple-300 transition font-medium inline-block text-left"
+          className="text-[#60a5fa] hover:underline hover:text-[#60a5fa] transition font-medium inline-block text-left"
         >
           Terms &amp; Conditions
         </button>

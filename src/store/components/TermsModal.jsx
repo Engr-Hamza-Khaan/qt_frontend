@@ -217,12 +217,12 @@ export default function TermsModal() {
         <div className="relative z-10 p-4 sm:p-6 border-b border-neon-purple/20 bg-gradient-to-r from-purple-950/60 via-[#100824]/80 to-purple-950/60 flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-neon-purple shadow-lg shadow-purple-900/30 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-[#60a5fa] shadow-lg shadow-purple-900/30 shrink-0">
                 <ScrollText className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-neon-purple/25 text-neon-purple border border-neon-purple/40">
+                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-neon-purple/25 text-[#60a5fa] border border-neon-purple/40">
                     {termsData.bannerBadge || 'Quickturn Gaming Policies'}
                   </span>
                   <span className="text-xs text-gray-400">
@@ -335,7 +335,7 @@ export default function TermsModal() {
 
           {filteredSections.length === 0 ? (
             <div className="text-center py-12 px-4 rounded-xl border border-dashed border-neon-purple/20 text-gray-400">
-              <ScrollText className="w-8 h-8 mx-auto mb-2 text-neon-purple/50" />
+              <ScrollText className="w-8 h-8 mx-auto mb-2 text-[#60a5fa]/50" />
               <p className="font-semibold text-white">No matching policy sections found</p>
               <p className="text-xs text-gray-400 mt-1">
                 Try searching for a different keyword or clear the search filter.
@@ -343,7 +343,7 @@ export default function TermsModal() {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="mt-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-purple/20 text-neon-purple hover:bg-neon-purple/30 transition"
+                className="mt-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-purple/20 text-[#60a5fa] hover:bg-neon-purple/30 transition"
               >
                 Clear Search Filter
               </button>
@@ -371,7 +371,7 @@ export default function TermsModal() {
           {/* Support & Contact Details in Modal */}
           <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-br from-black/60 to-purple-950/30 border border-neon-purple/20 text-xs text-gray-400 space-y-3 mt-6">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-neon-purple" />
+              <ShieldCheck className="w-4 h-4 text-[#60a5fa]" />
               <h4 className="font-bold text-white text-sm font-display">
                 Questions or Policy Clarification?
               </h4>
@@ -383,9 +383,9 @@ export default function TermsModal() {
               {termsData.contactEmail && (
                 <a
                   href={`mailto:${termsData.contactEmail}`}
-                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-neon-purple/40 text-gray-300 hover:text-neon-purple transition"
+                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-neon-purple/40 text-gray-300 hover:text-[#60a5fa] transition"
                 >
-                  <Mail className="w-3.5 h-3.5 text-neon-purple shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                   <span className="truncate">{termsData.contactEmail}</span>
                 </a>
               )}
@@ -394,15 +394,15 @@ export default function TermsModal() {
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-neon-purple/40 text-gray-300 hover:text-neon-purple transition"
+                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-neon-purple/40 text-gray-300 hover:text-[#60a5fa] transition"
                 >
-                  <Phone className="w-3.5 h-3.5 text-neon-purple shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                   <span>{termsData.contactPhone || WHATSAPP_DISPLAY}</span>
                 </a>
               )}
               {termsData.contactAddress && (
                 <div className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 text-gray-300">
-                  <MapPin className="w-3.5 h-3.5 text-neon-purple shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                   <span className="truncate">{termsData.contactAddress}</span>
                 </div>
               )}

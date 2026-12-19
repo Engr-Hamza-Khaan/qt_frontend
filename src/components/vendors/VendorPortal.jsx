@@ -198,7 +198,7 @@ function VendorPortal() {
       {/* 30-DAY USED CONSOLE SELLING BANNER FOR VENDORS */}
       <div className="p-4 bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 dark:from-purple-950/30 dark:via-indigo-950/30 dark:to-blue-950/30 border border-purple-200/80 dark:border-purple-800/60 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-start gap-3">
-          <div className="p-2.5 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl text-purple-600 dark:text-purple-400 shrink-0 mt-0.5">
+          <div className="p-2.5 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl text-[#60a5fa] dark:text-[#60a5fa] shrink-0 mt-0.5">
             <Gamepad2 className="w-6 h-6" />
           </div>
           <div>
@@ -206,7 +206,7 @@ function VendorPortal() {
               <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                 Sell Used Consoles (30-Day Auto-Expiring Ads)
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-900/50 text-[#60a5fa] dark:text-[#60a5fa]">
                 New Feature
               </span>
             </div>

@@ -10,7 +10,7 @@ function CartPage() {
   if (items.length === 0) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-        <ShoppingBag className="w-16 h-16 mx-auto text-neon-purple/40 mb-4" />
+        <ShoppingBag className="w-16 h-16 mx-auto text-[#60a5fa]/40 mb-4" />
         <h1 className="store-page-title mb-2">Your cart is empty</h1>
         <p className="store-muted mb-6">Add some games or consoles to get started</p>
         <Link to="/shop" className="store-btn-primary">
@@ -49,12 +49,12 @@ function CartPage() {
                     </span>
                   )}
                   {item.bundle && (
-                    <span className="px-2 py-0.5 rounded-md font-medium text-[10px] text-purple-300 bg-purple-500/10 border border-purple-500/20">
-                      📦 {item.bundle}
+                    <span className="px-2 py-0.5 rounded-md font-medium text-[10px] text-[#60a5fa] bg-purple-500/10 border border-purple-500/20">
+                      {item.bundle}
                     </span>
                   )}
                 </div>
-                <p className="text-base sm:text-lg font-bold text-neon-purple mt-1.5 sm:mt-2">{formatCurrency(item.price)}</p>
+                <p className="text-base sm:text-lg font-bold text-[#60a5fa] mt-1.5 sm:mt-2">{formatCurrency(item.price)}</p>
               </div>
             </div>
             <div className="flex items-center justify-between sm:flex-col sm:items-end sm:justify-between gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">

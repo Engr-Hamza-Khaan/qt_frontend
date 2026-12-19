@@ -291,7 +291,7 @@ export default function PopupSettings() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
-            <Layers className="w-7 h-7 text-purple-500" />
+            <Layers className="w-7 h-7 text-[#60a5fa]" />
             Website Popup Management
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-sm">
@@ -354,7 +354,7 @@ export default function PopupSettings() {
           <div
             className={`w-12 h-12 rounded-2xl flex items-center justify-center font-bold transition-all ${
               form.active
-                ? 'bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/30'
+                ? 'bg-purple-500/20 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30'
                 : 'bg-slate-100 text-slate-400 dark:bg-slate-800 border border-slate-200 dark:border-slate-700'
             }`}
           >
@@ -405,7 +405,7 @@ export default function PopupSettings() {
               onClick={() => handleApplyTemplate(tmpl)}
               className="p-3.5 text-left rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 hover:border-purple-500/50 hover:shadow-lg transition-all group"
             >
-              <div className="font-bold text-xs text-slate-800 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 flex items-center justify-between">
+              <div className="font-bold text-xs text-slate-800 dark:text-white group-hover:text-[#60a5fa] dark:group-hover:text-[#60a5fa] flex items-center justify-between">
                 <span>{tmpl.name}</span>
                 <Sparkles className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
@@ -466,7 +466,7 @@ export default function PopupSettings() {
               }`}
             >
               <span>Leads</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-purple-500/20 text-purple-600 dark:text-purple-400 font-extrabold">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-purple-500/20 text-[#60a5fa] dark:text-[#60a5fa] font-extrabold">
                 {form.leads?.length || 0}
               </span>
             </button>
@@ -476,7 +476,7 @@ export default function PopupSettings() {
           {activeTab === 'appearance' && (
             <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl p-6 rounded-3xl border border-slate-200/50 dark:border-slate-800 shadow-xl space-y-5">
               <h3 className="font-bold text-sm text-slate-800 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                <Palette className="w-4 h-4 text-purple-500" />
+                <Palette className="w-4 h-4 text-[#60a5fa]" />
                 Popup Content & Styling
               </h3>
 
@@ -700,7 +700,7 @@ export default function PopupSettings() {
                     }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-xs text-slate-800 dark:text-white">
-                      <Clock className="w-4 h-4 text-purple-500" />
+                      <Clock className="w-4 h-4 text-[#60a5fa]" />
                       Timed Delay (Recommended)
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1">
@@ -766,7 +766,7 @@ export default function PopupSettings() {
                 <div className="p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
                     <span className="text-slate-700 dark:text-slate-300">Delay Time Before Showing:</span>
-                    <span className="text-purple-600 dark:text-purple-400 font-extrabold">{form.delaySeconds} seconds</span>
+                    <span className="text-[#60a5fa] dark:text-[#60a5fa] font-extrabold">{form.delaySeconds} seconds</span>
                   </div>
                   <input
                     type="range"
@@ -895,7 +895,7 @@ export default function PopupSettings() {
                     }`}
                   >
                     <div className="font-bold text-xs text-slate-800 dark:text-white flex items-center gap-1.5">
-                      <Copy className="w-3.5 h-3.5 text-purple-500" />
+                      <Copy className="w-3.5 h-3.5 text-[#60a5fa]" />
                       Copy Code & Success
                     </div>
                     <p className="text-[10px] text-slate-400 mt-1">
@@ -1038,7 +1038,7 @@ export default function PopupSettings() {
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
                   <h3 className="font-bold text-sm text-slate-800 dark:text-white flex items-center gap-2">
-                    <Users className="w-4 h-4 text-purple-500" />
+                    <Users className="w-4 h-4 text-[#60a5fa]" />
                     Visitor Leads Collected Through Popup
                   </h3>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -1098,7 +1098,7 @@ export default function PopupSettings() {
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl p-4 rounded-3xl border border-slate-200/50 dark:border-slate-800 shadow-xl space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Eye className="w-4 h-4 text-purple-500" />
+                <Eye className="w-4 h-4 text-[#60a5fa]" />
                 <span className="font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">
                   Live Interactive Simulator
                 </span>
@@ -1111,7 +1111,7 @@ export default function PopupSettings() {
                   onClick={() => setPreviewDevice('desktop')}
                   className={`p-1.5 rounded-lg transition ${
                     previewDevice === 'desktop'
-                      ? 'bg-white dark:bg-slate-800 text-purple-600 shadow-sm'
+                      ? 'bg-white dark:bg-slate-800 text-[#60a5fa] shadow-sm'
                       : 'text-slate-400 hover:text-slate-600'
                   }`}
                   title="Desktop Preview"
@@ -1123,7 +1123,7 @@ export default function PopupSettings() {
                   onClick={() => setPreviewDevice('mobile')}
                   className={`p-1.5 rounded-lg transition ${
                     previewDevice === 'mobile'
-                      ? 'bg-white dark:bg-slate-800 text-purple-600 shadow-sm'
+                      ? 'bg-white dark:bg-slate-800 text-[#60a5fa] shadow-sm'
                       : 'text-slate-400 hover:text-slate-600'
                   }`}
                   title="Mobile View"
@@ -1165,7 +1165,7 @@ export default function PopupSettings() {
               <button
                 type="button"
                 onClick={() => setPreviewKey((k) => k + 1)}
-                className="text-[11px] text-purple-600 dark:text-purple-400 font-bold hover:underline"
+                className="text-[11px] text-[#60a5fa] dark:text-[#60a5fa] font-bold hover:underline"
               >
                 Reset / Restart Preview
               </button>

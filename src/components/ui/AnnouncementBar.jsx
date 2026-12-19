@@ -16,8 +16,8 @@ const ICON_MAP = {
 const PRESET_STYLES = {
   'neon-purple': {
     wrapper: 'bg-gradient-to-r from-purple-950 via-[#7c16c9] to-purple-950 border-b border-neon-purple/40 text-white shadow-[0_4px_25px_rgba(176,38,255,0.3)]',
-    badge: 'bg-white/15 text-purple-200 border border-white/20',
-    btn: 'bg-white text-purple-950 hover:bg-purple-100 shadow-[0_0_15px_rgba(255,255,255,0.4)]',
+    badge: 'bg-white/15 text-[#60a5fa] border border-white/20',
+    btn: 'bg-white text-[#60a5fa] hover:bg-purple-100 shadow-[0_0_15px_rgba(255,255,255,0.4)]',
   },
   'cyber-flame': {
     wrapper: 'bg-gradient-to-r from-rose-950 via-red-600 to-amber-700 border-b border-rose-500/40 text-white shadow-[0_4px_25px_rgba(225,29,72,0.3)]',

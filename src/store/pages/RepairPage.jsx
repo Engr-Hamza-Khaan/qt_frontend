@@ -152,7 +152,7 @@ function RepairPage() {
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Ticket Reference</span>
-              <span className="font-mono text-lg font-bold text-neon-purple">{ticketRef}</span>
+              <span className="font-mono text-lg font-bold text-[#60a5fa]">{ticketRef}</span>
             </div>
             <button
               type="button"
@@ -185,7 +185,7 @@ function RepairPage() {
 
           <div className="p-3 bg-neon-purple/10 border border-neon-purple/20 rounded-xl text-xs text-slate-300">
             <span className="font-semibold text-white block mb-0.5">Next Steps:</span>
-            We will contact you at <span className="text-neon-purple font-medium">{successTicket.customerEmail}</span> with shipping instructions or drop-off time slot and diagnostic quote.
+            We will contact you at <span className="text-[#60a5fa] font-medium">{successTicket.customerEmail}</span> with shipping instructions or drop-off time slot and diagnostic quote.
           </div>
         </div>
 
@@ -225,7 +225,7 @@ function RepairPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
       <div className="flex items-center gap-3 mb-2">
-        <div className="p-2.5 rounded-2xl bg-neon-purple/20 border border-neon-purple/30 text-neon-purple">
+        <div className="p-2.5 rounded-2xl bg-neon-purple/20 border border-neon-purple/30 text-[#60a5fa]">
           <Wrench className="w-7 h-7" />
         </div>
         <div>
@@ -246,7 +246,7 @@ function RepairPage() {
         
         {/* Section 1: Customer Contact Information */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neon-purple border-b border-white/10 pb-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#60a5fa] border-b border-white/10 pb-2">
             <Cpu className="w-4 h-4" />
             <span>1. Customer & Contact Details</span>
           </div>
@@ -312,7 +312,7 @@ function RepairPage() {
 
         {/* Section 2: Hardware & Device Details */}
         <div className="space-y-4 pt-2">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neon-purple border-b border-white/10 pb-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#60a5fa] border-b border-white/10 pb-2">
             <Gamepad2 className="w-4 h-4" />
             <span>2. Device & Hardware Information</span>
           </div>
@@ -397,7 +397,7 @@ function RepairPage() {
 
         {/* Section 3: Defect & Issue Diagnostics */}
         <div className="space-y-4 pt-2">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neon-purple border-b border-white/10 pb-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#60a5fa] border-b border-white/10 pb-2">
             <Zap className="w-4 h-4" />
             <span>3. Issue Diagnostics & Symptoms</span>
           </div>
@@ -469,7 +469,7 @@ function RepairPage() {
                 onClick={() => fileInputRef.current?.click()}
                 className="px-4 py-2.5 rounded-xl border border-dashed border-white/20 hover:border-neon-purple/60 bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold flex items-center gap-2 transition"
               >
-                <Upload className="w-4 h-4 text-neon-purple" />
+                <Upload className="w-4 h-4 text-[#60a5fa]" />
                 Upload Photos / Damage Proof
               </button>
 

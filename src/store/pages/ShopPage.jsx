@@ -34,7 +34,7 @@ function UsedConsoleGrid({ ads, loading, hasFilters, onClear }) {
           <button
             type="button"
             onClick={onClear}
-            className="mt-4 px-4 py-2 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/30 text-neon-purple text-xs font-semibold transition"
+            className="mt-4 px-4 py-2 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/30 text-[#60a5fa] text-xs font-semibold transition"
           >
             Clear All Filters
           </button>
@@ -419,7 +419,7 @@ function ShopPage() {
               <button
                 type="button"
                 onClick={handleResetPrice}
-                className="px-3 py-1.5 rounded-xl bg-neon-purple/20 hover:bg-rose-500/20 text-neon-purple-light hover:text-rose-300 border border-neon-purple/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-[0_0_12px_rgba(176,38,255,0.15)]"
+                className="px-3 py-1.5 rounded-xl bg-neon-purple/20 hover:bg-rose-500/20 text-[#60a5fa] hover:text-rose-300 border border-neon-purple/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-[0_0_12px_rgba(176,38,255,0.15)]"
                 title="Remove price filter"
               >
                 <span>Price: {getPriceLabel()}</span>
@@ -448,7 +448,7 @@ function ShopPage() {
           className="lg:hidden flex items-center justify-between px-4 py-3 store-glass-panel text-sm font-medium text-white rounded-xl"
         >
           <span className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-neon-purple" /> Filters
+            <SlidersHorizontal className="w-4 h-4 text-[#60a5fa]" /> Filters
             {(hasActivePriceFilter || condition || featured || flashSale) && (
               <span className="w-2 h-2 rounded-full bg-neon-purple animate-pulse" />
             )}
@@ -476,7 +476,7 @@ function ShopPage() {
                 <button
                   type="button"
                   onClick={handleResetPrice}
-                  className="text-[11px] text-neon-purple hover:underline"
+                  className="text-[11px] text-[#60a5fa] hover:underline"
                 >
                   Reset
                 </button>
@@ -570,7 +570,7 @@ function ShopPage() {
                     type="checkbox"
                     checked={searchParams.get(key) === 'true'}
                     onChange={() => setFilter(key, searchParams.get(key) === 'true' ? '' : 'true')}
-                    className="rounded border-neon-purple/40 bg-transparent text-neon-purple focus:ring-neon-purple/30"
+                    className="rounded border-neon-purple/40 bg-transparent text-[#60a5fa] focus:ring-neon-purple/30"
                   />
                   <span>{label}</span>
                 </label>
@@ -598,7 +598,7 @@ function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setSearchParams(new URLSearchParams())}
-                    className="mt-4 px-4 py-2 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/30 text-neon-purple text-xs font-semibold transition"
+                    className="mt-4 px-4 py-2 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/30 text-[#60a5fa] text-xs font-semibold transition"
                   >
                     Clear All Filters
                   </button>

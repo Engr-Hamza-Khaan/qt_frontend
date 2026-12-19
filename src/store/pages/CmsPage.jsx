@@ -24,7 +24,7 @@ function CmsPage() {
   if (isTermsSlug) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-4 animate-fade-in">
-        <div className="w-16 h-16 rounded-2xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-neon-purple mx-auto shadow-lg shadow-purple-900/30">
+        <div className="w-16 h-16 rounded-2xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-[#60a5fa] mx-auto shadow-lg shadow-purple-900/30">
           <ScrollText className="w-8 h-8" />
         </div>
         <h1 className="text-2xl font-bold text-white font-display">Terms &amp; Conditions</h1>
@@ -64,7 +64,7 @@ function CmsPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
       <h1 className="store-page-title mb-8">{page.title}</h1>
       <div
-        className="cms-content text-gray-400 leading-relaxed space-y-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-neon-purple [&_a]:underline"
+        className="cms-content text-gray-400 leading-relaxed space-y-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-[#60a5fa] [&_a]:underline"
         dangerouslySetInnerHTML={{ __html: page.content || '' }}
       />
     </div>

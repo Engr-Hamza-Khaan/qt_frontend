@@ -821,15 +821,15 @@ export default function InvoiceList() {
 
           <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-purple-500">Collection Rate</p>
-              <h3 className="text-xl font-extrabold text-purple-600 dark:text-purple-400 mt-1">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#60a5fa]">Collection Rate</p>
+              <h3 className="text-xl font-extrabold text-[#60a5fa] dark:text-[#60a5fa] mt-1">
                 {summaryMeta.totalInvoiced > 0
                   ? `${Math.round((summaryMeta.totalPaid / summaryMeta.totalInvoiced) * 100)}%`
                   : '0%'}
               </h3>
               <p className="text-[11px] text-slate-400 mt-0.5">Paid vs Total Invoiced</p>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] flex items-center justify-center font-bold">
               <CreditCard className="w-6 h-6" />
             </div>
           </div>
@@ -1138,7 +1138,7 @@ export default function InvoiceList() {
               <div className="bg-slate-50 dark:bg-slate-950/40 p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800 space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-200/50 dark:border-slate-800 pb-2">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-purple-500" />
+                    <User className="w-4 h-4 text-[#60a5fa]" />
                     Customer Details (Bill To)
                   </h4>
 

@@ -480,8 +480,8 @@ export default function StickCalibrationModal({
                 <div className="flex items-center gap-2">
                   <canvas ref={rangeCanvasRRef} width={135} height={135} className="rounded-full shadow-inner" />
                   <div className="font-mono text-[11px] text-gray-400 min-w-[55px] text-left">
-                    <div>RX: <span className="text-purple-300 font-bold">{rx.toFixed(2)}</span></div>
-                    <div>RY: <span className="text-purple-300 font-bold">{ry.toFixed(2)}</span></div>
+                    <div>RX: <span className="text-[#60a5fa] font-bold">{rx.toFixed(2)}</span></div>
+                    <div>RY: <span className="text-[#60a5fa] font-bold">{ry.toFixed(2)}</span></div>
                   </div>
                 </div>
               </div>
@@ -572,8 +572,8 @@ export default function StickCalibrationModal({
               </div>
 
               {/* Sony Benchmark Info Alert matching dualshock-tools */}
-              <div className="bg-purple-950/40 border border-purple-500/30 rounded-xl p-3 text-xs text-purple-200/90 leading-relaxed">
-                <div className="font-bold text-purple-300 flex items-center gap-1.5 mb-1">
+              <div className="bg-purple-950/40 border border-purple-500/30 rounded-xl p-3 text-xs text-[#60a5fa]/90 leading-relaxed">
+                <div className="font-bold text-[#60a5fa] flex items-center gap-1.5 mb-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Average circularity error: Aim for 7–9%</span>
                 </div>
@@ -608,7 +608,7 @@ export default function StickCalibrationModal({
 
                 <div className="bg-white/5 border border-white/10 rounded-xl p-2.5 text-center">
                   <div className="text-[10px] text-gray-400 uppercase font-semibold">Max Error</div>
-                  <div className="text-base font-black font-mono text-purple-300 mt-0.5">
+                  <div className="text-base font-black font-mono text-[#60a5fa] mt-0.5">
                     {circStats.maxError}%
                   </div>
                   <div className="text-[9px] text-gray-500 mt-0.5">Peak deviation</div>

@@ -26,7 +26,7 @@ function StatsGrid({ cards = {} }) {
       icon: ShoppingCart,
       color: 'from-purple-500 to-pink-600',
       bgColor: 'bg-purple-50 dark:bg-purple-900/20',
-      textColor: 'text-purple-600 dark:text-purple-400',
+      textColor: 'text-[#60a5fa] dark:text-[#60a5fa]',
     },
     {
       title: 'Returned Orders',

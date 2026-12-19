@@ -550,7 +550,7 @@ function OrderList() {
                     Order Details: <span className="text-blue-600 dark:text-blue-400">{selectedOrder.orderNumber}</span>
                   </h3>
                   {isEditingOrder && (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/30">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-purple-500/20 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30">
                       EDIT MODE ACTIVE
                     </span>
                   )}
@@ -784,7 +784,7 @@ function OrderList() {
                   {/* Billing Address */}
                   <div className="bg-slate-50 dark:bg-slate-950/40 p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800 space-y-3">
                     <h4 className="font-bold text-sm text-slate-800 dark:text-white border-b border-slate-200/50 dark:border-slate-800 pb-2 flex items-center gap-2">
-                      <CreditCard className="w-4 h-4 text-purple-500" />
+                      <CreditCard className="w-4 h-4 text-[#60a5fa]" />
                       Billing Address
                     </h4>
 
@@ -1064,7 +1064,7 @@ function OrderList() {
                     <div>
                       <h5 className="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">Customer Context</h5>
                       <div className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-start gap-2">
-                        <User className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                        <User className="w-4 h-4 text-[#60a5fa] mt-0.5 shrink-0" />
                         <div>
                           <p>{selectedOrder.customer?.name || 'Guest Checkout'}</p>
                           <p className="text-xs text-slate-400 mt-0.5">{selectedOrder.customer?.email}</p>

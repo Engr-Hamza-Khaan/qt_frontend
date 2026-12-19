@@ -950,9 +950,9 @@ function ProductList() {
             <button 
               type="button"
               onClick={() => setShowAnalyticsModal(true)}
-              className="flex items-center gap-2 px-3.5 py-2.5 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 rounded-xl transition-all font-semibold text-xs sm:text-sm border border-purple-200 dark:border-purple-800/60"
+              className="flex items-center gap-2 px-3.5 py-2.5 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:hover:bg-purple-900/60 text-[#60a5fa] dark:text-[#60a5fa] rounded-xl transition-all font-semibold text-xs sm:text-sm border border-purple-200 dark:border-purple-800/60"
             >
-              <TrendingUp className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+              <TrendingUp className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               <span>Search Analytics</span>
             </button>
 
@@ -1107,7 +1107,7 @@ function ProductList() {
                           <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                             <span className="text-[11px] text-slate-400">Model: {p.modelNumber || 'N/A'}</span>
                             {p.aliases && p.aliases.length > 0 && (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-300 rounded text-[10px] font-semibold border border-purple-200 dark:border-purple-800/40" title={`Aliases: ${p.aliases.join(', ')}`}>
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 bg-purple-50 dark:bg-purple-950/40 text-[#60a5fa] dark:text-[#60a5fa] rounded text-[10px] font-semibold border border-purple-200 dark:border-purple-800/40" title={`Aliases: ${p.aliases.join(', ')}`}>
                                 <Sparkles className="w-2.5 h-2.5" />
                                 {p.aliases.slice(0, 2).join(', ')}{p.aliases.length > 2 ? ` +${p.aliases.length - 2}` : ''}
                               </span>
@@ -1590,13 +1590,13 @@ function ProductList() {
                     {/* SEARCH DISCOVERY, ALIASES & KEYWORDS (Just ONE field per PDF annotation: "Just ak hi field ayegi Search Keywords for SEO") */}
                     <div className="bg-slate-50 dark:bg-slate-950/40 p-4 rounded-2xl border border-slate-200/50 dark:border-slate-800 space-y-3">
                       <div className="flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-purple-500" />
+                        <Sparkles className="w-4 h-4 text-[#60a5fa]" />
                         <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                           SEARCH DISCOVERY, ALIASES & KEYWORDS
                         </h4>
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Allow customers to instantly discover this product using abbreviations, nicknames, or common gaming terms (e.g. <strong className="text-purple-600 dark:text-purple-400">GTA 5</strong> for Grand Theft Auto V, <strong className="text-purple-600 dark:text-purple-400">RDR</strong> for Red Dead Redemption, or <strong className="text-purple-600 dark:text-purple-400">PS5</strong>).
+                        Allow customers to instantly discover this product using abbreviations, nicknames, or common gaming terms (e.g. <strong className="text-[#60a5fa] dark:text-[#60a5fa]">GTA 5</strong> for Grand Theft Auto V, <strong className="text-[#60a5fa] dark:text-[#60a5fa]">RDR</strong> for Red Dead Redemption, or <strong className="text-[#60a5fa] dark:text-[#60a5fa]">PS5</strong>).
                       </p>
 
                       <div className="space-y-1">
@@ -1605,7 +1605,7 @@ function ProductList() {
                             <KeyRound className="w-3.5 h-3.5 text-blue-500" />
                             Search Keywords
                           </span>
-                          <span className="text-[10px] text-purple-600 dark:text-purple-400 font-semibold">Highest Search Priority</span>
+                          <span className="text-[10px] text-[#60a5fa] dark:text-[#60a5fa] font-semibold">Highest Search Priority</span>
                         </label>
                         <input
                           type="text"
@@ -1954,23 +1954,23 @@ function ProductList() {
                     {/* 8. SEARCH DISCOVERY, ALIASES & KEYWORDS */}
                     <div className="bg-slate-50 dark:bg-slate-950/40 p-4 rounded-2xl border border-slate-200/50 dark:border-slate-800 space-y-3">
                       <div className="flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-purple-500" />
+                        <Sparkles className="w-4 h-4 text-[#60a5fa]" />
                         <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                           SEARCH DISCOVERY, ALIASES & KEYWORDS
                         </h4>
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Allow customers to instantly discover this product using abbreviations, nicknames, or common gaming terms (e.g. <strong className="text-purple-600 dark:text-purple-400">GTA 5</strong> for Grand Theft Auto V, <strong className="text-purple-600 dark:text-purple-400">RDR</strong> for Red Dead Redemption, or <strong className="text-purple-600 dark:text-purple-400">PS5</strong>).
+                        Allow customers to instantly discover this product using abbreviations, nicknames, or common gaming terms (e.g. <strong className="text-[#60a5fa] dark:text-[#60a5fa]">GTA 5</strong> for Grand Theft Auto V, <strong className="text-[#60a5fa] dark:text-[#60a5fa]">RDR</strong> for Red Dead Redemption, or <strong className="text-[#60a5fa] dark:text-[#60a5fa]">PS5</strong>).
                       </p>
 
                       <div className="space-y-3">
                         <div className="space-y-1">
                           <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
                             <span className="flex items-center gap-1">
-                              <Tag className="w-3.5 h-3.5 text-purple-500" />
+                              <Tag className="w-3.5 h-3.5 text-[#60a5fa]" />
                               Aliases & Alternative Names (comma-separated)
                             </span>
-                            <span className="text-[10px] text-purple-600 dark:text-purple-400 font-normal">Highest Search Priority</span>
+                            <span className="text-[10px] text-[#60a5fa] dark:text-[#60a5fa] font-normal">Highest Search Priority</span>
                           </label>
                           <input
                             type="text"
@@ -2719,10 +2719,10 @@ function ProductList() {
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                        <KeyRound className="w-3 h-3 text-purple-500" />
+                        <KeyRound className="w-3 h-3 text-[#60a5fa]" />
                         Search Keywords
                       </label>
-                      <span className="text-[9px] text-purple-600 dark:text-purple-400 font-semibold">Highest Search Priority</span>
+                      <span className="text-[9px] text-[#60a5fa] dark:text-[#60a5fa] font-semibold">Highest Search Priority</span>
                     </div>
                     <input 
                       type="text" 
@@ -2844,27 +2844,27 @@ function ProductList() {
                                   <div className="flex flex-wrap gap-1 items-center">
                                     {v.storage && (
                                       <span className="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px] font-medium">
-                                        💾 {v.storage}
+                                        {v.storage}
                                       </span>
                                     )}
                                     {v.color && (
                                       <span className="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px] font-medium">
-                                        🎨 {v.color}
+                                        {v.color}
                                       </span>
                                     )}
                                     {v.edition && (
                                       <span className="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[10px] font-medium">
-                                        ⭐ {v.edition}
+                                        {v.edition}
                                       </span>
                                     )}
                                     {v.bundle && (
-                                      <span className="px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-[10px] font-medium">
-                                        📦 {v.bundle}
+                                      <span className="px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-[#60a5fa] dark:text-[#60a5fa] text-[10px] font-medium">
+                                        {v.bundle}
                                       </span>
                                     )}
                                     {v.region && (
                                       <span className="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px] font-medium">
-                                        🌐 {v.region}
+                                        {v.region}
                                       </span>
                                     )}
                                     {!v.storage && !v.color && !v.edition && !v.bundle && !v.region && (

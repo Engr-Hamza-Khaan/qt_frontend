@@ -214,7 +214,7 @@ function SellPage() {
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Ad Reference Code</span>
-              <span className="font-mono text-lg font-bold text-neon-purple">{adRef}</span>
+              <span className="font-mono text-lg font-bold text-[#60a5fa]">{adRef}</span>
             </div>
             {successAd.id && (
               <button
@@ -298,7 +298,7 @@ function SellPage() {
       
       {/* Top Banner Header */}
       <div className="text-center max-w-2xl mx-auto mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neon-purple/10 border border-neon-purple/30 text-neon-purple text-xs font-bold tracking-wide uppercase mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neon-purple/10 border border-neon-purple/30 text-[#60a5fa] text-xs font-bold tracking-wide uppercase mb-3">
           <Gamepad2 className="w-4 h-4" /> Used Console Selling & Ads Marketplace
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
@@ -359,7 +359,7 @@ function SellPage() {
           
           {/* 30-Day Notice Banner */}
           <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-neon-purple/20 via-blue-500/10 to-transparent border border-neon-purple/30 flex items-start gap-3">
-            <Clock className="w-5 h-5 text-neon-purple shrink-0 mt-0.5" />
+            <Clock className="w-5 h-5 text-[#60a5fa] shrink-0 mt-0.5" />
             <div className="text-xs">
               <h4 className="font-bold text-white text-sm">30-Day Auto-Disable Ad Policy</h4>
               <p className="text-slate-300 mt-0.5 leading-relaxed">
@@ -380,7 +380,7 @@ function SellPage() {
             {/* SECTION 1: CONSOLE HARDWARE SPECS (ALL CONSOLE CATEGORY FIELDS) */}
             <div className="space-y-4">
               <div className="flex items-center gap-2 border-b border-white/10 pb-2">
-                <Gamepad2 className="w-4 h-4 text-neon-purple" />
+                <Gamepad2 className="w-4 h-4 text-[#60a5fa]" />
                 <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Console Category Specifications
                 </h3>
@@ -604,7 +604,7 @@ function SellPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                    <Tag className="w-3.5 h-3.5 text-purple-400" />
+                    <Tag className="w-3.5 h-3.5 text-[#60a5fa]" />
                     Keywords (comma-separated)
                   </label>
                   <input
@@ -633,7 +633,7 @@ function SellPage() {
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
                 <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <ImageIcon className="w-4 h-4 text-neon-purple" />
+                  <ImageIcon className="w-4 h-4 text-[#60a5fa]" />
                   Console Photos (Up to 5 images)
                 </span>
                 <span className="text-[11px] text-slate-400 font-mono">
@@ -681,7 +681,7 @@ function SellPage() {
             {/* SECTION 3: SELLER CONTACT DETAILS */}
             <div className="space-y-4 pt-2">
               <div className="flex items-center gap-2 border-b border-white/10 pb-2">
-                <Phone className="w-4 h-4 text-neon-purple" />
+                <Phone className="w-4 h-4 text-[#60a5fa]" />
                 <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Seller Contact Information
                 </h3>
@@ -893,7 +893,7 @@ function SellPage() {
                     <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[11px] font-bold text-neon-purple uppercase tracking-wider">
+                          <span className="text-[11px] font-bold text-[#60a5fa] uppercase tracking-wider">
                             {ad.brand} {ad.variant ? `• ${ad.variant}` : ''}
                           </span>
                           {ad.city && (
@@ -903,7 +903,7 @@ function SellPage() {
                           )}
                         </div>
 
-                        <h3 className="font-bold text-white text-base line-clamp-1 group-hover:text-neon-purple transition">
+                        <h3 className="font-bold text-white text-base line-clamp-1 group-hover:text-[#60a5fa] transition">
                           {ad.productName}
                         </h3>
 
@@ -915,22 +915,22 @@ function SellPage() {
                         <div className="flex flex-wrap gap-1.5 mt-3">
                           {ad.storage && (
                             <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">
-                              💾 {ad.storage}
+                              {ad.storage}
                             </span>
                           )}
                           {ad.condition && (
                             <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">
-                              ✨ {ad.condition}
+                              {ad.condition}
                             </span>
                           )}
                           {ad.color && (
                             <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">
-                              🎨 {ad.color}
+                              {ad.color}
                             </span>
                           )}
                           {ad.sellerType === 'Vendor' && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/20 border border-purple-500/40 text-purple-300 font-bold flex items-center gap-1">
-                              🛡️ Supplier: {ad.vendorCompany || 'Verified'}
+                            <span className="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/20 border border-purple-500/40 text-[#60a5fa] font-bold flex items-center gap-1">
+                              Supplier: {ad.vendorCompany || 'Verified'}
                             </span>
                           )}
                         </div>

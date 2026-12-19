@@ -15,7 +15,7 @@ function CartDrawer() {
       <div className="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:right-0 sm:left-auto h-[min(85vh,100dvh)] sm:h-full w-full sm:max-w-md flex flex-col animate-slide-up-drawer sm:animate-slide-in store-glass-panel rounded-t-2xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-neon-purple/30">
         <div className="flex items-center justify-between p-5 border-b border-neon-purple/20">
           <h2 className="text-lg font-bold text-white flex items-center gap-2 font-display">
-            <ShoppingBag className="w-5 h-5 text-neon-purple" /> Cart ({itemCount})
+            <ShoppingBag className="w-5 h-5 text-[#60a5fa]" /> Cart ({itemCount})
           </h2>
           <button type="button" onClick={() => setIsOpen(false)} className="p-2 rounded-lg hover:bg-white/10 text-gray-300">
             <X className="w-5 h-5" />
@@ -55,12 +55,12 @@ function CartDrawer() {
                       </span>
                     )}
                     {item.bundle && (
-                      <span className="text-[10px] px-1.5 py-0.2 rounded font-medium text-purple-300 bg-purple-500/10">
-                        📦 {item.bundle}
+                      <span className="text-[10px] px-1.5 py-0.2 rounded font-medium text-[#60a5fa] bg-purple-500/10">
+                        {item.bundle}
                       </span>
                     )}
                   </p>
-                  <p className="text-sm font-bold text-neon-purple mt-1">{formatCurrency(item.price)}</p>
+                  <p className="text-sm font-bold text-[#60a5fa] mt-1">{formatCurrency(item.price)}</p>
                   <div className="flex items-center gap-2 mt-2">
                     <button
                       type="button"
@@ -107,7 +107,7 @@ function CartDrawer() {
             <Link
               to="/cart"
               onClick={() => setIsOpen(false)}
-              className="block w-full py-2.5 text-center text-sm text-gray-400 hover:text-neon-purple transition"
+              className="block w-full py-2.5 text-center text-sm text-gray-400 hover:text-[#60a5fa] transition"
             >
               View Full Cart
             </Link>

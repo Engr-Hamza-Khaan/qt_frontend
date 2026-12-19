@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { api } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
+import { isVendor } from '../../utils/roles';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
@@ -42,6 +43,7 @@ const EDITION_OPTIONS = [
 
 export default function VendorUsedConsoleAds() {
   const { user } = useAuth();
+  const isVendorUser = isVendor(user?.role);
   const fileInputRef = useRef(null);
 
   const [activeTab, setActiveTab] = useState('list'); // 'list' or 'create'
@@ -215,6 +217,10 @@ export default function VendorUsedConsoleAds() {
         res = await api.vendors.toggleUsedConsoleAd(adId);
       } else if (action === 'sold') {
         res = await api.vendors.markSoldUsedConsoleAd(adId);
+      } else if (action === 'approve') {
+        res = await api.vendors.updateUsedConsoleAd(adId, { action: 'approve' });
+      } else if (action === 'reject') {
+        res = await api.vendors.updateUsedConsoleAd(adId, { action: 'reject' });
       } else if (action === 'delete') {
         if (!confirm('Are you sure you want to permanently delete this console ad?')) {
           setActionLoadingId(null);
@@ -265,7 +271,7 @@ export default function VendorUsedConsoleAds() {
     // Active
     const days = ad.daysRemaining ?? 30;
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30">
         <Clock className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: '6s' }} />
         Active • {days} {days === 1 ? 'Day' : 'Days'} Left
       </span>
@@ -279,10 +285,10 @@ export default function VendorUsedConsoleAds() {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2.5">
-              <Gamepad2 className="w-7 h-7 text-purple-600 dark:text-purple-400" />
+              <Gamepad2 className="w-7 h-7 text-[#60a5fa] dark:text-[#60a5fa]" />
               Used Console Selling (30-Day Ads)
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-purple-100 dark:bg-purple-900/40 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-200 dark:border-purple-800">
               Supplier Portal
             </span>
           </div>
@@ -334,11 +340,11 @@ export default function VendorUsedConsoleAds() {
 
       {/* 30-DAY AUTO-EXPIRY POLICY BANNER */}
       <div className="p-4 bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 dark:from-purple-950/20 dark:via-indigo-950/20 dark:to-blue-950/20 border border-purple-200/80 dark:border-purple-800/60 rounded-2xl flex items-start gap-3 shadow-sm">
-        <div className="p-2 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl text-purple-600 dark:text-purple-400 shrink-0 mt-0.5">
+        <div className="p-2 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl text-[#60a5fa] dark:text-[#60a5fa] shrink-0 mt-0.5">
           <Clock className="w-5 h-5" />
         </div>
-        <div className="text-xs text-purple-900 dark:text-purple-200/90 leading-relaxed space-y-1">
-          <div className="font-bold text-purple-800 dark:text-purple-300 flex items-center gap-1.5 text-sm">
+        <div className="text-xs text-[#60a5fa] dark:text-[#60a5fa]/90 leading-relaxed space-y-1">
+          <div className="font-bold text-[#60a5fa] dark:text-[#60a5fa] flex items-center gap-1.5 text-sm">
             How 30-Day Used Console Ads Work for Suppliers
           </div>
           <p>
@@ -377,7 +383,7 @@ export default function VendorUsedConsoleAds() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: 'Total Ads', value: counts.total, color: 'text-slate-800 dark:text-white', bg: 'from-blue-500/10 to-indigo-500/10', border: 'border-blue-500/20' },
-          { label: 'Live on Store', value: counts.active, color: 'text-purple-600 dark:text-purple-400', bg: 'from-purple-500/10 to-pink-500/10', border: 'border-purple-500/20' },
+          { label: 'Live on Store', value: counts.active, color: 'text-[#60a5fa] dark:text-[#60a5fa]', bg: 'from-purple-500/10 to-pink-500/10', border: 'border-purple-500/20' },
           { label: 'Expired (Needs Renewal)', value: counts.expired, color: 'text-red-600 dark:text-red-400', bg: 'from-red-500/10 to-orange-500/10', border: 'border-red-500/20' },
           { label: 'Sold Consoles', value: counts.sold, color: 'text-emerald-600 dark:text-emerald-400', bg: 'from-emerald-500/10 to-teal-500/10', border: 'border-emerald-500/20' }
         ].map((stat, i) => (
@@ -406,7 +412,7 @@ export default function VendorUsedConsoleAds() {
             {/* PLATFORM & HARDWARE SPECIFICATIONS */}
             <div className="space-y-4">
               <h4 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                <Gamepad2 className="w-4 h-4 text-purple-500" />
+                <Gamepad2 className="w-4 h-4 text-[#60a5fa]" />
                 Console Hardware Classification
               </h4>
 
@@ -627,7 +633,7 @@ export default function VendorUsedConsoleAds() {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadingPhotos}
-                      className="w-24 h-24 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 flex flex-col items-center justify-center text-slate-400 hover:text-purple-500 transition text-xs font-medium gap-1"
+                      className="w-24 h-24 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 flex flex-col items-center justify-center text-slate-400 hover:text-[#60a5fa] transition text-xs font-medium gap-1"
                     >
                       {uploadingPhotos ? (
                         <RefreshCw className="w-5 h-5 animate-spin" />
@@ -719,7 +725,7 @@ export default function VendorUsedConsoleAds() {
             {/* SUBMIT BUTTON */}
             <div className="pt-6 border-t border-slate-200 dark:border-slate-700/60 flex items-center justify-between">
               <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-purple-500" />
+                <Clock className="w-4 h-4 text-[#60a5fa]" />
                 This ad will stay active for 30 days and will be tagged with your Verified Supplier account.
               </p>
 
@@ -814,7 +820,7 @@ export default function VendorUsedConsoleAds() {
                 {ads.length === 0 ? (
                   <tr>
                     <td colSpan="6" className="p-12 text-center text-slate-400">
-                      <Gamepad2 className="w-12 h-12 mx-auto mb-3 opacity-30 text-purple-500" />
+                      <Gamepad2 className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#60a5fa]" />
                       <p className="font-semibold text-slate-600 dark:text-slate-300">No Used Console Ads Found</p>
                       <p className="text-xs text-slate-400 mt-1">
                         {statusFilter !== 'All' ? `No ads matching status "${statusFilter}"` : 'You have not posted any used console ads yet.'}
@@ -843,7 +849,7 @@ export default function VendorUsedConsoleAds() {
                               {photo ? (
                                 <img src={photo} alt={ad.productName} className="w-full h-full object-cover" />
                               ) : (
-                                <Gamepad2 className="w-6 h-6 text-purple-500 opacity-60" />
+                                <Gamepad2 className="w-6 h-6 text-[#60a5fa] opacity-60" />
                               )}
                             </div>
                             <div className="min-w-0">
@@ -851,7 +857,7 @@ export default function VendorUsedConsoleAds() {
                                 {ad.productName || 'Used Console'}
                               </p>
                               <div className="flex items-center gap-1.5 mt-1">
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-100 dark:bg-purple-900/40 text-[#60a5fa] dark:text-[#60a5fa]">
                                   {ad.platform}
                                 </span>
                                 <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -925,7 +931,7 @@ export default function VendorUsedConsoleAds() {
                               onClick={() => handleAction(ad.id, 'extend')}
                               disabled={isBusy}
                               title="Extend ad duration by 30 days"
-                              className="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/60 transition flex items-center gap-1 border border-purple-200 dark:border-purple-800/60"
+                              className="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-50 dark:bg-purple-950/40 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-100 dark:hover:bg-purple-900/60 transition flex items-center gap-1 border border-purple-200 dark:border-purple-800/60"
                             >
                               <RefreshCw className={`w-3 h-3 ${isBusy ? 'animate-spin' : ''}`} />
                               +30 Days
@@ -993,7 +999,7 @@ export default function VendorUsedConsoleAds() {
           <div className="p-6 space-y-6">
             <div className="flex items-start justify-between">
               <div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30">
                   #AD-{selectedAd.id.slice(0, 8).toUpperCase()}
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-2">
@@ -1065,10 +1071,10 @@ export default function VendorUsedConsoleAds() {
             {/* ACCESSORIES */}
             {selectedAd.accessoriesIncluded && (
               <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40 text-xs">
-                <span className="font-bold text-purple-700 dark:text-purple-300 block mb-0.5">
+                <span className="font-bold text-[#60a5fa] dark:text-[#60a5fa] block mb-0.5">
                   Accessories Included:
                 </span>
-                <span className="text-purple-900 dark:text-purple-200">{selectedAd.accessoriesIncluded}</span>
+                <span className="text-[#60a5fa] dark:text-[#60a5fa]">{selectedAd.accessoriesIncluded}</span>
               </div>
             )}
 
@@ -1130,7 +1136,30 @@ export default function VendorUsedConsoleAds() {
                 Delete Ad
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap justify-end">
+                {!isVendorUser && selectedAd.status !== 'Approved' && (
+                  <button
+                    type="button"
+                    onClick={() => handleAction(selectedAd.id, 'approve')}
+                    disabled={actionLoadingId === selectedAd.id}
+                    className="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Approve & Publish
+                  </button>
+                )}
+
+                {!isVendorUser && selectedAd.status !== 'Rejected' && (
+                  <button
+                    type="button"
+                    onClick={() => handleAction(selectedAd.id, 'reject')}
+                    disabled={actionLoadingId === selectedAd.id}
+                    className="px-4 py-2 text-xs font-bold rounded-xl bg-amber-500 text-white hover:bg-amber-600 transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                  >
+                    Reject
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={() => handleAction(selectedAd.id, 'extend')}

@@ -236,7 +236,7 @@ export default function AnnouncementBarSettings() {
       <div className="glass-card overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-200/50 dark:border-slate-700/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-800/30">
           <div className="flex items-center gap-2">
-            <Eye className="w-4 h-4 text-purple-600 dark:text-neon-purple" />
+            <Eye className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
               Live Real-Time Store Preview
             </h2>
@@ -249,7 +249,7 @@ export default function AnnouncementBarSettings() {
                 onClick={() => setPreviewDevice('desktop')}
                 className={`p-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition ${
                   previewDevice === 'desktop'
-                    ? 'bg-white dark:bg-slate-900 text-purple-600 dark:text-neon-purple shadow-sm'
+                    ? 'bg-white dark:bg-slate-900 text-[#60a5fa] dark:text-[#60a5fa] shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
                 title="Desktop View"
@@ -262,7 +262,7 @@ export default function AnnouncementBarSettings() {
                 onClick={() => setPreviewDevice('mobile')}
                 className={`p-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition ${
                   previewDevice === 'mobile'
-                    ? 'bg-white dark:bg-slate-900 text-purple-600 dark:text-neon-purple shadow-sm'
+                    ? 'bg-white dark:bg-slate-900 text-[#60a5fa] dark:text-[#60a5fa] shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
                 title="Mobile View"
@@ -318,7 +318,7 @@ export default function AnnouncementBarSettings() {
               {/* Simulated Store Navbar Header */}
               <div className="p-3 sm:p-4 bg-[#08050f] border-b border-purple-900/30 flex items-center justify-between text-xs text-slate-300">
                 <div className="flex items-center gap-2 font-bold text-white">
-                  <span className="text-neon-purple">QT</span> QUICKTURN STORE
+                  <span className="text-[#60a5fa]">QT</span> QUICKTURN STORE
                 </div>
                 <div className="hidden sm:flex gap-3 text-slate-400 text-[11px]">
                   <span>Consoles</span>
@@ -346,7 +346,7 @@ export default function AnnouncementBarSettings() {
           <div className="glass-card p-5 sm:p-6 space-y-6">
             <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200/50 dark:border-slate-700/50">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-neon-purple">
+                <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-[#60a5fa] dark:text-[#60a5fa]">
                   <Settings className="w-5 h-5" />
                 </div>
                 <div>
@@ -407,7 +407,7 @@ export default function AnnouncementBarSettings() {
                     key={idx}
                     type="button"
                     onClick={() => setForm({ ...form, text: presetText })}
-                    className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100 dark:hover:bg-neon-purple/20 hover:text-purple-700 dark:hover:text-neon-purple transition text-left border border-slate-200/60 dark:border-slate-700/60"
+                    className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100 dark:hover:bg-neon-purple/20 hover:text-[#60a5fa] dark:hover:text-[#60a5fa] transition text-left border border-slate-200/60 dark:border-slate-700/60"
                   >
                     {presetText.slice(0, 42)}...
                   </button>
@@ -436,28 +436,28 @@ export default function AnnouncementBarSettings() {
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, link: '/shop' })}
-                    className="hover:text-purple-500 underline"
+                    className="hover:text-[#60a5fa] underline"
                   >
                     /shop
                   </button>
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, link: '/shop?flashSale=true' })}
-                    className="hover:text-purple-500 underline"
+                    className="hover:text-[#60a5fa] underline"
                   >
                     /flash-sale
                   </button>
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, link: '/sell' })}
-                    className="hover:text-purple-500 underline"
+                    className="hover:text-[#60a5fa] underline"
                   >
                     /sell
                   </button>
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, link: '/repair' })}
-                    className="hover:text-purple-500 underline"
+                    className="hover:text-[#60a5fa] underline"
                   >
                     /repair
                   </button>
@@ -482,7 +482,7 @@ export default function AnnouncementBarSettings() {
           {/* Icon Selector Card */}
           <div className="glass-card p-5 sm:p-6 space-y-4">
             <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-600 dark:text-neon-purple" />
+              <Sparkles className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               Select Announcement Icon
             </h3>
 
@@ -497,7 +497,7 @@ export default function AnnouncementBarSettings() {
                     onClick={() => setForm({ ...form, icon: item.id })}
                     className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1.5 ${
                       isSelected
-                        ? 'border-purple-600 dark:border-neon-purple bg-purple-50 dark:bg-neon-purple/20 text-purple-700 dark:text-neon-purple shadow-sm'
+                        ? 'border-purple-600 dark:border-neon-purple bg-purple-50 dark:bg-neon-purple/20 text-[#60a5fa] dark:text-[#60a5fa] shadow-sm'
                         : 'border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -515,7 +515,7 @@ export default function AnnouncementBarSettings() {
           {/* Visual Theme Presets */}
           <div className="glass-card p-5 sm:p-6 space-y-4">
             <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Palette className="w-4 h-4 text-purple-600 dark:text-neon-purple" />
+              <Palette className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               Theme & Style Preset
             </h3>
 
@@ -539,7 +539,7 @@ export default function AnnouncementBarSettings() {
                         {theme.name}
                       </span>
                     </div>
-                    {isSelected && <CheckCircle2 className="w-4 h-4 text-purple-600 dark:text-neon-purple shrink-0" />}
+                    {isSelected && <CheckCircle2 className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa] shrink-0" />}
                   </button>
                 );
               })}
@@ -609,7 +609,7 @@ export default function AnnouncementBarSettings() {
                   type="checkbox"
                   checked={form.dismissable}
                   onChange={(e) => setForm({ ...form, dismissable: e.target.checked })}
-                  className="w-4 h-4 rounded text-purple-600 focus:ring-purple-500 border-slate-300"
+                  className="w-4 h-4 rounded text-[#60a5fa] focus:ring-purple-500 border-slate-300"
                 />
               </label>
             </div>

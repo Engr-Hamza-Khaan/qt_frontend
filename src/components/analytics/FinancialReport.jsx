@@ -258,11 +258,11 @@ function FinancialReport() {
                     {parseFloat(summary.profitMargin || 0).toFixed(1)}%
                   </h3>
                 </div>
-                <div className="p-2.5 bg-purple-500/10 rounded-2xl text-purple-500">
+                <div className="p-2.5 bg-purple-500/10 rounded-2xl text-[#60a5fa]">
                   <PieChart className="w-5 h-5" />
                 </div>
               </div>
-              <div className="flex items-center gap-1 mt-4 text-xs font-semibold text-purple-500">
+              <div className="flex items-center gap-1 mt-4 text-xs font-semibold text-[#60a5fa]">
                 <ArrowUpRight className="w-4 h-4" />
                 <span>Yield efficiency percentage</span>
               </div>
@@ -305,7 +305,7 @@ function FinancialReport() {
             {/* Category Performance list */}
             <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-4">
               <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                <PieChart className="w-5 h-5 text-purple-500" />
+                <PieChart className="w-5 h-5 text-[#60a5fa]" />
                 <h4 className="font-bold text-sm text-slate-800 dark:text-white">Performance by category</h4>
               </div>
               

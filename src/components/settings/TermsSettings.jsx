@@ -293,7 +293,7 @@ export default function TermsSettings() {
               <h1 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white">
                 Terms &amp; Conditions
               </h1>
-              <span className="bg-purple-100 text-purple-700 dark:bg-neon-purple/20 dark:text-neon-purple text-xs font-semibold px-2.5 py-0.5 rounded-full">
+              <span className="bg-purple-100 text-[#60a5fa] dark:bg-neon-purple/20 dark:text-[#60a5fa] text-xs font-semibold px-2.5 py-0.5 rounded-full">
                 Interactive Modal
               </span>
             </div>
@@ -307,7 +307,7 @@ export default function TermsSettings() {
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-purple-300 dark:border-neon-purple/40 text-purple-700 dark:text-neon-purple hover:bg-purple-50 dark:hover:bg-neon-purple/15 transition flex items-center gap-2"
+            className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-purple-300 dark:border-neon-purple/40 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-50 dark:hover:bg-neon-purple/15 transition flex items-center gap-2"
           >
             <Eye className="w-4 h-4" />
             <span>Test Customer Modal</span>
@@ -364,7 +364,7 @@ export default function TermsSettings() {
       {/* Presets Bar */}
       <div className="glass-card p-4 sm:p-5">
         <div className="flex items-center gap-2 mb-3">
-          <Sparkles className="w-4 h-4 text-purple-600 dark:text-neon-purple" />
+          <Sparkles className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             Quick Template Presets
           </h2>
@@ -382,14 +382,14 @@ export default function TermsSettings() {
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   {p.description}
                 </p>
-                <div className="flex items-center gap-2 mt-2 text-[11px] text-purple-600 dark:text-neon-purple font-medium">
+                <div className="flex items-center gap-2 mt-2 text-[11px] text-[#60a5fa] dark:text-[#60a5fa] font-medium">
                   <span>{p.data.sections.length} curated sections included</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => handleApplyPreset(p)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-100 dark:bg-neon-purple/20 text-purple-700 dark:text-neon-purple hover:bg-purple-200 dark:hover:bg-neon-purple/30 transition shrink-0"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-100 dark:bg-neon-purple/20 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-200 dark:hover:bg-neon-purple/30 transition shrink-0"
               >
                 Apply Preset
               </button>
@@ -404,7 +404,7 @@ export default function TermsSettings() {
           {/* Header Metadata */}
           <div className="glass-card p-4 sm:p-5 space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-200/60 dark:border-slate-800">
-              <FileText className="w-4 h-4 text-purple-600 dark:text-neon-purple" />
+              <FileText className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 Modal Header Settings
               </h2>
@@ -466,7 +466,7 @@ export default function TermsSettings() {
           {/* Contact & Support Info */}
           <div className="glass-card p-4 sm:p-5 space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-200/60 dark:border-slate-800">
-              <Mail className="w-4 h-4 text-purple-600 dark:text-neon-purple" />
+              <Mail className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 Support &amp; Legal Inquiries
               </h2>
@@ -522,12 +522,12 @@ export default function TermsSettings() {
           </div>
 
           {/* Quick Tips Box */}
-          <div className="p-4 rounded-xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200/60 dark:border-purple-900/40 text-xs text-purple-900 dark:text-purple-300 space-y-2">
+          <div className="p-4 rounded-xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200/60 dark:border-purple-900/40 text-xs text-[#60a5fa] dark:text-[#60a5fa] space-y-2">
             <div className="flex items-center gap-1.5 font-bold">
-              <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-neon-purple" />
+              <ShieldCheck className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               <span>Storefront Modal Integration</span>
             </div>
-            <p className="leading-relaxed text-purple-800/80 dark:text-purple-300/80">
+            <p className="leading-relaxed text-[#60a5fa]/80 dark:text-[#60a5fa]/80">
               When customers click <strong>Terms &amp; Conditions</strong> anywhere in the store (Sell form, Repair booking, Checkout, or Footer), it dynamically launches this modal with instant search and responsive views.
             </p>
           </div>
@@ -592,7 +592,7 @@ export default function TermsSettings() {
                   <button
                     type="button"
                     onClick={handleAddSection}
-                    className="mt-3 text-xs font-bold text-purple-600 dark:text-neon-purple hover:underline"
+                    className="mt-3 text-xs font-bold text-[#60a5fa] dark:text-[#60a5fa] hover:underline"
                   >
                     + Add your first policy section
                   </button>
@@ -645,7 +645,7 @@ export default function TermsSettings() {
                           <button
                             type="button"
                             onClick={() => handleDuplicateSection(originalIndex)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-purple-600 dark:hover:text-neon-purple hover:bg-slate-100 dark:hover:bg-slate-800"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#60a5fa] dark:hover:text-[#60a5fa] hover:bg-slate-100 dark:hover:bg-slate-800"
                             title="Duplicate Section"
                           >
                             <Copy className="w-4 h-4" />
@@ -688,7 +688,7 @@ export default function TermsSettings() {
                 <button
                   type="button"
                   onClick={handleAddSection}
-                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-dashed border-purple-400 dark:border-neon-purple/50 text-purple-600 dark:text-neon-purple hover:bg-purple-50 dark:hover:bg-neon-purple/10 flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-dashed border-purple-400 dark:border-neon-purple/50 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-50 dark:hover:bg-neon-purple/10 flex items-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Another Section</span>
@@ -706,12 +706,12 @@ export default function TermsSettings() {
             {/* Modal Top Bar */}
             <div className="p-4 sm:p-5 border-b border-purple-500/20 bg-purple-950/40 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-neon-purple shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-[#60a5fa] shrink-0">
                   <ScrollText className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-neon-purple/25 text-neon-purple border border-neon-purple/30">
+                    <span className="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-neon-purple/25 text-[#60a5fa] border border-neon-purple/30">
                       {form.bannerBadge || 'Quickturn Gaming Policies'}
                     </span>
                     <span className="text-xs text-gray-400">Updated: {form.lastUpdated}</span>
@@ -761,7 +761,7 @@ export default function TermsSettings() {
               }`}
             >
               {form.subtitle && (
-                <div className="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/20 text-xs sm:text-sm text-purple-200 leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/20 text-xs sm:text-sm text-[#60a5fa] leading-relaxed">
                   {form.subtitle}
                 </div>
               )}
@@ -790,13 +790,13 @@ export default function TermsSettings() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                   {form.contactEmail && (
                     <div className="flex items-center gap-2">
-                      <Mail className="w-3.5 h-3.5 text-neon-purple shrink-0" />
+                      <Mail className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                       <span>{form.contactEmail}</span>
                     </div>
                   )}
                   {form.contactPhone && (
                     <div className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-neon-purple shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                       <span>{form.contactPhone}</span>
                     </div>
                   )}

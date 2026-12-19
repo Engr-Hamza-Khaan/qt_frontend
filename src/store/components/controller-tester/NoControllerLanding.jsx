@@ -36,7 +36,7 @@ export default function NoControllerLanding({ onStartDemo }) {
       {/* Repair CTA Card */}
       <div className="p-5 sm:p-6 rounded-2xl border border-purple-500/30 bg-[#120a2e]/60 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-[#60a5fa] shrink-0">
             <Wrench className="w-5 h-5" />
           </div>
           <div>
