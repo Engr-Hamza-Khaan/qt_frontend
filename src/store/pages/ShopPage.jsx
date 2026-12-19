@@ -2,13 +2,11 @@ import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { 
   Search, SlidersHorizontal, ChevronDown, X, ArrowUpDown,
-  MessageCircle, ExternalLink, Link2, AlertCircle
+  AlertCircle
 } from 'lucide-react';
 import { storeApi } from '../api';
-import { getWhatsAppUrl } from '../config/contact';
-import ProductCard from '../components/ProductCard';
+import ProductCard, { MarqueeTitle } from '../components/ProductCard';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
-import ModalOverlay from '../../components/ui/ModalOverlay';
 import { formatCurrency } from '../../utils/formatters';
 import { getMediaUrl, formatPlatformLabel, getPlatformBadgeStyle } from '../utils';
 import {
@@ -26,7 +24,7 @@ function isSubFilterActive(sub, categorySlug, currentSearch) {
 }
 
 // Used consoles render with the same card look as store products. No seller / customer info is shown.
-function UsedConsoleGrid({ ads, loading, onSelect, hasFilters, onClear }) {
+function UsedConsoleGrid({ ads, loading, hasFilters, onClear }) {
   if (loading) return <LoadingSpinner size="lg" className="min-h-[300px]" />;
   if (ads.length === 0) {
     return (
@@ -50,11 +48,10 @@ function UsedConsoleGrid({ ads, loading, onSelect, hasFilters, onClear }) {
         const imgUrl = Array.isArray(ad.mediaUrls) && ad.mediaUrls[0] ? getMediaUrl(ad.mediaUrls[0]) : null;
         const platformLabel = formatPlatformLabel(ad.platform);
         return (
-          <button
+          <Link
             key={ad.id}
-            type="button"
-            onClick={() => onSelect(ad)}
-            className="store-product-card group block text-left"
+            to={`/product/used/${ad.id}`}
+            className="store-product-card text-left"
           >
             <div className="store-product-card__media">
               {imgUrl ? (
@@ -64,25 +61,27 @@ function UsedConsoleGrid({ ads, loading, onSelect, hasFilters, onClear }) {
                   No Image
                 </div>
               )}
-            </div>
-            <div className="absolute top-2.5 inset-x-2.5 z-30 flex items-start justify-end gap-1 pointer-events-none">
-              {platformLabel && (
-                <span className={`px-2 py-0.5 text-[9px] sm:text-[10px] font-black rounded-md uppercase tracking-wider shadow-md ${getPlatformBadgeStyle(ad.platform)}`}>
-                  {platformLabel}
+              <div className="absolute top-2.5 inset-x-2.5 z-30 flex items-start justify-end gap-1 pointer-events-none">
+                {platformLabel && (
+                  <span className={`px-2 py-0.5 text-[9px] sm:text-[10px] font-black rounded-md uppercase tracking-wider shadow-md ${getPlatformBadgeStyle(ad.platform)}`}>
+                    {platformLabel}
+                  </span>
+                )}
+                <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-black rounded-md uppercase tracking-wider shadow-md bg-amber-500 text-black">
+                  Used
                 </span>
-              )}
-              <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-black rounded-md uppercase tracking-wider shadow-md bg-amber-500 text-black">
-                Used
-              </span>
+              </div>
             </div>
             <div className="store-product-card__overlay">
-              <h3 className="text-xs sm:text-sm font-bold text-white leading-tight line-clamp-2">{ad.productName}</h3>
+              <h3 className="w-full text-xs sm:text-sm font-bold text-white leading-tight">
+                <MarqueeTitle text={ad.productName} />
+              </h3>
               {ad.condition && <p className="text-[11px] text-white/80 mt-0.5 capitalize">{ad.condition}</p>}
               <p className="text-sm sm:text-base font-extrabold text-white mt-1">
                 {ad.price ? formatCurrency(ad.price) : 'Contact'}
               </p>
             </div>
-          </button>
+          </Link>
         );
       })}
     </div>
@@ -102,7 +101,6 @@ function ShopPage() {
   // Used Console Ads State
   const [consoleAds, setConsoleAds] = useState([]);
   const [adsLoading, setAdsLoading] = useState(false);
-  const [selectedAdModal, setSelectedAdModal] = useState(null);
 
   const categoryId = searchParams.get('categoryId') || '';
   const categorySlug = searchParams.get('categorySlug') || '';
@@ -587,7 +585,6 @@ function ShopPage() {
             <UsedConsoleGrid
               ads={visibleAds}
               loading={adsLoading}
-              onSelect={setSelectedAdModal}
               hasFilters={hasActivePriceFilter || Boolean(search)}
               onClear={() => setSearchParams(new URLSearchParams({ categorySlug: 'consoles', used: 'true' }))}
             />
@@ -637,126 +634,6 @@ function ShopPage() {
             )
           )}
         </div>
-
-        {/* MODAL: USED CONSOLE AD DETAILS LIGHTBOX */}
-        <ModalOverlay open={!!selectedAdModal}>
-          {selectedAdModal && (
-            <div className="bg-slate-900 border border-white/10 w-full max-w-2xl rounded-3xl p-6 shadow-2xl text-white space-y-4 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-start justify-between border-b border-white/10 pb-3">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                      Pre-Owned
-                    </span>
-                  </div>
-                  <h2 className="text-xl font-extrabold text-white">
-                    {selectedAdModal.productName}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedAdModal(null)}
-                  className="p-2 text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Gallery */}
-              {Array.isArray(selectedAdModal.mediaUrls) && selectedAdModal.mediaUrls.length > 0 && (
-                <div className="aspect-video rounded-2xl overflow-hidden bg-black/60 border border-white/10">
-                  <img
-                    src={getMediaUrl(selectedAdModal.mediaUrls[0])}
-                    alt=""
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              )}
-
-              {/* Specs Table */}
-              <div className="p-4 bg-white/5 rounded-2xl border border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Asking Price</span>
-                  <span className="text-lg font-mono font-extrabold text-emerald-400">
-                    {selectedAdModal.price ? formatCurrency(selectedAdModal.price) : 'Contact'}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Platform</span>
-                  <span className="font-semibold text-white">{selectedAdModal.platform || 'Console'}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Storage</span>
-                  <span className="font-semibold text-white">{selectedAdModal.storage || 'Standard'}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Condition</span>
-                  <span className="font-semibold text-emerald-400">{selectedAdModal.condition || 'Used'}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Variant</span>
-                  <span className="font-semibold text-white">{selectedAdModal.variant || 'Standard'}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Color</span>
-                  <span className="font-semibold text-white">{selectedAdModal.color || 'Standard'}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Placement</span>
-                  <span className="font-semibold text-white">{selectedAdModal.placement || 'Horizontal'}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Model Number</span>
-                  <span className="font-mono text-white">{selectedAdModal.modelNumber || 'N/A'}</span>
-                </div>
-              </div>
-
-              {selectedAdModal.accessoriesIncluded && (
-                <div className="p-3 bg-white/5 rounded-xl border border-white/10 text-xs">
-                  <span className="text-slate-400 font-bold uppercase text-[10px] block mb-0.5">
-                    Included Accessories
-                  </span>
-                  <p className="text-slate-200">{selectedAdModal.accessoriesIncluded}</p>
-                </div>
-              )}
-
-              <div className="space-y-1">
-                <span className="text-slate-400 font-bold uppercase text-[10px] block">Description</span>
-                <p className="text-xs text-slate-300 leading-relaxed bg-white/5 p-3 rounded-xl border border-white/10">
-                  {selectedAdModal.description}
-                </p>
-              </div>
-
-              {/* YouTube Link */}
-              {selectedAdModal.embedMedia && (
-                <div className="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-1.5 text-blue-400 font-semibold">
-                    <Link2 className="w-4 h-4" /> Video Demonstration Link
-                  </span>
-                  <a
-                    href={selectedAdModal.embedMedia}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-neon-purple hover:underline flex items-center gap-1"
-                  >
-                    Watch Video <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              )}
-
-              {/* Buy through Quickturn */}
-              <a
-                href={getWhatsAppUrl(`Hi, I want to buy the used console ad #AD-${(selectedAdModal.id || '').slice(0, 8).toUpperCase()} "${selectedAdModal.productName}" priced at ${formatCurrency(selectedAdModal.price || 0)}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="store-btn-primary w-full flex items-center justify-center gap-2 py-3 text-sm font-bold"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Buy Now
-              </a>
-            </div>
-          )}
-        </ModalOverlay>
       </div>
     </div>
   );

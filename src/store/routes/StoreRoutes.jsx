@@ -25,6 +25,7 @@ export default function StoreRoutes() {
         <Route index element={<Suspense fallback={<PageLoader />}><HomePage /></Suspense>} />
         <Route path="shop" element={<Suspense fallback={<PageLoader />}><ShopPage /></Suspense>} />
         <Route path="product/:id" element={<Suspense fallback={<PageLoader />}><ProductPage /></Suspense>} />
+        <Route path="product/used/:id" element={<Suspense fallback={<PageLoader />}><ProductPage isUsedConsole /></Suspense>} />
         <Route path="cart" element={<Suspense fallback={<PageLoader />}><CartPage /></Suspense>} />
         <Route path="wishlist" element={<Suspense fallback={<PageLoader />}><WishlistPage /></Suspense>} />
         <Route path="checkout" element={<Suspense fallback={<PageLoader />}><CheckoutPage /></Suspense>} />

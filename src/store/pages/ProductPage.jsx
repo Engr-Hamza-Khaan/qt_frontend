@@ -3,10 +3,11 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   ShoppingCart, ChevronLeft, Check, Minus, Plus, Heart,
   Sparkles, Layers, Box, Cpu, HardDrive, Palette, Award, AlertTriangle,
-  Zap, ListFilter, CheckCircle2, Info, Sliders, Building2, Play, Film
+  Zap, ListFilter, CheckCircle2, Info, Sliders, Building2, Play, Film, MessageCircle
 } from 'lucide-react';
 import { useFetch } from '../../hooks/useFetch';
 import { storeApi } from '../api';
+import { getWhatsAppUrl } from '../config/contact';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { getMediaUrl } from '../utils';
@@ -43,12 +44,74 @@ function getYouTubeEmbedUrl(urlOrCode, fallbackTitle = '') {
   return null;
 }
 
-function ProductPage() {
+function normalizeUsedConsoleAd(ad) {
+  if (!ad) return null;
+  const mediaUrls = Array.isArray(ad.mediaUrls) ? ad.mediaUrls : [];
+  const priceNum = ad.price ? Number(ad.price) : 0;
+
+  return {
+    id: ad.id,
+    title: ad.productName,
+    description: ad.description,
+    condition: ad.condition || 'Used',
+    modelNumber: ad.modelNumber,
+    embedMedia: ad.embedMedia,
+    price: priceNum,
+    isUsedConsoleAd: true,
+    daysRemaining: ad.daysRemaining,
+    accessoriesIncluded: ad.accessoriesIncluded,
+    category: {
+      name: 'Used Consoles',
+      slug: 'consoles',
+      platform: ad.platform || 'Hardware',
+    },
+    attributes: {
+      platform: ad.platform || 'Console',
+      brand: ad.brand || 'Sony',
+      edition: ad.edition || ad.variant || 'Standard Edition',
+      variant: ad.variant || ad.edition || 'Standard',
+      storage: ad.storage || null,
+      color: ad.color || null,
+      placement: ad.placement || 'Horizontal',
+      series: ad.modelNumber || ad.platform || 'Console',
+    },
+    media: mediaUrls.map((url, idx) => ({
+      id: `${ad.id}-media-${idx}`,
+      url,
+      type: 'Image',
+      isFeatured: idx === 0,
+      orderIndex: idx,
+    })),
+    variations: [
+      {
+        id: `used_ad_${ad.id}`,
+        sku: `AD-${(ad.id || '').slice(0, 8).toUpperCase()}`,
+        platform: ad.platform || 'Console',
+        condition: ad.condition || 'Used',
+        storage: ad.storage || null,
+        color: ad.color || null,
+        edition: ad.edition || ad.variant || null,
+        brand: ad.brand || 'Sony',
+        modelNumber: ad.modelNumber || null,
+        placement: ad.placement || 'Horizontal',
+        price: priceNum,
+        stockQuantity: 1,
+        lowStockThreshold: 1,
+        isActive: true,
+      },
+    ],
+  };
+}
+
+function ProductPage({ isUsedConsole = false }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addItem, setIsOpen } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
-  const { data, loading, error } = useFetch(() => storeApi.getProduct(id), [id]);
+  const { data, loading, error } = useFetch(
+    () => (isUsedConsole ? storeApi.getUsedConsoleAd(id) : storeApi.getProduct(id)),
+    [id, isUsedConsole]
+  );
 
   const [selectedVariation, setSelectedVariation] = useState(null);
   const [selectedPlatform, setSelectedPlatform] = useState('');
@@ -61,7 +124,24 @@ function ProductPage() {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const product = data?.data;
+  // Reset selections when navigating between products / used console ads
+  useEffect(() => {
+    setSelectedVariation(null);
+    setSelectedPlatform('');
+    setSelectedCondition('');
+    setSelectedStorage('');
+    setSelectedColor('');
+    setSelectedEdition('');
+    setSelectedBundle('');
+    setActiveImageIndex(0);
+    setQuantity(1);
+    setAdded(false);
+  }, [id, isUsedConsole]);
+
+  const product = useMemo(
+    () => (isUsedConsole ? normalizeUsedConsoleAd(data?.data) : data?.data),
+    [data, isUsedConsole]
+  );
   const rawVariations = useMemo(() => product?.variations || [], [product]);
 
   // Extract distinct platforms and conditions
@@ -103,7 +183,10 @@ function ProductPage() {
   }, [selectedVariation]);
 
   const activeVar = selectedVariation || rawVariations[0] || null;
-  const activePrice = activeVar?.price ? Number(activeVar.price) : Number(product?.price || 10000);
+  const activePrice = isUsedConsole
+    ? Number(product?.price || activeVar?.price || 0)
+    : (activeVar?.price ? Number(activeVar.price) : Number(product?.price || 10000));
+  const hasPrice = !isUsedConsole || activePrice > 0;
   const inStock = activeVar ? (activeVar.stockQuantity > 0) : true;
   const isLowStock = inStock && activeVar?.stockQuantity !== undefined && activeVar.stockQuantity <= (activeVar.lowStockThreshold || 5);
   const favorited = isInWishlist(product?.id);
@@ -141,7 +224,7 @@ function ProductPage() {
     if (!product) return [];
 
     if (isConsole) {
-      return [
+      const attrs = [
         {
           label: 'Edition',
           value: activeVar?.edition || activeVar?.attributes?.variant || product.attributes?.variant || product.attributes?.edition || 'Standard Edition'
@@ -159,6 +242,18 @@ function ProductPage() {
           value: activeVar?.placement || product.attributes?.placement || 'Horizontal / Vertical'
         }
       ];
+      if (isUsedConsole) {
+        if (product.attributes?.storage) {
+          attrs.push({ label: 'Storage', value: product.attributes.storage });
+        }
+        if (product.attributes?.color) {
+          attrs.push({ label: 'Color', value: product.attributes.color });
+        }
+        if (product.accessoriesIncluded) {
+          attrs.push({ label: 'Accessories', value: product.accessoriesIncluded });
+        }
+      }
+      return attrs;
     }
 
     // Default for Games
@@ -282,7 +377,7 @@ function ProductPage() {
     product?.embedMedia ||
     product?.attributes?.embedMedia ||
     product?.media?.find((m) => m.type === 'Video' || m.type === 'Trailer')?.url,
-    product?.title
+    isUsedConsole ? '' : product?.title
   );
 
   if (loading) return <LoadingSpinner size="lg" className="min-h-[60vh]" />;
@@ -305,11 +400,11 @@ function ProductPage() {
         {/* ========================================================================= */}
         <div className="flex items-center justify-between text-xs sm:text-sm text-slate-400 border-b border-blue-500/20 pb-3">
           <Link
-            to="/shop"
+            to={isUsedConsole ? '/shop?categorySlug=consoles&used=true' : '/shop'}
             className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium group"
           >
             <ChevronLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-            <span>Back to Shop</span>
+            <span>{isUsedConsole ? 'Back to Used Consoles' : 'Back to Shop'}</span>
           </Link>
           <div className="flex items-center gap-1.5 truncate max-w-[65%] text-[11px] sm:text-xs">
             <span>Home</span>
@@ -332,6 +427,12 @@ function ProductPage() {
               <img
                 src={currentImage}
                 alt={product.title}
+                onError={(e) => {
+                  if (!e.currentTarget.dataset.fallbackApplied) {
+                    e.currentTarget.dataset.fallbackApplied = '1';
+                    e.currentTarget.src = '/SLim.png';
+                  }
+                }}
                 className="w-full h-full object-contain rounded-2xl transition-transform duration-500 group-hover:scale-105"
               />
 
@@ -387,13 +488,8 @@ function ProductPage() {
               </h1>
               <div className="flex items-baseline gap-3">
                 <p className="text-3xl sm:text-4xl font-extrabold text-white font-poppins tracking-tight">
-                  {formatCurrency(activePrice)}
+                  {hasPrice ? formatCurrency(activePrice) : 'Contact for Price'}
                 </p>
-                {/* {product.attributes?.maxPriceCap && (
-                  <span className="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-md">
-                    Cap: {formatCurrency(product.attributes.maxPriceCap)}
-                  </span>
-                )} */}
               </div>
             </div>
 
@@ -459,69 +555,85 @@ function ProductPage() {
               </div>
             </div>
 
-            {/* Quantity Selector & Live Sub Total Calculation */}
-            <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-bold text-white">Quantity:</span>
-                <div className="inline-flex items-center gap-2 bg-[#091442]/90 border border-blue-500/25 rounded-xl p-1">
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition"
-                    aria-label="Decrease quantity"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="font-extrabold w-8 text-center text-sm text-white font-poppins">{quantity}</span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition"
-                    aria-label="Increase quantity"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
+            {/* Quantity Selector & Live Sub Total Calculation (normal catalog products only) */}
+            {!isUsedConsole && (
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-bold text-white">Quantity:</span>
+                  <div className="inline-flex items-center gap-2 bg-[#091442]/90 border border-blue-500/25 rounded-xl p-1">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition"
+                      aria-label="Decrease quantity"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="font-extrabold w-8 text-center text-sm text-white font-poppins">{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(quantity + 1)}
+                      className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition"
+                      aria-label="Increase quantity"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Sub Total (Prominently displayed as shown in PDF & requested: "ye bara hoga jese UI mein diya howa ha") */}
+                <div className="pt-1">
+                  <p className="text-lg sm:text-xl font-bold text-slate-200 flex items-baseline gap-2">
+                    <span>Sub Total:</span>
+                    <span className="text-2xl sm:text-3xl font-extrabold text-white font-poppins tracking-tight">
+                      {formatCurrency(activePrice * quantity)}
+                    </span>
+                  </p>
                 </div>
               </div>
+            )}
 
-              {/* Sub Total (Prominently displayed as shown in PDF & requested: "ye bara hoga jese UI mein diya howa ha") */}
-              <div className="pt-1">
-                <p className="text-lg sm:text-xl font-bold text-slate-200 flex items-baseline gap-2">
-                  <span>Sub Total:</span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-white font-poppins tracking-tight">
-                    {formatCurrency(activePrice * quantity)}
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {/* Primary Action Buttons: Buy Now | Add to Cart | Wishlist Heart */}
+            {/* Primary Action Buttons */}
             <div className="flex items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={handleQuickBuy}
-                disabled={!inStock}
-                className="flex-1 py-3 px-6 rounded-xl font-extrabold text-sm text-white bg-blue-600 hover:bg-blue-500 active:scale-95 shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Buy Now
-              </button>
+              {isUsedConsole ? (
+                <a
+                  href={getWhatsAppUrl(`Hi, I want to buy the used console ad #AD-${(product.id || '').slice(0, 8).toUpperCase()} "${product.title}"${hasPrice ? ` priced at ${formatCurrency(activePrice)}` : ''}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 px-6 rounded-xl font-extrabold text-sm text-white bg-blue-600 hover:bg-blue-500 active:scale-95 shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Buy Now
+                </a>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleQuickBuy}
+                    disabled={!inStock}
+                    className="flex-1 py-3 px-6 rounded-xl font-extrabold text-sm text-white bg-blue-600 hover:bg-blue-500 active:scale-95 shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Buy Now
+                  </button>
 
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                disabled={!inStock}
-                className={`flex-1 py-3 px-5 rounded-xl font-extrabold text-sm border flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 ${
-                  added
-                    ? 'bg-emerald-600 border-emerald-500 text-white'
-                    : 'bg-[#0f1d4d] border-blue-500/40 text-blue-300 hover:border-blue-400 hover:text-white hover:bg-blue-900/40 shadow-[0_0_15px_rgba(59,130,246,0.2)]'
-                }`}
-              >
-                {added ? (
-                  <><Check className="w-4 h-4" /> Added!</>
-                ) : (
-                  <><ShoppingCart className="w-4 h-4" /> Add to Cart</>
-                )}
-              </button>
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    disabled={!inStock}
+                    className={`flex-1 py-3 px-5 rounded-xl font-extrabold text-sm border flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 ${
+                      added
+                        ? 'bg-emerald-600 border-emerald-500 text-white'
+                        : 'bg-[#0f1d4d] border-blue-500/40 text-blue-300 hover:border-blue-400 hover:text-white hover:bg-blue-900/40 shadow-[0_0_15px_rgba(59,130,246,0.2)]'
+                    }`}
+                  >
+                    {added ? (
+                      <><Check className="w-4 h-4" /> Added!</>
+                    ) : (
+                      <><ShoppingCart className="w-4 h-4" /> Add to Cart</>
+                    )}
+                  </button>
+                </>
+              )}
 
               <button
                 type="button"

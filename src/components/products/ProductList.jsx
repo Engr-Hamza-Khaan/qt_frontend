@@ -1090,10 +1090,17 @@ function ProductList() {
                       <td className="p-4 flex items-center gap-3">
                         <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden flex-shrink-0">
                           {mediaUrl ? (
-                            <img src={mediaUrl} alt={p.title} className="w-full h-full object-cover" />
-                          ) : (
-                            <ImageIcon className="w-5 h-5 text-slate-400" />
-                          )}
+                            <img
+                              src={mediaUrl}
+                              alt={p.title}
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                                e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                              }}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : null}
+                          <ImageIcon className={`w-5 h-5 text-slate-400 ${mediaUrl ? 'hidden' : ''}`} />
                         </div>
                         <div>
                           <h4 className="font-bold text-slate-800 dark:text-white text-sm line-clamp-1">{p.title}</h4>

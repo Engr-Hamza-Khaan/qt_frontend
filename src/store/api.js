@@ -67,6 +67,7 @@ export const storeApi = {
     });
     return storeRequest(`/services/used-console-ads${query.toString() ? `?${query.toString()}` : ''}`);
   },
+  getUsedConsoleAd: (id) => storeRequest(`/services/used-console-ads/${id}`),
   getChatSettings: () => storeRequest('/services/chat-settings'),
   getChatBySession: (sessionId) => storeRequest(`/services/chats/session/${sessionId}`),
   sendChatMessage: (payload) =>

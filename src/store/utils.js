@@ -1,5 +1,5 @@
-export const API_BASE = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+export const API_BASE = API_URL.replace(/\/api$/, '');
 
 export function getMediaUrl(path) {
   if (!path) return null;
@@ -9,7 +9,8 @@ export function getMediaUrl(path) {
 
 export function getProductImage(product) {
   const featured = product?.media?.find((m) => m.isFeatured) || product?.media?.[0];
-  return getMediaUrl(featured?.url);
+  const fallbackVarImg = product?.variations?.find((v) => v?.imageUrl)?.imageUrl;
+  return getMediaUrl(featured?.url || fallbackVarImg);
 }
 
 export function getLowestPrice(product) {

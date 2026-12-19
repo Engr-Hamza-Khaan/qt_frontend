@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
@@ -13,13 +13,72 @@ import {
 } from '../utils';
 import { formatCurrency } from '../../utils/formatters';
 
+export function MarqueeTitle({ text, className = '' }) {
+  const containerRef = useRef(null);
+  const textRef = useRef(null);
+  const [overflowing, setOverflowing] = useState(false);
+  const [duration, setDuration] = useState(8);
+
+  useEffect(() => {
+    const checkOverflow = () => {
+      const container = containerRef.current;
+      const measure = textRef.current;
+      if (!container || !measure) return;
+      const isOverflow = measure.scrollWidth > container.clientWidth + 2;
+      setOverflowing(isOverflow);
+      if (isOverflow) {
+        // ~45px/sec comfortable reading speed
+        setDuration(Math.max(6, Number(((measure.scrollWidth + 32) / 45).toFixed(2))));
+      }
+    };
+
+    checkOverflow();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(checkOverflow) : null;
+    if (ro && containerRef.current) ro.observe(containerRef.current);
+    window.addEventListener('resize', checkOverflow);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [text]);
+
+  return (
+    <div ref={containerRef} className={`qt-marquee ${className}`} title={text}>
+      {/* Hidden measurement span so width stays accurate whether sliding or static */}
+      <span
+        ref={textRef}
+        aria-hidden="true"
+        className="whitespace-nowrap inline-block absolute opacity-0 pointer-events-none"
+      >
+        {text}
+      </span>
+
+      {overflowing ? (
+        <div
+          className="qt-marquee__track whitespace-nowrap"
+          style={{ '--qt-marquee-duration': `${duration}s` }}
+        >
+          <span>{text}</span>
+          <span aria-hidden="true">{text}</span>
+        </div>
+      ) : (
+        <span className="block w-full text-center whitespace-nowrap">{text}</span>
+      )}
+    </div>
+  );
+}
+
 
 function ProductCard({ product }) {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   const image = getProductImage(product);
+  useEffect(() => {
+    setImgError(false);
+  }, [image]);
   const price = getLowestPrice(product);
   const inStock = getTotalStock(product) > 0;
   const platforms = getProductPlatforms(product);
@@ -75,15 +134,16 @@ function ProductCard({ product }) {
   return (
     <Link
       to={`/product/${product.id}`}
-      className="store-game-card group"
+      className="store-game-card"
     >
       <div className="store-game-card__media">
-        {image ? (
+        {image && !imgError ? (
           <img
             src={image}
             alt={product.title}
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-fill block transition-transform duration-500 group-hover:scale-105"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-contain block"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-500 text-sm bg-[#0a0f5c]">
@@ -128,8 +188,8 @@ function ProductCard({ product }) {
       </div>
 
       <div className="store-game-card__body">
-        <h3 className="w-full text-center text-sm sm:text-base font-extrabold text-[#0a0f5c] leading-tight truncate font-display">
-          {product.title}
+        <h3 className="w-full text-sm sm:text-base font-extrabold text-[#0a0f5c] leading-tight font-display">
+          <MarqueeTitle text={product.title} />
         </h3>
 
         <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
@@ -142,8 +202,8 @@ function ProductCard({ product }) {
               type="button"
               onClick={handleAddToCart}
               disabled={!inStock}
-              className={`flex-1 sm:flex-none px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white whitespace-nowrap transition-all active:scale-95 disabled:opacity-50 ${
-                added ? 'bg-emerald-500' : 'bg-[#E39A4B] hover:bg-[#d98a37]'
+              className={`flex-1 sm:flex-none px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white whitespace-nowrap active:scale-95 disabled:opacity-50 ${
+                added ? 'bg-emerald-500' : 'bg-[#E39A4B]'
               }`}
               title="Add to Cart"
             >
@@ -153,7 +213,7 @@ function ProductCard({ product }) {
             <button
               type="button"
               onClick={handleWishlistClick}
-              className="text-red-500 hover:scale-110 transition-transform"
+              className="text-red-500"
               aria-label={favorited ? 'Remove from wishlist' : 'Add to wishlist'}
               title={favorited ? 'Remove from wishlist' : 'Add to wishlist'}
             >

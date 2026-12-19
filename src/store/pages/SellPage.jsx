@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   DollarSign, Clock, Gamepad2, CheckCircle, Upload, X, Image as ImageIcon, 
-  Phone, Mail, MessageCircle, MapPin, Calendar, ShieldCheck, Eye, Sparkles, 
-  Copy, Check, ExternalLink, AlertCircle, Filter, Tag, Link2, ChevronRight,
+  Phone, MapPin, Calendar, ShieldCheck, Eye, Sparkles, 
+  Copy, Check, AlertCircle, Filter, Tag, Link2, ChevronRight,
   RefreshCw, CheckCircle2, Flame, Layers
 } from 'lucide-react';
 import { storeApi } from '../api';
@@ -12,7 +12,6 @@ import { isVendor } from '../../utils/roles';
 import { getMediaUrl } from '../utils';
 import { formatCurrency } from '../../utils/formatters';
 import TermsAgreement from '../components/TermsAgreement';
-import ModalOverlay from '../../components/ui/ModalOverlay';
 
 const PLATFORM_OPTIONS = [
   'PS5', 'PS4', 'PS3', 'PS2',
@@ -90,7 +89,6 @@ function SellPage() {
   const [loadingAds, setLoadingAds] = useState(false);
   const [adsPlatformFilter, setAdsPlatformFilter] = useState('All');
   const [adsSearch, setAdsSearch] = useState('');
-  const [selectedAdForModal, setSelectedAdForModal] = useState(null);
 
   const fileInputRef = useRef(null);
 
@@ -855,8 +853,9 @@ function SellPage() {
                 const imgUrl = Array.isArray(ad.mediaUrls) && ad.mediaUrls[0] ? getMediaUrl(ad.mediaUrls[0]) : null;
 
                 return (
-                  <div
+                  <Link
                     key={ad.id}
+                    to={`/product/used/${ad.id}`}
                     className="group store-glass-panel rounded-3xl border border-white/10 overflow-hidden hover:border-neon-purple/40 transition-all duration-300 flex flex-col shadow-xl"
                   >
                     {/* Top Image & Expiry Tag */}
@@ -948,17 +947,13 @@ function SellPage() {
                           </span>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => setSelectedAdForModal(ad)}
-                          className="store-btn-secondary px-4 py-2 text-xs font-bold flex items-center gap-1.5"
-                        >
+                        <span className="store-btn-secondary px-4 py-2 text-xs font-bold flex items-center gap-1.5">
                           <Eye className="w-3.5 h-3.5" />
                           View Ad
-                        </button>
+                        </span>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 );
               })}
             </div>
@@ -989,187 +984,6 @@ function SellPage() {
           </form>
         </div>
       )}
-
-      {/* MODAL: FULL AD DETAILS LIGHTBOX */}
-      <ModalOverlay open={!!selectedAdForModal}>
-        {selectedAdForModal && (
-          <div className="bg-slate-900 border border-white/10 w-full max-w-2xl rounded-3xl p-6 shadow-2xl text-white space-y-5 max-h-[90vh] overflow-y-auto">
-            {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-white/10 pb-4">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                    ⏱️ {selectedAdForModal.daysRemaining ?? 30} Days Active Remaining
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">
-                    #AD-{selectedAdForModal.id?.slice(0, 8).toUpperCase()}
-                  </span>
-                </div>
-                <h2 className="text-xl font-extrabold text-white">
-                  {selectedAdForModal.productName}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedAdForModal(null)}
-                className="p-2 text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Media Gallery */}
-            {Array.isArray(selectedAdForModal.mediaUrls) && selectedAdForModal.mediaUrls.length > 0 && (
-              <div className="space-y-2">
-                <div className="aspect-video rounded-2xl overflow-hidden bg-black/60 border border-white/10">
-                  <img
-                    src={getMediaUrl(selectedAdForModal.mediaUrls[0])}
-                    alt=""
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                {selectedAdForModal.mediaUrls.length > 1 && (
-                  <div className="flex gap-2 overflow-x-auto pb-1">
-                    {selectedAdForModal.mediaUrls.map((url, idx) => (
-                      <img
-                        key={idx}
-                        src={getMediaUrl(url)}
-                        alt=""
-                        className="w-20 h-20 rounded-xl object-cover border border-white/10 shrink-0"
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Price & Specs Table */}
-            <div className="p-4 bg-white/5 rounded-2xl border border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Asking Price</span>
-                <span className="text-lg font-mono font-extrabold text-emerald-400">
-                  {selectedAdForModal.price ? formatCurrency(selectedAdForModal.price) : 'Contact'}
-                </span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Platform</span>
-                <span className="font-semibold text-white">{selectedAdForModal.platform || 'Console'}</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Storage</span>
-                <span className="font-semibold text-white">{selectedAdForModal.storage || 'Standard'}</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Condition</span>
-                <span className="font-semibold text-emerald-400">{selectedAdForModal.condition || 'Used'}</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Variant</span>
-                <span className="font-semibold text-white">{selectedAdForModal.variant || 'Standard'}</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Color</span>
-                <span className="font-semibold text-white">{selectedAdForModal.color || 'Standard'}</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Placement</span>
-                <span className="font-semibold text-white">{selectedAdForModal.placement || 'Horizontal'}</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Model Number</span>
-                <span className="font-mono text-white">{selectedAdForModal.modelNumber || 'N/A'}</span>
-              </div>
-            </div>
-
-            {/* Accessories */}
-            {selectedAdForModal.accessoriesIncluded && (
-              <div className="p-3 bg-white/5 rounded-xl border border-white/10 text-xs">
-                <span className="text-slate-400 font-bold uppercase text-[10px] block mb-0.5">
-                  Included Accessories
-                </span>
-                <p className="text-slate-200">{selectedAdForModal.accessoriesIncluded}</p>
-              </div>
-            )}
-
-            {/* Description */}
-            <div className="space-y-1">
-              <span className="text-slate-400 font-bold uppercase text-[10px] block">
-                Seller Description
-              </span>
-              <p className="text-xs text-slate-300 leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10">
-                {selectedAdForModal.description}
-              </p>
-            </div>
-
-            {/* YouTube Embed Link */}
-            {selectedAdForModal.embedMedia && (
-              <div className="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between text-xs">
-                <span className="flex items-center gap-1.5 text-blue-400 font-semibold">
-                  <Link2 className="w-4 h-4" /> Video Demonstration Link
-                </span>
-                <a
-                  href={selectedAdForModal.embedMedia}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neon-purple hover:underline flex items-center gap-1"
-                >
-                  Watch Video <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            )}
-
-            {/* Contact Seller CTA */}
-            <div className="p-4 bg-gradient-to-r from-neon-purple/20 via-blue-600/10 to-transparent border border-neon-purple/30 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Listed By</span>
-                <span className="text-sm font-bold text-white flex items-center gap-1.5">
-                  {selectedAdForModal.vendorCompany || selectedAdForModal.customerName}
-                  {selectedAdForModal.sellerType === 'Vendor' && (
-                    <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] border border-purple-500/40 font-bold">
-                      🛡️ Verified Supplier
-                    </span>
-                  )}
-                </span>
-                <span className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
-                  <MapPin className="w-3 h-3 text-slate-400" /> {selectedAdForModal.city || 'Pakistan'}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                {selectedAdForModal.customerPhone && (
-                  <a
-                    href={`https://wa.me/${selectedAdForModal.customerPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi, I saw your ad on Quickturn for "${selectedAdForModal.productName}" priced at ${formatCurrency(selectedAdForModal.price || 0)}. Is it still available?`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 sm:flex-initial px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/20"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    WhatsApp Seller
-                  </a>
-                )}
-                {selectedAdForModal.customerPhone && (
-                  <a
-                    href={`tel:${selectedAdForModal.customerPhone}`}
-                    className="p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs transition"
-                    title="Call Seller"
-                  >
-                    <Phone className="w-4 h-4" />
-                  </a>
-                )}
-                {selectedAdForModal.customerEmail && (
-                  <a
-                    href={`mailto:${selectedAdForModal.customerEmail}?subject=${encodeURIComponent(`Regarding your ad: ${selectedAdForModal.productName}`)}`}
-                    className="p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs transition"
-                    title="Email Seller"
-                  >
-                    <Mail className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-      </ModalOverlay>
 
     </div>
   );
