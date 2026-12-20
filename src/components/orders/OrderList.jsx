@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import ModalOverlay from '../ui/ModalOverlay';
 import { formatCurrency } from '../../utils/formatters';
+import { getMediaUrl } from '../../store/utils';
 
 function OrderList() {
   const navigate = useNavigate();
@@ -26,6 +27,7 @@ function OrderList() {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [assigningItemId, setAssigningItemId] = useState(null);
   const [selectedVendorId, setSelectedVendorId] = useState('');
+  const [isAssigning, setIsAssigning] = useState(false);
 
   // Quick status edit values
   const [orderStatus, setOrderStatus] = useState('');
@@ -52,6 +54,7 @@ function OrderList() {
   // Current logged in user info
   const currentUser = api.auth.getCurrentUser();
   const isAdmin = currentUser?.role === 'Admin' || currentUser?.role === 'Super Admin';
+  const isVendorUser = currentUser?.role === 'Vendor';
   const canManageOrders = ['Admin', 'Super Admin', 'Staff'].includes(currentUser?.role);
 
   const fetchData = async () => {
@@ -292,20 +295,23 @@ function OrderList() {
   };
 
   const handleAssignSupplier = async (itemId) => {
-    if (!selectedVendorId) {
-      alert('Please choose a supplier vendor profile first.');
-      return;
-    }
-
+    setIsAssigning(true);
     try {
-      const res = await api.orders.assignSupplier(selectedOrder.id, itemId, selectedVendorId);
+      const res = await api.orders.assignSupplier(
+        selectedOrder.id,
+        itemId,
+        selectedVendorId || null
+      );
       if (res.success) {
-        alert('Supplier assigned and inventory allocated!');
-        handleViewDetails(selectedOrder.id);
+        setAssigningItemId(null);
+        setSelectedVendorId('');
+        await handleViewDetails(selectedOrder.id);
         fetchData();
       }
     } catch (err) {
-      alert(err.message || 'Error assigning supplier');
+      alert(err.message || 'Error assigning fulfillment');
+    } finally {
+      setIsAssigning(false);
     }
   };
 
@@ -487,10 +493,21 @@ function OrderList() {
                       {new Date(o.createdAt).toLocaleDateString()}
                     </td>
                     <td className="p-4">
-                      <div className="text-sm font-semibold text-slate-800 dark:text-white">
-                        {o.customer?.name || 'Guest User'}
-                      </div>
-                      <div className="text-xs text-slate-400">{o.customer?.email || 'N/A'}</div>
+                      {isVendorUser ? (
+                        <>
+                          <div className="text-sm font-semibold text-slate-800 dark:text-white">
+                            QuickTurn Order
+                          </div>
+                          <div className="text-xs text-slate-400">Managed by QuickTurn</div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="text-sm font-semibold text-slate-800 dark:text-white">
+                            {o.customer?.name || 'Guest User'}
+                          </div>
+                          <div className="text-xs text-slate-400">{o.customer?.email || 'N/A'}</div>
+                        </>
+                      )}
                     </td>
                     <td className="p-4 text-sm text-slate-700 dark:text-slate-300 text-right">
                       {o.items?.length || 0}
@@ -550,7 +567,7 @@ function OrderList() {
                     Order Details: <span className="text-blue-600 dark:text-blue-400">{selectedOrder.orderNumber}</span>
                   </h3>
                   {isEditingOrder && (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-purple-500/20 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#60a5fa]/20 text-[#60a5fa] dark:text-[#60a5fa] border border-[#60a5fa]/30">
                       EDIT MODE ACTIVE
                     </span>
                   )}
@@ -994,48 +1011,58 @@ function OrderList() {
                                   }`}>
                                   {item.fulfillmentStatus}
                                 </span>
-                                {item.assignedVendor && (
-                                  <p className="text-[10px] text-slate-400 mt-0.5">Vendor: {item.assignedVendor.companyName}</p>
+                                {item.fulfillmentStatus === 'Assigned' && (
+                                  <p className="text-[10px] text-slate-400 mt-0.5">
+                                    {item.assignedVendor
+                                      ? `Vendor: ${item.assignedVendor.companyName}`
+                                      : 'Fulfilled by: QuickTurn'}
+                                  </p>
                                 )}
                               </div>
 
-                              {/* Admin Supplier Assign Dropdown */}
+                              {/* Admin Fulfillment / Optional Supplier Assign Dropdown */}
                               {isAdmin && item.fulfillmentStatus === 'Unassigned' && (
                                 <div className="flex flex-col gap-1 items-end">
                                   {assigningItemId === item.id ? (
-                                    <div className="flex gap-1.5">
+                                    <div className="flex flex-wrap items-center justify-end gap-1.5">
                                       <select
                                         value={selectedVendorId}
                                         onChange={(e) => setSelectedVendorId(e.target.value)}
-                                        className="px-2 py-1 text-xs bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-300 focus:outline-none"
+                                        disabled={isAssigning}
+                                        className="px-2.5 py-1.5 text-xs bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500"
                                       >
-                                        <option value="">Select Supplier</option>
+                                        <option value="">QuickTurn (In-House / Default)</option>
                                         {vendors.map(v => (
                                           <option key={v.id} value={v.id}>{v.companyName} ({formatCurrency(v.balance)} bal)</option>
                                         ))}
                                       </select>
                                       <button
+                                        type="button"
                                         onClick={() => handleAssignSupplier(item.id)}
-                                        className="btn-brand px-2 py-1 rounded-lg text-[10px] font-bold"
+                                        disabled={isAssigning}
+                                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition whitespace-nowrap"
                                       >
-                                        Assign
+                                        {isAssigning ? 'Saving...' : 'Assign'}
                                       </button>
                                       <button
+                                        type="button"
                                         onClick={() => setAssigningItemId(null)}
-                                        className="px-1.5 py-1 bg-slate-200 text-slate-600 rounded-lg text-[10px]"
+                                        disabled={isAssigning}
+                                        className="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 rounded-lg text-xs font-semibold transition whitespace-nowrap"
                                       >
                                         Cancel
                                       </button>
                                     </div>
                                   ) : (
                                     <button
+                                      type="button"
                                       onClick={() => {
                                         setAssigningItemId(item.id);
                                         setSelectedVendorId('');
                                       }}
                                       className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded-lg transition"
                                     >
-                                      Assign Vendor
+                                      Assign Fulfillment
                                     </button>
                                   )}
                                 </div>
@@ -1047,32 +1074,38 @@ function OrderList() {
                     </div>
                   </div>
 
-                  {/* Shipping & Delivery Address Info */}
-                  <div className="bg-slate-50 dark:bg-slate-950/40 p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <h5 className="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">Shipping Destination</h5>
-                      <div className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-start gap-2">
-                        <Truck className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
-                        <div>
-                          <p>{selectedOrder.shippingAddress?.streetAddress || selectedOrder.shippingAddress?.street || 'N/A'}</p>
-                          <p>{selectedOrder.shippingAddress?.city}, {selectedOrder.shippingAddress?.state} {selectedOrder.shippingAddress?.postalCode}</p>
-                          <p>{selectedOrder.shippingAddress?.country}</p>
+                  {/* Shipping & Delivery Address Info (hidden from Vendors to protect customer privacy) */}
+                  {!isVendorUser ? (
+                    <div className="bg-slate-50 dark:bg-slate-950/40 p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">Shipping Destination</h5>
+                        <div className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-start gap-2">
+                          <Truck className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
+                          <div>
+                            <p>{selectedOrder.shippingAddress?.streetAddress || selectedOrder.shippingAddress?.street || 'N/A'}</p>
+                            <p>{selectedOrder.shippingAddress?.city}, {selectedOrder.shippingAddress?.state} {selectedOrder.shippingAddress?.postalCode}</p>
+                            <p>{selectedOrder.shippingAddress?.country}</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div>
-                      <h5 className="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">Customer Context</h5>
-                      <div className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-start gap-2">
-                        <User className="w-4 h-4 text-[#60a5fa] mt-0.5 shrink-0" />
-                        <div>
-                          <p>{selectedOrder.customer?.name || 'Guest Checkout'}</p>
-                          <p className="text-xs text-slate-400 mt-0.5">{selectedOrder.customer?.email}</p>
-                          <p className="text-xs text-slate-400">{selectedOrder.customer?.phoneNumber}</p>
+                      <div>
+                        <h5 className="font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">Customer Context</h5>
+                        <div className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-start gap-2">
+                          <User className="w-4 h-4 text-[#60a5fa] mt-0.5 shrink-0" />
+                          <div>
+                            <p>{selectedOrder.customer?.name || 'Guest Checkout'}</p>
+                            <p className="text-xs text-slate-400 mt-0.5">{selectedOrder.customer?.email}</p>
+                            <p className="text-xs text-slate-400">{selectedOrder.customer?.phoneNumber}</p>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="bg-slate-50 dark:bg-slate-950/40 p-4 rounded-2xl border border-slate-200/50 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                      Customer contact and shipping details are managed directly by QuickTurn.
+                    </div>
+                  )}
                 </div>
 
                 {/* Right Column: Update statuses & logistics */}
@@ -1089,6 +1122,25 @@ function OrderList() {
                         <span>Payment Method:</span>
                         <span className="font-medium text-slate-800 dark:text-slate-300">{selectedOrder.paymentMethod || 'Credit Card'}</span>
                       </div>
+                      {!isVendorUser && selectedOrder.paymentProofUrl && (
+                        <div className="pt-2 space-y-1.5">
+                          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                            Bank Transfer Proof
+                          </span>
+                          <a
+                            href={getMediaUrl(selectedOrder.paymentProofUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-black/20 hover:opacity-90 transition"
+                          >
+                            <img
+                              src={getMediaUrl(selectedOrder.paymentProofUrl)}
+                              alt="Bank transfer payment proof"
+                              className="w-full h-36 object-contain"
+                            />
+                          </a>
+                        </div>
+                      )}
                       {selectedOrder.couponCode && (
                         <div className="flex justify-between text-emerald-600">
                           <span>Coupon ({selectedOrder.couponCode}):</span>

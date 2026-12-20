@@ -250,7 +250,7 @@ function FinancialReport() {
 
             {/* CARD 4: Profit Margin */}
             <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl p-6 rounded-3xl border border-slate-200/50 dark:border-slate-800/80 shadow-md relative overflow-hidden group">
-              <div className="absolute top-[-20%] right-[-10%] w-[40%] h-[40%] bg-purple-500/5 rounded-full blur-[30px]" />
+              <div className="absolute top-[-20%] right-[-10%] w-[40%] h-[40%] bg-[#60a5fa]/5 rounded-full blur-[30px]" />
               <div className="flex justify-between items-start">
                 <div>
                   <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">Profit Margin</p>
@@ -258,7 +258,7 @@ function FinancialReport() {
                     {parseFloat(summary.profitMargin || 0).toFixed(1)}%
                   </h3>
                 </div>
-                <div className="p-2.5 bg-purple-500/10 rounded-2xl text-[#60a5fa]">
+                <div className="p-2.5 bg-[#60a5fa]/10 rounded-2xl text-[#60a5fa]">
                   <PieChart className="w-5 h-5" />
                 </div>
               </div>

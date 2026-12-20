@@ -158,7 +158,7 @@ function SupportChatbot() {
           {/* Header */}
           <div className="support-chat-header">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-neon-purple/20 border border-neon-purple/30 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#60a5fa]/20 border border-[#60a5fa]/30 flex items-center justify-center shrink-0">
                 <Headphones className="w-4 h-4 text-[#60a5fa]" />
               </div>
               <div className="min-w-0">

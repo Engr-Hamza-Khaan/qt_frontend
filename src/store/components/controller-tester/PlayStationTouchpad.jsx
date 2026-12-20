@@ -153,8 +153,8 @@ export default function PlayStationTouchpad({
         {/* Dynamic Status / Hardware Connection */}
         <div className="flex items-center gap-2">
           {isDualTouch ? (
-            <span className="bg-purple-500/20 text-[#60a5fa] border border-purple-400/50 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide flex items-center gap-1 shadow-[0_0_10px_rgba(168,85,247,0.4)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping" />
+            <span className="bg-[#60a5fa]/20 text-[#60a5fa] border border-[#60a5fa]/50 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide flex items-center gap-1 shadow-[0_0_10px_rgba(96, 165, 250,0.4)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#60a5fa] animate-ping" />
               2 FINGERS
             </span>
           ) : isSingleTouch ? (
@@ -198,7 +198,7 @@ export default function PlayStationTouchpad({
           isPhysicallyPressed
             ? 'bg-blue-900/40 border-blue-400 shadow-[0_0_30px_rgba(59,130,246,0.65)] scale-[0.98]'
             : isDualTouch
-            ? 'bg-gradient-to-b from-[#111936] to-[#070b18] border-purple-500/60 shadow-[0_0_25px_rgba(168,85,247,0.35)]'
+            ? 'bg-gradient-to-b from-[#111936] to-[#070b18] border-[#60a5fa]/60 shadow-[0_0_25px_rgba(96, 165, 250,0.35)]'
             : isSingleTouch
             ? 'bg-gradient-to-b from-[#111936] to-[#070b18] border-cyan-500/60 shadow-[0_0_25px_rgba(6,182,212,0.35)]'
             : 'bg-[#080d1d]/90 border-white/15 hover:border-white/30 shadow-inner'
@@ -211,7 +211,7 @@ export default function PlayStationTouchpad({
             isPhysicallyPressed
               ? 'bg-white shadow-[0_0_12px_rgba(255,255,255,1)]'
               : isDualTouch
-              ? 'bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 shadow-[0_0_10px_rgba(192,132,252,0.8)]'
+              ? 'bg-gradient-to-r from-cyan-400 via-[#60a5fa] to-pink-500 shadow-[0_0_10px_rgba(96, 165, 250,0.8)]'
               : isSingleTouch
               ? 'bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]'
               : 'bg-white/20'
@@ -260,7 +260,7 @@ export default function PlayStationTouchpad({
               stroke="url(#touchBeam)"
               strokeWidth="2.5"
               strokeDasharray="4 2"
-              className="drop-shadow-[0_0_8px_rgba(168,85,247,0.9)]"
+              className="drop-shadow-[0_0_8px_rgba(96, 165, 250,0.9)]"
             />
           </svg>
         )}

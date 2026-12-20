@@ -39,8 +39,8 @@ function ActivityFeed() {
             title: "New User Registered",
             description: "A new user named Sarah joined the platform.",
             time: "1 hour ago",
-            color: "#8b5cf6", // purple
-            bgColor: "bg-purple-100 dark:bg-purple-900/30"
+            color: "#60a5fa", // purple
+            bgColor: "bg-blue-100 dark:bg-blue-900/30"
         },
         {
             id: 5,

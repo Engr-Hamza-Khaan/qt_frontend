@@ -183,7 +183,7 @@ function RepairPage() {
             </div>
           </div>
 
-          <div className="p-3 bg-neon-purple/10 border border-neon-purple/20 rounded-xl text-xs text-slate-300">
+          <div className="p-3 bg-[#60a5fa]/10 border border-[#60a5fa]/20 rounded-xl text-xs text-slate-300">
             <span className="font-semibold text-white block mb-0.5">Next Steps:</span>
             We will contact you at <span className="text-[#60a5fa] font-medium">{successTicket.customerEmail}</span> with shipping instructions or drop-off time slot and diagnostic quote.
           </div>
@@ -225,7 +225,7 @@ function RepairPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
       <div className="flex items-center gap-3 mb-2">
-        <div className="p-2.5 rounded-2xl bg-neon-purple/20 border border-neon-purple/30 text-[#60a5fa]">
+        <div className="p-2.5 rounded-2xl bg-[#60a5fa]/20 border border-[#60a5fa]/30 text-[#60a5fa]">
           <Wrench className="w-7 h-7" />
         </div>
         <div>
@@ -358,7 +358,7 @@ function RepairPage() {
                   onClick={() => setForm({ ...form, deviceModel: dev })}
                   className={`text-xs px-2.5 py-1 rounded-lg border transition ${
                     form.deviceModel === dev
-                      ? 'bg-neon-purple text-white border-neon-purple font-semibold shadow-sm'
+                      ? 'bg-[#60a5fa] text-white border-[#60a5fa] font-semibold shadow-sm'
                       : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
                   }`}
                 >
@@ -429,7 +429,6 @@ function RepairPage() {
               >
                 <option value="Normal">Standard Turnaround (2–4 business days)</option>
                 <option value="Urgent">Urgent / Rush Service (Priority diagnostic)</option>
-                <option value="Low">Flexible / Low Priority</option>
               </select>
             </div>
           </div>
@@ -467,7 +466,7 @@ function RepairPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2.5 rounded-xl border border-dashed border-white/20 hover:border-neon-purple/60 bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold flex items-center gap-2 transition"
+                className="px-4 py-2.5 rounded-xl border border-dashed border-white/20 hover:border-[#60a5fa]/60 bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold flex items-center gap-2 transition"
               >
                 <Upload className="w-4 h-4 text-[#60a5fa]" />
                 Upload Photos / Damage Proof

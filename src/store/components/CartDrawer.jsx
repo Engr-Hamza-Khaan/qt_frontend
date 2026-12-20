@@ -12,8 +12,8 @@ function CartDrawer() {
   return (
     <div className="fixed inset-0 z-[200]">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
-      <div className="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:right-0 sm:left-auto h-[min(85vh,100dvh)] sm:h-full w-full sm:max-w-md flex flex-col animate-slide-up-drawer sm:animate-slide-in store-glass-panel rounded-t-2xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-neon-purple/30">
-        <div className="flex items-center justify-between p-5 border-b border-neon-purple/20">
+      <div className="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:right-0 sm:left-auto h-[min(85vh,100dvh)] sm:h-full w-full sm:max-w-md flex flex-col animate-slide-up-drawer sm:animate-slide-in store-glass-panel rounded-t-2xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-[#60a5fa]/30">
+        <div className="flex items-center justify-between p-5 border-b border-[#60a5fa]/20">
           <h2 className="text-lg font-bold text-white flex items-center gap-2 font-display">
             <ShoppingBag className="w-5 h-5 text-[#60a5fa]" /> Cart ({itemCount})
           </h2>
@@ -38,7 +38,7 @@ function CartDrawer() {
           ) : (
             items.map((item) => (
               <div key={item.variationId} className="flex gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
-                <div className="w-16 h-16 rounded-lg bg-black/30 border border-neon-purple/20 overflow-hidden shrink-0">
+                <div className="w-16 h-16 rounded-lg bg-black/30 border border-[#60a5fa]/20 overflow-hidden shrink-0">
                   {item.image && (
                     <img src={getMediaUrl(item.image)} alt="" className="w-full h-full object-contain p-1" />
                   )}
@@ -55,7 +55,7 @@ function CartDrawer() {
                       </span>
                     )}
                     {item.bundle && (
-                      <span className="text-[10px] px-1.5 py-0.2 rounded font-medium text-[#60a5fa] bg-purple-500/10">
+                      <span className="text-[10px] px-1.5 py-0.2 rounded font-medium text-[#60a5fa] bg-[#60a5fa]/10">
                         {item.bundle}
                       </span>
                     )}
@@ -92,7 +92,7 @@ function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="p-5 border-t border-neon-purple/20 space-y-3">
+          <div className="p-5 border-t border-[#60a5fa]/20 space-y-3">
             <div className="flex justify-between text-sm">
               <span className="text-gray-400">Subtotal</span>
               <span className="font-bold text-white">{formatCurrency(subtotal)}</span>

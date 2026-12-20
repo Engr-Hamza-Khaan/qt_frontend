@@ -152,7 +152,7 @@ const POPUP_TEMPLATES = [
 ];
 
 const PRESET_THEMES = [
-  { id: 'neon-purple', name: 'Neon Purple (Signature)', color: '#a855f7' },
+  { id: 'neon-purple', name: 'Neon Purple (Signature)', color: '#60a5fa' },
   { id: 'cyber-flame', name: 'Cyber Flame (Crimson)', color: '#f43f5e' },
   { id: 'emerald-rush', name: 'Emerald Rush (Mint)', color: '#10b981' },
   { id: 'royal-blue', name: 'Royal Blue (Sapphire)', color: '#3b82f6' },
@@ -178,7 +178,7 @@ export default function PopupSettings() {
     presetTheme: 'neon-purple',
     customBg: '#120d24',
     textColor: '#ffffff',
-    accentColor: '#a855f7',
+    accentColor: '#60a5fa',
     position: 'center',
     animation: 'scale-up',
     triggerType: 'delay',
@@ -354,7 +354,7 @@ export default function PopupSettings() {
           <div
             className={`w-12 h-12 rounded-2xl flex items-center justify-center font-bold transition-all ${
               form.active
-                ? 'bg-purple-500/20 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30'
+                ? 'bg-[#60a5fa]/20 text-[#60a5fa] dark:text-[#60a5fa] border border-[#60a5fa]/30'
                 : 'bg-slate-100 text-slate-400 dark:bg-slate-800 border border-slate-200 dark:border-slate-700'
             }`}
           >
@@ -388,7 +388,7 @@ export default function PopupSettings() {
             onChange={(e) => setForm({ ...form, active: e.target.checked })}
             className="sr-only peer"
           />
-          <div className="w-14 h-7 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-slate-600 peer-checked:bg-purple-600"></div>
+          <div className="w-14 h-7 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-slate-600 peer-checked:bg-blue-500"></div>
         </label>
       </div>
 
@@ -403,7 +403,7 @@ export default function PopupSettings() {
               key={tmpl.id}
               type="button"
               onClick={() => handleApplyTemplate(tmpl)}
-              className="p-3.5 text-left rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 hover:border-purple-500/50 hover:shadow-lg transition-all group"
+              className="p-3.5 text-left rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 hover:border-[#60a5fa]/50 hover:shadow-lg transition-all group"
             >
               <div className="font-bold text-xs text-slate-800 dark:text-white group-hover:text-[#60a5fa] dark:group-hover:text-[#60a5fa] flex items-center justify-between">
                 <span>{tmpl.name}</span>
@@ -466,7 +466,7 @@ export default function PopupSettings() {
               }`}
             >
               <span>Leads</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-purple-500/20 text-[#60a5fa] dark:text-[#60a5fa] font-extrabold">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#60a5fa]/20 text-[#60a5fa] dark:text-[#60a5fa] font-extrabold">
                 {form.leads?.length || 0}
               </span>
             </button>
@@ -493,7 +493,7 @@ export default function PopupSettings() {
                       onClick={() => setForm({ ...form, presetTheme: th.id })}
                       className={`p-3 rounded-2xl border text-left flex items-center gap-2.5 transition ${
                         form.presetTheme === th.id
-                          ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30 font-bold'
+                          ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30 font-bold'
                           : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
                       }`}
                     >
@@ -695,7 +695,7 @@ export default function PopupSettings() {
                     onClick={() => setForm({ ...form, triggerType: 'delay' })}
                     className={`p-4 rounded-2xl border cursor-pointer transition ${
                       form.triggerType === 'delay'
-                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30'
+                        ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
                     }`}
                   >
@@ -712,7 +712,7 @@ export default function PopupSettings() {
                     onClick={() => setForm({ ...form, triggerType: 'scroll' })}
                     className={`p-4 rounded-2xl border cursor-pointer transition ${
                       form.triggerType === 'scroll'
-                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30'
+                        ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
                     }`}
                   >
@@ -729,7 +729,7 @@ export default function PopupSettings() {
                     onClick={() => setForm({ ...form, triggerType: 'exit_intent' })}
                     className={`p-4 rounded-2xl border cursor-pointer transition ${
                       form.triggerType === 'exit_intent'
-                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30'
+                        ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
                     }`}
                   >
@@ -746,7 +746,7 @@ export default function PopupSettings() {
                     onClick={() => setForm({ ...form, triggerType: 'immediate' })}
                     className={`p-4 rounded-2xl border cursor-pointer transition ${
                       form.triggerType === 'immediate'
-                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30'
+                        ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
                     }`}
                   >
@@ -775,7 +775,7 @@ export default function PopupSettings() {
                     step="1"
                     value={form.delaySeconds}
                     onChange={(e) => setForm({ ...form, delaySeconds: parseInt(e.target.value, 10) })}
-                    className="w-full accent-purple-600"
+                    className="w-full accent-blue-500"
                   />
                   <div className="flex justify-between text-[10px] text-slate-400">
                     <span>1s (Instant)</span>
@@ -824,7 +824,7 @@ export default function PopupSettings() {
                     type="checkbox"
                     checked={form.autoClose}
                     onChange={(e) => setForm({ ...form, autoClose: e.target.checked })}
-                    className="w-4 h-4 accent-purple-600 cursor-pointer"
+                    className="w-4 h-4 accent-blue-500 cursor-pointer"
                   />
                 </div>
 
@@ -890,7 +890,7 @@ export default function PopupSettings() {
                     onClick={() => setForm({ ...form, actionType: 'copy_coupon' })}
                     className={`p-3.5 rounded-2xl border text-left transition ${
                       form.actionType === 'copy_coupon'
-                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30'
+                        ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30'
                         : 'border-slate-200 dark:border-slate-800'
                     }`}
                   >
@@ -908,7 +908,7 @@ export default function PopupSettings() {
                     onClick={() => setForm({ ...form, actionType: 'redirect' })}
                     className={`p-3.5 rounded-2xl border text-left transition ${
                       form.actionType === 'redirect'
-                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30'
+                        ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30'
                         : 'border-slate-200 dark:border-slate-800'
                     }`}
                   >
@@ -926,7 +926,7 @@ export default function PopupSettings() {
                     onClick={() => setForm({ ...form, actionType: 'newsletter' })}
                     className={`p-3.5 rounded-2xl border text-left transition ${
                       form.actionType === 'newsletter'
-                        ? 'border-purple-500 bg-purple-50/50 dark:bg-purple-950/30'
+                        ? 'border-[#60a5fa] bg-blue-50/50 dark:bg-blue-950/30'
                         : 'border-slate-200 dark:border-slate-800'
                     }`}
                   >
@@ -1147,7 +1147,7 @@ export default function PopupSettings() {
             >
               {/* Fake storefront background mock */}
               <div className="absolute inset-0 p-4 opacity-25 filter blur-[1px] select-none pointer-events-none space-y-4">
-                <div className="h-6 w-32 bg-purple-500/40 rounded-lg"></div>
+                <div className="h-6 w-32 bg-[#60a5fa]/40 rounded-lg"></div>
                 <div className="h-28 w-full bg-slate-800 rounded-2xl"></div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="h-24 bg-slate-800 rounded-xl"></div>

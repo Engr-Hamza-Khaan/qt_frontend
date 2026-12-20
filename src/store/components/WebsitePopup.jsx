@@ -17,13 +17,13 @@ import { storeApi } from '../api';
 const THEME_STYLES = {
   'neon-purple': {
     wrapper:
-      'bg-slate-950/95 border border-purple-500/40 shadow-[0_0_50px_rgba(168,85,247,0.35)] text-white',
-    badge: 'bg-purple-500/20 text-[#60a5fa] border border-purple-500/40',
+      'bg-slate-950/95 border border-[#60a5fa]/40 shadow-[0_0_50px_rgba(96, 165, 250,0.35)] text-white',
+    badge: 'bg-[#60a5fa]/20 text-[#60a5fa] border border-[#60a5fa]/40',
     primaryBtn:
-      'bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-[0_0_25px_rgba(168,85,247,0.5)]',
+      'bg-gradient-to-r from-blue-500 via-blue-500 to-indigo-600 hover:from-[#60a5fa] hover:to-indigo-500 text-white shadow-[0_0_25px_rgba(96, 165, 250,0.5)]',
     accent: 'text-[#60a5fa]',
-    codeBg: 'bg-purple-950/70 border-purple-500/40 text-[#60a5fa]',
-    progressBar: 'bg-gradient-to-r from-purple-500 to-fuchsia-500',
+    codeBg: 'bg-blue-950/70 border-[#60a5fa]/40 text-[#60a5fa]',
+    progressBar: 'bg-gradient-to-r from-[#60a5fa] to-[#60a5fa]',
   },
   'cyber-flame': {
     wrapper:
@@ -50,7 +50,7 @@ const THEME_STYLES = {
       'bg-slate-950/95 border border-blue-500/40 shadow-[0_0_50px_rgba(59,130,246,0.35)] text-white',
     badge: 'bg-blue-500/20 text-blue-300 border border-blue-500/40',
     primaryBtn:
-      'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-[0_0_25px_rgba(59,130,246,0.5)]',
+      'bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 hover:from-blue-500 hover:to-[#60a5fa] text-white shadow-[0_0_25px_rgba(59,130,246,0.5)]',
     accent: 'text-blue-400',
     codeBg: 'bg-blue-950/70 border-blue-500/40 text-blue-200',
     progressBar: 'bg-gradient-to-r from-blue-500 to-indigo-500',
@@ -300,13 +300,13 @@ export default function WebsitePopup({ previewConfig = null }) {
     ? {
         backgroundColor: popupData.customBg || '#120d24',
         color: popupData.textColor || '#ffffff',
-        borderColor: popupData.accentColor || '#a855f7',
+        borderColor: popupData.accentColor || '#60a5fa',
       }
     : {};
 
   const customBtnStyle = isCustom
     ? {
-        backgroundColor: popupData.accentColor || '#a855f7',
+        backgroundColor: popupData.accentColor || '#60a5fa',
         color: popupData.textColor || '#ffffff',
       }
     : {};

@@ -196,7 +196,7 @@ function WishlistPage() {
                       className={`flex-1 py-2 px-2.5 rounded-xl font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition ${
                         product.inStock === false
                           ? 'bg-gray-800 text-gray-500 cursor-not-allowed border border-white/5'
-                          : 'bg-gradient-to-r from-neon-purple to-indigo-600 hover:from-neon-purple-light hover:to-indigo-500 text-white shadow-neon-purple/50'
+                          : 'bg-gradient-to-r from-[#60a5fa] to-indigo-600 hover:from-blue-300 hover:to-indigo-500 text-white shadow-neon-purple/50'
                       }`}
                     >
                       <ShoppingCart className="w-3.5 h-3.5" />

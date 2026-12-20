@@ -274,9 +274,10 @@ function ProductList() {
   }, [selectedCatObj, categoryId]);
 
   const isGiftCardCategory = useMemo(() => {
+    if (categoryId === 'gift-card-default') return true;
     if (!selectedCatObj) return false;
     return `${selectedCatObj.name || ''} ${selectedCatObj.slug || ''}`.toLowerCase().includes('gift');
-  }, [selectedCatObj]);
+  }, [selectedCatObj, categoryId]);
 
   useEffect(() => {
     if (!isGiftCardCategory) return;
@@ -950,7 +951,7 @@ function ProductList() {
             <button 
               type="button"
               onClick={() => setShowAnalyticsModal(true)}
-              className="flex items-center gap-2 px-3.5 py-2.5 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:hover:bg-purple-900/60 text-[#60a5fa] dark:text-[#60a5fa] rounded-xl transition-all font-semibold text-xs sm:text-sm border border-purple-200 dark:border-purple-800/60"
+              className="flex items-center gap-2 px-3.5 py-2.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 text-[#60a5fa] dark:text-[#60a5fa] rounded-xl transition-all font-semibold text-xs sm:text-sm border border-blue-200 dark:border-blue-700/60"
             >
               <TrendingUp className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               <span>Search Analytics</span>
@@ -1030,7 +1031,7 @@ function ProductList() {
           >
             <option value="">All Categories</option>
             {categories.map(c => (
-              <option key={c.id} value={c.id}>{c.name} ({c.platform})</option>
+              <option key={c.id} value={c.id}>{c.name}</option>
             ))}
           </select>
 
@@ -1107,7 +1108,7 @@ function ProductList() {
                           <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                             <span className="text-[11px] text-slate-400">Model: {p.modelNumber || 'N/A'}</span>
                             {p.aliases && p.aliases.length > 0 && (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 bg-purple-50 dark:bg-purple-950/40 text-[#60a5fa] dark:text-[#60a5fa] rounded text-[10px] font-semibold border border-purple-200 dark:border-purple-800/40" title={`Aliases: ${p.aliases.join(', ')}`}>
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 bg-blue-50 dark:bg-blue-950/40 text-[#60a5fa] dark:text-[#60a5fa] rounded text-[10px] font-semibold border border-blue-200 dark:border-blue-700/40" title={`Aliases: ${p.aliases.join(', ')}`}>
                                 <Sparkles className="w-2.5 h-2.5" />
                                 {p.aliases.slice(0, 2).join(', ')}{p.aliases.length > 2 ? ` +${p.aliases.length - 2}` : ''}
                               </span>
@@ -1276,13 +1277,14 @@ function ProductList() {
                     {categories.length > 0 ? (
                       categories.map((c) => (
                         <option key={c.id} value={c.id}>
-                          {c.name} {c.platform ? `(${c.platform})` : ''}
+                          {c.name}
                         </option>
                       ))
                     ) : (
                       <>
                         <option value="game-default">Game</option>
                         <option value="console-default">Console</option>
+                        <option value="gift-card-default">Gift Card</option>
                       </>
                     )}
                   </select>
@@ -1611,7 +1613,7 @@ function ProductList() {
                           type="text"
                           value={searchKeywords}
                           onChange={(e) => setSearchKeywords(e.target.value)}
-                          className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 dark:text-white"
+                          className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/50 dark:text-white"
                           placeholder="e.g. GTA 5, GTA V, Grand Theft Auto 5, RDR, RDR1, BO6, PS5"
                         />
                       </div>
@@ -1682,7 +1684,99 @@ function ProductList() {
                 ) : (
                   /* CONSOLE / HARDWARE / GENERAL CATEGORY FORM */
                   <>
-                    {/* 2. PRODUCT TITLE & VARIANT (with existing MODEL NUMBER preserved) */}
+                    {/* 2. PRODUCT TITLE & REGION (Gift Card) OR VARIANT & MODEL NUMBER (Console) */}
+                    {isGiftCardCategory ? (
+                      <>
+                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                          <div className="sm:col-span-6 space-y-1">
+                            <label className="text-xs font-semibold text-slate-500 uppercase">PRODUCT TITLE</label>
+                            <input
+                              type="text"
+                              required
+                              value={title}
+                              onChange={(e) => setTitle(e.target.value)}
+                              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:text-white"
+                              placeholder="e.g. PlayStation $50 Gift Card"
+                            />
+                          </div>
+
+                          <div className="sm:col-span-6 space-y-1">
+                            <label className="text-xs font-semibold text-slate-500 uppercase">REGION</label>
+                            <select
+                              value={region}
+                              onChange={(e) => setRegion(e.target.value)}
+                              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:text-white"
+                            >
+                              {GIFT_CARD_REGIONS.map((r) => (
+                                <option key={r} value={r}>{r}</option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        {/* DESCRIPTION */}
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-slate-500 uppercase">DESCRIPTION</label>
+                          <textarea
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            rows="3"
+                            className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:text-white"
+                            placeholder="Provide details about specs, condition, features..."
+                          />
+                        </div>
+
+                        {/* PLATFORM, PRICE & MAX PRICE CAP */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div className="space-y-1">
+                            <label className="text-xs font-semibold text-slate-500 uppercase">Platform</label>
+                            <select
+                              value={platform}
+                              onChange={(e) => setPlatform(e.target.value)}
+                              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:text-white"
+                            >
+                              {GIFT_CARD_PLATFORMS.map((p) => (
+                                <option key={p} value={p}>{p}</option>
+                              ))}
+                              {platform && !GIFT_CARD_PLATFORMS.includes(platform) && (
+                                <option value={platform}>{platform}</option>
+                              )}
+                            </select>
+                          </div>
+
+                          <div className="space-y-1">
+                            <label className="text-xs font-semibold text-slate-500 uppercase">PRICE</label>
+                            <input
+                              type="number"
+                              min="0"
+                              step="0.01"
+                              value={price}
+                              onChange={(e) => setPrice(e.target.value)}
+                              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:text-white"
+                              placeholder="e.g. 5000"
+                            />
+                          </div>
+
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between">
+                              <label className="text-xs font-semibold text-slate-500 uppercase">MAX PRICE CAP</label>
+                              <span className="text-[10px] text-amber-500 font-semibold">Mandatory</span>
+                            </div>
+                            <input
+                              type="number"
+                              min="0"
+                              step="0.01"
+                              required
+                              value={maxPriceCap}
+                              onChange={(e) => setMaxPriceCap(e.target.value)}
+                              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-amber-500/40 dark:border-amber-500/30 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 dark:text-white"
+                              placeholder="Mandatory (e.g - 5,000)"
+                            />
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                       <div className="sm:col-span-6 space-y-1">
                         <label className="text-xs font-semibold text-slate-500 uppercase">PRODUCT TITLE</label>
@@ -1696,24 +1790,6 @@ function ProductList() {
                         />
                       </div>
 
-{isGiftCardCategory ? (
-<>
-                      <div className="sm:col-span-3 space-y-1">
-                        <label className="text-xs font-semibold text-slate-500 uppercase">REGION</label>
-                        <select
-                          value={region}
-                          onChange={(e) => setRegion(e.target.value)}
-                          className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:text-white"
-                        >
-                          {GIFT_CARD_REGIONS.map((r) => (
-                            <option key={r} value={r}>{r}</option>
-                          ))}
-                        </select>
-                      </div>
-
-</>
-) : (
-<>
                       <div className="sm:col-span-3 space-y-1">
                         <label className="text-xs font-semibold text-slate-500 uppercase">VARIANT</label>
                         <select
@@ -1732,8 +1808,6 @@ function ProductList() {
                         </select>
                       </div>
 
-</>
-)}
                       <div className="sm:col-span-3 space-y-1">
                         <label className="text-xs font-semibold text-slate-500 uppercase">MODEL NUMBER</label>
                         <input
@@ -1779,10 +1853,10 @@ function ProductList() {
                           onChange={(e) => setPlatform(e.target.value)}
                           className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:text-white"
                         >
-                          {(isGiftCardCategory ? GIFT_CARD_PLATFORMS : ['PS5', 'PS4', 'PS3', 'PS2', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'PC', 'Retro', 'Accessories']).map((p) => (
+                          {['PS5', 'PS4', 'PS3', 'PS2', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'PC', 'Retro', 'Accessories'].map((p) => (
                             <option key={p} value={p}>{p}</option>
                           ))}
-                          {platform && !(isGiftCardCategory ? GIFT_CARD_PLATFORMS : ['PS5', 'PS4', 'PS3', 'PS2', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'PC', 'Retro', 'Accessories']).includes(platform) && (
+                          {platform && !['PS5', 'PS4', 'PS3', 'PS2', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch', 'PC', 'Retro', 'Accessories'].includes(platform) && (
                             <option value={platform}>{platform}</option>
                           )}
                         </select>
@@ -1857,6 +1931,8 @@ function ProductList() {
                         />
                       </div>
                     </div>
+                      </>
+                    )}
 
                     {/* 6. PRODUCT IMAGES */}
                     <div className="bg-slate-50 dark:bg-slate-950/40 p-4 rounded-2xl border border-slate-200/50 dark:border-slate-800 space-y-3">
@@ -1976,7 +2052,7 @@ function ProductList() {
                             type="text"
                             value={aliases}
                             onChange={(e) => setAliases(e.target.value)}
-                            className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 dark:text-white"
+                            className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/50 dark:text-white"
                             placeholder="e.g. GTA 5, GTA V, Grand Theft Auto 5, RDR, RDR1, BO6, PS5"
                           />
                         </div>
@@ -2729,7 +2805,7 @@ function ProductList() {
                       value={varSearchKeywords} 
                       onChange={(e) => setVarSearchKeywords(e.target.value)}
                       placeholder="e.g. GTA 5, RDR, PS5, Deluxe Edition" 
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 dark:text-white"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/50 dark:text-white"
                     />
                   </div>
 
@@ -2805,7 +2881,7 @@ function ProductList() {
                             return (
                               <tr 
                                 key={v.id} 
-                                className={`transition-colors ${isCurrentlyEditing ? 'bg-purple-500/10 dark:bg-purple-500/20' : 'hover:bg-slate-100/50 dark:hover:bg-slate-900/30'}`}
+                                className={`transition-colors ${isCurrentlyEditing ? 'bg-[#60a5fa]/10 dark:bg-[#60a5fa]/20' : 'hover:bg-slate-100/50 dark:hover:bg-slate-900/30'}`}
                               >
                                 <td className="p-3 text-center">
                                   <div className="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mx-auto shrink-0 flex items-center justify-center">
@@ -2858,7 +2934,7 @@ function ProductList() {
                                       </span>
                                     )}
                                     {v.bundle && (
-                                      <span className="px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-[#60a5fa] dark:text-[#60a5fa] text-[10px] font-medium">
+                                      <span className="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-[#60a5fa] dark:text-[#60a5fa] text-[10px] font-medium">
                                         {v.bundle}
                                       </span>
                                     )}

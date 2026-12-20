@@ -125,7 +125,7 @@ export default function StickCalibrationModal({
 
       // Draw Canvases
       drawRangeCanvas(rangeCanvasLRef.current, curLx, curLy, data.left.path, data.left.sectors, '#38bdf8');
-      drawRangeCanvas(rangeCanvasRRef.current, curRx, curRy, data.right.path, data.right.sectors, '#a855f7');
+      drawRangeCanvas(rangeCanvasRRef.current, curRx, curRy, data.right.path, data.right.sectors, '#60a5fa');
 
       animId = requestAnimationFrame(updateRangeLoop);
     };
@@ -428,7 +428,7 @@ export default function StickCalibrationModal({
               onClick={() => setActiveTab('circularity')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'circularity'
-                  ? 'bg-purple-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.5)]'
+                  ? 'bg-blue-500 text-white shadow-[0_0_12px_rgba(96, 165, 250,0.5)]'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -521,7 +521,7 @@ export default function StickCalibrationModal({
                   <button
                     type="button"
                     onClick={() => setActiveTab('circularity')}
-                    className="px-3 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-md"
+                    className="px-3 py-1 bg-blue-500 hover:bg-[#60a5fa] text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-md"
                   >
                     <span>Check Circularity</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -553,7 +553,7 @@ export default function StickCalibrationModal({
                     onClick={() => setSelectedCircStick('right')}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                       selectedCircStick === 'right'
-                        ? 'bg-purple-500 text-white shadow-md'
+                        ? 'bg-[#60a5fa] text-white shadow-md'
                         : 'text-gray-400 hover:text-white'
                     }`}
                   >
@@ -572,7 +572,7 @@ export default function StickCalibrationModal({
               </div>
 
               {/* Sony Benchmark Info Alert matching dualshock-tools */}
-              <div className="bg-purple-950/40 border border-purple-500/30 rounded-xl p-3 text-xs text-[#60a5fa]/90 leading-relaxed">
+              <div className="bg-blue-950/40 border border-[#60a5fa]/30 rounded-xl p-3 text-xs text-[#60a5fa]/90 leading-relaxed">
                 <div className="font-bold text-[#60a5fa] flex items-center gap-1.5 mb-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Average circularity error: Aim for 7–9%</span>
@@ -653,7 +653,7 @@ export default function StickCalibrationModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-blue-500 hover:bg-[#60a5fa] text-white shadow-[0_0_15px_rgba(96, 165, 250,0.5)] transition-all cursor-pointer"
             >
               Done Testing
             </button>

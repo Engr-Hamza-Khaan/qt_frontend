@@ -208,21 +208,21 @@ export default function TermsModal() {
       aria-modal="true"
       aria-labelledby="terms-modal-title"
     >
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-[#090514] border border-neon-purple/30 shadow-[0_0_50px_rgba(124,22,201,0.25)] text-gray-200 overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-[#090514] border border-[#60a5fa]/30 shadow-[0_0_50px_rgba(37, 99, 235,0.25)] text-gray-200 overflow-hidden">
         {/* Glow ambient decoration */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-neon-purple/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#60a5fa]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Modal Header */}
-        <div className="relative z-10 p-4 sm:p-6 border-b border-neon-purple/20 bg-gradient-to-r from-purple-950/60 via-[#100824]/80 to-purple-950/60 flex flex-col gap-4">
+        <div className="relative z-10 p-4 sm:p-6 border-b border-[#60a5fa]/20 bg-gradient-to-r from-blue-950/60 via-[#100824]/80 to-blue-950/60 flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-[#60a5fa] shadow-lg shadow-purple-900/30 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#60a5fa]/20 border border-[#60a5fa]/40 flex items-center justify-center text-[#60a5fa] shadow-lg shadow-blue-900/30 shrink-0">
                 <ScrollText className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-neon-purple/25 text-[#60a5fa] border border-neon-purple/40">
+                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-[#60a5fa]/25 text-[#60a5fa] border border-[#60a5fa]/40">
                     {termsData.bannerBadge || 'Quickturn Gaming Policies'}
                   </span>
                   <span className="text-xs text-gray-400">
@@ -287,7 +287,7 @@ export default function TermsModal() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search within terms (e.g. repair, COD)..."
-                className="w-full text-xs pl-8 pr-7 py-2 rounded-xl bg-black/50 border border-neon-purple/25 text-white placeholder-gray-500 focus:outline-none focus:border-neon-purple focus:ring-1 focus:ring-neon-purple/50"
+                className="w-full text-xs pl-8 pr-7 py-2 rounded-xl bg-black/50 border border-[#60a5fa]/25 text-white placeholder-gray-500 focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa]/50"
               />
               {searchQuery && (
                 <button
@@ -312,7 +312,7 @@ export default function TermsModal() {
                     key={sec.id || idx}
                     type="button"
                     onClick={() => scrollToSection(sec.id || idx)}
-                    className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 hover:border-neon-purple/50 hover:bg-neon-purple/15 text-gray-300 hover:text-white transition whitespace-nowrap shrink-0 font-medium"
+                    className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 hover:border-[#60a5fa]/50 hover:bg-[#60a5fa]/15 text-gray-300 hover:text-white transition whitespace-nowrap shrink-0 font-medium"
                   >
                     {shortLabel}
                   </button>
@@ -334,7 +334,7 @@ export default function TermsModal() {
           )}
 
           {filteredSections.length === 0 ? (
-            <div className="text-center py-12 px-4 rounded-xl border border-dashed border-neon-purple/20 text-gray-400">
+            <div className="text-center py-12 px-4 rounded-xl border border-dashed border-[#60a5fa]/20 text-gray-400">
               <ScrollText className="w-8 h-8 mx-auto mb-2 text-[#60a5fa]/50" />
               <p className="font-semibold text-white">No matching policy sections found</p>
               <p className="text-xs text-gray-400 mt-1">
@@ -343,7 +343,7 @@ export default function TermsModal() {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="mt-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-purple/20 text-[#60a5fa] hover:bg-neon-purple/30 transition"
+                className="mt-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#60a5fa]/20 text-[#60a5fa] hover:bg-[#60a5fa]/30 transition"
               >
                 Clear Search Filter
               </button>
@@ -353,10 +353,10 @@ export default function TermsModal() {
               <div
                 key={sec.id || idx}
                 id={`terms-sec-${sec.id || idx}`}
-                className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-neon-purple/15 hover:border-neon-purple/35 transition space-y-2 group"
+                className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-[#60a5fa]/15 hover:border-[#60a5fa]/35 transition space-y-2 group"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-neon-purple shadow-[0_0_8px_#7c16c9]" />
+                  <span className="w-2 h-2 rounded-full bg-[#60a5fa] shadow-[0_0_8px_#2563eb]" />
                   <h3 className="text-sm sm:text-base font-bold text-white font-display tracking-tight">
                     {sec.heading}
                   </h3>
@@ -369,7 +369,7 @@ export default function TermsModal() {
           )}
 
           {/* Support & Contact Details in Modal */}
-          <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-br from-black/60 to-purple-950/30 border border-neon-purple/20 text-xs text-gray-400 space-y-3 mt-6">
+          <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-br from-black/60 to-blue-950/30 border border-[#60a5fa]/20 text-xs text-gray-400 space-y-3 mt-6">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#60a5fa]" />
               <h4 className="font-bold text-white text-sm font-display">
@@ -383,7 +383,7 @@ export default function TermsModal() {
               {termsData.contactEmail && (
                 <a
                   href={`mailto:${termsData.contactEmail}`}
-                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-neon-purple/40 text-gray-300 hover:text-[#60a5fa] transition"
+                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-[#60a5fa]/40 text-gray-300 hover:text-[#60a5fa] transition"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                   <span className="truncate">{termsData.contactEmail}</span>
@@ -394,7 +394,7 @@ export default function TermsModal() {
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-neon-purple/40 text-gray-300 hover:text-[#60a5fa] transition"
+                  className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/10 hover:border-[#60a5fa]/40 text-gray-300 hover:text-[#60a5fa] transition"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
                   <span>{termsData.contactPhone || WHATSAPP_DISPLAY}</span>
@@ -411,7 +411,7 @@ export default function TermsModal() {
         </div>
 
         {/* Modal Bottom Footer Action Bar */}
-        <div className="relative z-10 p-3 sm:p-4 border-t border-neon-purple/20 bg-[#090514] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="relative z-10 p-3 sm:p-4 border-t border-[#60a5fa]/20 bg-[#090514] flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-gray-400">
             <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>By proceeding with transactions on Quickturn, you accept these terms.</span>
@@ -428,7 +428,7 @@ export default function TermsModal() {
             <button
               type="button"
               onClick={handleAccept}
-              className="flex-1 sm:flex-none px-6 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#7c16c9] to-indigo-600 hover:from-purple-600 hover:to-indigo-500 text-white shadow-[0_0_20px_rgba(124,22,201,0.4)] transition"
+              className="flex-1 sm:flex-none px-6 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#2563eb] to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-[0_0_20px_rgba(37, 99, 235,0.4)] transition"
             >
               I Understand &amp; Agree
             </button>

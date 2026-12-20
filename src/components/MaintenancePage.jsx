@@ -11,7 +11,7 @@ export default function MaintenancePage({ checking, secondsLeft, onRetry }) {
   return (
     <div className="min-h-screen bg-navy-950 text-white flex items-center justify-center px-4 relative overflow-hidden">
       <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-neon-blue/20 blur-3xl" />
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-neon-purple/20 blur-3xl" />
+      <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#60a5fa]/20 blur-3xl" />
 
       <div className="relative w-full max-w-lg text-center animate-slide-up">
         <div className="mx-auto mb-8 w-24 h-24 rounded-3xl bg-store-surface border border-store-border shadow-navy-glow flex items-center justify-center animate-float">

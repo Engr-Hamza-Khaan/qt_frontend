@@ -11,7 +11,7 @@ function AxisReadout({ gamepad }) {
           <div className="flex-1 h-2 rounded-full bg-white/10 overflow-hidden relative">
             <div className="absolute inset-y-0 left-1/2 w-px bg-white/20" />
             <div
-              className="absolute top-0 bottom-0 rounded-full bg-neon-purple/70"
+              className="absolute top-0 bottom-0 rounded-full bg-[#60a5fa]/70"
               style={{
                 left: value >= 0 ? '50%' : `${50 + value * 50}%`,
                 width: `${Math.abs(value) * 50}%`,

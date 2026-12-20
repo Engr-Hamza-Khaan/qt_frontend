@@ -829,7 +829,7 @@ export default function InvoiceList() {
               </h3>
               <p className="text-[11px] text-slate-400 mt-0.5">Paid vs Total Invoiced</p>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-2xl bg-[#60a5fa]/10 text-[#60a5fa] dark:text-[#60a5fa] flex items-center justify-center font-bold">
               <CreditCard className="w-6 h-6" />
             </div>
           </div>

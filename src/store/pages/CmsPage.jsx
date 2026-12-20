@@ -24,7 +24,7 @@ function CmsPage() {
   if (isTermsSlug) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-4 animate-fade-in">
-        <div className="w-16 h-16 rounded-2xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-[#60a5fa] mx-auto shadow-lg shadow-purple-900/30">
+        <div className="w-16 h-16 rounded-2xl bg-[#60a5fa]/20 border border-[#60a5fa]/40 flex items-center justify-center text-[#60a5fa] mx-auto shadow-lg shadow-blue-900/30">
           <ScrollText className="w-8 h-8" />
         </div>
         <h1 className="text-2xl font-bold text-white font-display">Terms &amp; Conditions</h1>

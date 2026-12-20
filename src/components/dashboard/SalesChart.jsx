@@ -2,7 +2,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import Card from '../ui/Card';
 import { formatNumber } from '../../utils/formatters';
 
-const COLORS = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b'];
+const COLORS = ['#3b82f6', '#60a5fa', '#10b981', '#f59e0b'];
 
 function SalesChart({ inventory = {} }) {
   const totalStock = parseInt(inventory.totalStock || inventory.dataValues?.totalStock || 0, 10);

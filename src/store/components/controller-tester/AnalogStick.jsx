@@ -32,7 +32,7 @@ function AnalogStick({ label, x = 0, y = 0 }) {
           }}
         />
         <div
-          className="absolute w-5 h-5 rounded-full bg-neon-purple shadow-[0_0_12px_rgba(176,38,255,0.7)] transition-none"
+          className="absolute w-5 h-5 rounded-full bg-[#60a5fa] shadow-[0_0_12px_rgba(96, 165, 250,0.7)] transition-none"
           style={{
             left: `calc(50% + ${dotX}px - 10px)`,
             top: `calc(50% + ${dotY}px - 10px)`,

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle, Tag, ChevronLeft, ImagePlus } from 'lucide-react';
+import { CheckCircle, Tag, ChevronLeft, ImagePlus, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { storeApi } from '../api';
 import { formatCurrency } from '../../utils/formatters';
@@ -36,6 +36,8 @@ function CheckoutPage() {
   });
   const [cityZone, setCityZone] = useState('karachi');
   const [paymentMethod, setPaymentMethod] = useState('Cash on Delivery');
+  const [paymentProofFile, setPaymentProofFile] = useState(null);
+  const [paymentProofPreview, setPaymentProofPreview] = useState('');
   const [customerNotes, setCustomerNotes] = useState('');
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(null);
@@ -70,6 +72,37 @@ function CheckoutPage() {
     }
   };
 
+  const handlePaymentProofChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setError('Please select a valid image file for payment proof.');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setError('Payment proof image must be under 10MB.');
+      e.target.value = '';
+      return;
+    }
+    if (paymentProofPreview) URL.revokeObjectURL(paymentProofPreview);
+    setPaymentProofFile(file);
+    setPaymentProofPreview(URL.createObjectURL(file));
+    setError('');
+  };
+
+  const handleRemovePaymentProof = () => {
+    if (paymentProofPreview) URL.revokeObjectURL(paymentProofPreview);
+    setPaymentProofFile(null);
+    setPaymentProofPreview('');
+  };
+
+  useEffect(() => {
+    return () => {
+      if (paymentProofPreview) URL.revokeObjectURL(paymentProofPreview);
+    };
+  }, [paymentProofPreview]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!items.length) return;
@@ -77,6 +110,14 @@ function CheckoutPage() {
     setError('');
 
     try {
+      let paymentProofUrl;
+      if (paymentMethod === 'Bank Transfer' && paymentProofFile) {
+        const formData = new FormData();
+        formData.append('files', paymentProofFile);
+        const uploadRes = await storeApi.uploadServiceFiles(formData);
+        paymentProofUrl = uploadRes?.fileUrl || uploadRes?.fileUrls?.[0] || undefined;
+      }
+
       const res = await storeApi.checkout({
         items: cartItems,
         guest: {
@@ -90,6 +131,7 @@ function CheckoutPage() {
           receiverPhone: address.receiverPhone || guest.phoneNumber,
         },
         paymentMethod,
+        paymentProofUrl,
         customerNotes,
         couponCode: discount?.code || undefined,
         discountAmount: discountAmount || undefined,
@@ -179,14 +221,14 @@ function CheckoutPage() {
                     onClick={() => setCityZone(value)}
                     className={`relative p-3 rounded-xl border text-left transition-all ${
                       cityZone === value
-                        ? 'border-neon-purple bg-neon-purple/10 text-white'
+                        ? 'border-[#60a5fa] bg-[#60a5fa]/10 text-white'
                         : 'border-white/15 bg-white/5 text-gray-400 hover:border-white/30'
                     }`}
                   >
                     <span className="block font-semibold text-sm">{label}</span>
                     <span className="block text-[11px] mt-0.5 opacity-70">{sub}</span>
                     {cityZone === value && (
-                      <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-neon-purple" />
+                      <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#60a5fa]" />
                     )}
                   </button>
                 ))}
@@ -220,7 +262,7 @@ function CheckoutPage() {
               </div>
             ))}
 
-            <div className="border-t border-neon-purple/20 pt-4 space-y-2">
+            <div className="border-t border-[#60a5fa]/20 pt-4 space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400">Subtotal</span>
                 <span className="text-white">{formatCurrency(subtotal)}</span>
@@ -240,7 +282,7 @@ function CheckoutPage() {
                 </span>
                 <span className="text-white">{formatCurrency(deliveryCharge)}</span>
               </div>
-              <div className="flex justify-between text-lg font-bold text-white border-t border-neon-purple/20 pt-2">
+              <div className="flex justify-between text-lg font-bold text-white border-t border-[#60a5fa]/20 pt-2">
                 <span>Total</span>
                 <span>{formatCurrency(total)}</span>
               </div>
@@ -295,14 +337,45 @@ function CheckoutPage() {
 
           {paymentMethod === 'Bank Transfer' && (
             <div className="mt-6 p-4 sm:p-5 store-glass-panel space-y-4">
-              <div className="flex items-center justify-center h-40 rounded-xl border border-dashed border-neon-purple/40 bg-white/5 overflow-hidden">
-                {BANK_DETAILS.qrImage ? (
+              {BANK_DETAILS.qrImage && (
+                <div className="flex items-center justify-center h-40 rounded-xl border border-white/10 bg-white/5 overflow-hidden">
                   <img src={BANK_DETAILS.qrImage} alt="Bank transfer QR" className="h-full w-full object-contain" />
-                ) : (
-                  <div className="flex flex-col items-center gap-2 text-gray-500">
-                    <ImagePlus className="w-9 h-9" />
-                    <span className="text-xs">Insert image here</span>
+                </div>
+              )}
+
+              <div>
+                <p className="text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-2">
+                  Upload Payment Screenshot
+                </p>
+                {paymentProofPreview ? (
+                  <div className="relative h-40 rounded-xl border border-emerald-500/40 bg-black/40 overflow-hidden">
+                    <img
+                      src={paymentProofPreview}
+                      alt="Payment proof preview"
+                      className="h-full w-full object-contain"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleRemovePaymentProof}
+                      className="absolute top-2 right-2 p-1.5 rounded-full bg-black/75 hover:bg-rose-600 text-white transition"
+                      aria-label="Remove payment screenshot"
+                      title="Remove screenshot"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
                   </div>
+                ) : (
+                  <label className="flex flex-col items-center justify-center gap-2 h-40 rounded-xl border border-dashed border-[#60a5fa]/40 hover:border-[#60a5fa] bg-white/5 hover:bg-white/10 cursor-pointer transition text-gray-400 hover:text-white">
+                    <ImagePlus className="w-9 h-9" />
+                    <span className="text-xs font-medium">Click to upload payment screenshot</span>
+                    <span className="text-[10px] text-gray-500">PNG, JPG, WEBP (max 10MB)</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePaymentProofChange}
+                      className="hidden"
+                    />
+                  </label>
                 )}
               </div>
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { 
   DollarSign, Clock, Gamepad2, CheckCircle, Upload, X, Image as ImageIcon, 
   Phone, MapPin, Calendar, ShieldCheck, Eye, Sparkles, 
@@ -46,10 +46,20 @@ const EDITION_OPTIONS = [
 ];
 
 function SellPage() {
-  // Only suppliers (vendors) may post used console ads; customers get trade-in + browse.
+  // Only suppliers (vendors) may post used console ads; customers submit QuickTurn trade-in requests.
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
   const canPostAds = isVendor(user?.role);
-  const [activeTab, setActiveTab] = useState(canPostAds ? 'post-ad' : 'trade-in'); // 'post-ad', 'browse-ads', 'trade-in'
+  const tabParam = searchParams.get('tab');
+  const [activeTab, setActiveTab] = useState(
+    tabParam === 'browse-ads'
+      ? 'browse-ads'
+      : (canPostAds ? 'post-ad' : 'trade-in')
+  );
+
+  useEffect(() => {
+    if (tabParam === 'browse-ads') setActiveTab('browse-ads');
+  }, [tabParam]);
 
   // Used Console Ad Form State - Matches Console Category Fields
   const [form, setForm] = useState({
@@ -161,10 +171,11 @@ function SellPage() {
         }
       }
 
+      const isTradeIn = activeTab !== 'post-ad';
       const payload = {
         ...form,
         productName: form.title || `${form.brand} ${form.platform} ${form.variant}`,
-        listingType: 'Used Console Ad',
+        listingType: isTradeIn ? 'General Trade-In' : 'Used Console Ad',
         mediaUrls: uploadedMediaUrls,
       };
 
@@ -190,9 +201,10 @@ function SellPage() {
 
   // SUCCESS CONFIRMATION SCREEN
   if (successAd) {
-    const adRef = successAd.id 
-      ? `#AD-${successAd.id.slice(0, 8).toUpperCase()}`
-      : '#AD-LISTED';
+    const isTradeInSuccess = successAd.listingType === 'General Trade-In';
+    const adRef = successAd.id
+      ? `#${isTradeInSuccess ? 'TRD' : 'AD'}-${successAd.id.slice(0, 8).toUpperCase()}`
+      : isTradeInSuccess ? '#TRD-REQ' : '#AD-LISTED';
 
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
@@ -201,12 +213,16 @@ function SellPage() {
         </div>
 
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 mb-3">
-          <Clock className="w-3.5 h-3.5" /> 30-Day Listing Activated
+          <Clock className="w-3.5 h-3.5" /> {isTradeInSuccess ? 'Request Received' : 'Pending Admin Approval'}
         </span>
 
-        <h1 className="store-page-title mb-2 text-2xl sm:text-3xl">Your Used Console Ad is Live!</h1>
+        <h1 className="store-page-title mb-2 text-2xl sm:text-3xl">
+          {isTradeInSuccess ? 'Trade-In Request Submitted!' : 'Used Console Ad Submitted!'}
+        </h1>
         <p className="store-muted mb-8 text-sm sm:text-base max-w-md mx-auto">
-          Your ad has been published. It will remain active for <strong className="text-white">30 days</strong> and can be browsed by verified gamers on Quickturn.
+          {isTradeInSuccess
+            ? 'Our QuickTurn team will review your console details and contact you shortly with a trade-in valuation.'
+            : 'Your ad has been submitted for admin approval. Once approved, it will remain active for 30 days on QuickTurn.'}
         </p>
 
         {/* Ad Summary Card */}
@@ -251,41 +267,14 @@ function SellPage() {
 
           <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
             <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
-              <Clock className="w-3.5 h-3.5" /> Automatically disables after 30 days
+              <Clock className="w-3.5 h-3.5" /> {isTradeInSuccess ? 'Under QuickTurn review' : 'Pending admin approval'}
             </span>
-            <span>Status: <strong className="text-emerald-400">Active</strong></span>
+            <span>Status: <strong className="text-amber-400">Pending</strong></span>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              setSuccessAd(null);
-              setActiveTab('browse-ads');
-            }}
-            className="store-btn-primary w-full sm:w-auto px-6 py-3"
-          >
-            Browse Community Ads
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setSuccessAd(null);
-              setForm({
-                ...form,
-                title: '',
-                price: '',
-                description: '',
-              });
-              setSelectedFiles([]);
-              setFilePreviews([]);
-            }}
-            className="store-btn-secondary w-full sm:w-auto px-6 py-3"
-          >
-            Post Another Ad
-          </button>
-          <Link to="/" className="store-link text-sm py-2">
+          <Link to="/" className="store-btn-primary w-full sm:w-auto px-6 py-3">
             Back to Home
           </Link>
         </div>
@@ -298,7 +287,7 @@ function SellPage() {
       
       {/* Top Banner Header */}
       <div className="text-center max-w-2xl mx-auto mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neon-purple/10 border border-neon-purple/30 text-[#60a5fa] text-xs font-bold tracking-wide uppercase mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#60a5fa]/10 border border-[#60a5fa]/30 text-[#60a5fa] text-xs font-bold tracking-wide uppercase mb-3">
           <Gamepad2 className="w-4 h-4" /> Used Console Selling & Ads Marketplace
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
@@ -309,7 +298,7 @@ function SellPage() {
         </p>
       </div>
 
-      {/* Main Tabs Navigation */}
+      {/* Main Tabs Navigation (Browse Active Ads moved to Used Consoles page filter bar) */}
       <div className="flex items-center justify-center gap-2 mb-8 border-b border-white/10 pb-4">
         {canPostAds && (
         <button
@@ -317,7 +306,7 @@ function SellPage() {
           onClick={() => setActiveTab('post-ad')}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition ${
             activeTab === 'post-ad'
-              ? 'bg-neon-purple text-white shadow-lg shadow-neon-purple/30'
+              ? 'bg-[#60a5fa] text-white shadow-lg shadow-neon-purple/30'
               : 'text-slate-400 hover:text-white bg-white/5 hover:bg-white/10'
           }`}
         >
@@ -328,23 +317,10 @@ function SellPage() {
 
         <button
           type="button"
-          onClick={() => setActiveTab('browse-ads')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition ${
-            activeTab === 'browse-ads'
-              ? 'bg-neon-purple text-white shadow-lg shadow-neon-purple/30'
-              : 'text-slate-400 hover:text-white bg-white/5 hover:bg-white/10'
-          }`}
-        >
-          <Eye className="w-4 h-4" />
-          Browse Active Ads
-        </button>
-
-        <button
-          type="button"
           onClick={() => setActiveTab('trade-in')}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition ${
             activeTab === 'trade-in'
-              ? 'bg-neon-purple text-white shadow-lg shadow-neon-purple/30'
+              ? 'bg-[#60a5fa] text-white shadow-lg shadow-neon-purple/30'
               : 'text-slate-400 hover:text-white bg-white/5 hover:bg-white/10'
           }`}
         >
@@ -358,7 +334,7 @@ function SellPage() {
         <div className="max-w-3xl mx-auto">
           
           {/* 30-Day Notice Banner */}
-          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-neon-purple/20 via-blue-500/10 to-transparent border border-neon-purple/30 flex items-start gap-3">
+          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#60a5fa]/20 via-blue-500/10 to-transparent border border-[#60a5fa]/30 flex items-start gap-3">
             <Clock className="w-5 h-5 text-[#60a5fa] shrink-0 mt-0.5" />
             <div className="text-xs">
               <h4 className="font-bold text-white text-sm">30-Day Auto-Disable Ad Policy</h4>
@@ -660,7 +636,7 @@ function SellPage() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="aspect-square rounded-2xl border-2 border-dashed border-white/20 hover:border-neon-purple/60 flex flex-col items-center justify-center gap-1 bg-white/5 hover:bg-white/10 transition"
+                    className="aspect-square rounded-2xl border-2 border-dashed border-white/20 hover:border-[#60a5fa]/60 flex flex-col items-center justify-center gap-1 bg-white/5 hover:bg-white/10 transition"
                   >
                     <Upload className="w-5 h-5 text-slate-400" />
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Add Photo</span>
@@ -803,7 +779,7 @@ function SellPage() {
                   onClick={() => setAdsPlatformFilter(plat)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
                     adsPlatformFilter === plat
-                      ? 'bg-neon-purple text-white'
+                      ? 'bg-[#60a5fa] text-white'
                       : 'bg-white/5 text-slate-300 hover:bg-white/10'
                   }`}
                 >
@@ -834,7 +810,7 @@ function SellPage() {
           {/* Live Ads Grid */}
           {loadingAds ? (
             <div className="py-20 text-center space-y-3">
-              <div className="w-10 h-10 border-4 border-neon-purple/30 border-t-neon-purple rounded-full animate-spin mx-auto" />
+              <div className="w-10 h-10 border-4 border-[#60a5fa]/30 border-t-neon-purple rounded-full animate-spin mx-auto" />
               <p className="text-xs text-slate-400 font-mono">Loading active used console listings...</p>
             </div>
           ) : activeAds.length === 0 ? (
@@ -856,7 +832,7 @@ function SellPage() {
                   <Link
                     key={ad.id}
                     to={`/product/used/${ad.id}`}
-                    className="group store-glass-panel rounded-3xl border border-white/10 overflow-hidden hover:border-neon-purple/40 transition-all duration-300 flex flex-col shadow-xl"
+                    className="group store-glass-panel rounded-3xl border border-white/10 overflow-hidden hover:border-[#60a5fa]/40 transition-all duration-300 flex flex-col shadow-xl"
                   >
                     {/* Top Image & Expiry Tag */}
                     <div className="relative aspect-video bg-black/40 overflow-hidden">
@@ -929,7 +905,7 @@ function SellPage() {
                             </span>
                           )}
                           {ad.sellerType === 'Vendor' && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/20 border border-purple-500/40 text-[#60a5fa] font-bold flex items-center gap-1">
+                            <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#60a5fa]/20 border border-[#60a5fa]/40 text-[#60a5fa] font-bold flex items-center gap-1">
                               Supplier: {ad.vendorCompany || 'Verified'}
                             </span>
                           )}
@@ -972,11 +948,65 @@ function SellPage() {
           </div>
 
           <form onSubmit={handleSubmitAd} className="space-y-4 p-6 store-glass-panel rounded-3xl border border-white/10">
+            {error && (
+              <div className="p-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                {error}
+              </div>
+            )}
             <input required className="store-input" placeholder="Your Name" value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} />
             <input required type="email" className="store-input" placeholder="Email Address" value={form.customerEmail} onChange={(e) => setForm({ ...form, customerEmail: e.target.value })} />
             <input required className="store-input" placeholder="Phone Number (WhatsApp preferred)" value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} />
             <input required className="store-input" placeholder="Item Name (e.g. PS5 Disc Edition, Nintendo OLED, Retro Games)" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
             <textarea required className="store-input" rows={4} placeholder="Condition details, accessories included, or faults if any..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+
+            {/* Media Upload (up to 5 images/videos) */}
+            <div className="space-y-2 pt-1">
+              <div className="flex items-center justify-between text-xs">
+                <label className="font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <ImageIcon className="w-3.5 h-3.5 text-[#60a5fa]" /> Upload Photos / Video
+                </label>
+                <span className="text-[11px] text-slate-400">{selectedFiles.length} / 5 Selected</span>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                {filePreviews.map((url, idx) => (
+                  <div key={idx} className="relative w-20 h-20 rounded-xl overflow-hidden border border-white/15 bg-black/40">
+                    <img src={url} alt={`Preview ${idx + 1}`} className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeFile(idx)}
+                      className="absolute top-1 right-1 p-1 rounded-full bg-black/70 hover:bg-rose-600 text-white transition"
+                      aria-label="Remove file"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+
+                {selectedFiles.length < 5 && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="w-20 h-20 rounded-xl border-2 border-dashed border-white/20 hover:border-[#60a5fa]/60 bg-white/5 hover:bg-white/10 flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white transition"
+                  >
+                    <Upload className="w-4 h-4" />
+                    <span className="text-[10px] font-semibold">Add Media</span>
+                  </button>
+                )}
+              </div>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                accept="image/*,video/*"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+              <p className="text-[11px] text-slate-500">Optional: upload up to 5 photos or short videos of your console/item.</p>
+            </div>
+
             <TermsAgreement checked={agreedToTerms} onChange={setAgreedToTerms} />
             <button type="submit" disabled={loading || !agreedToTerms} className="store-btn-primary store-btn-primary--block w-full py-3.5">
               {loading ? 'Submitting...' : 'Request Trade-In Valuation'}

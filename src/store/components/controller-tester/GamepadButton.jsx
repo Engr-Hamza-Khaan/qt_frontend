@@ -14,7 +14,7 @@ function GamepadButton({ label, pressed, value, size = 'md' }) {
           ${sizeClasses[size]} rounded-full flex items-center justify-center font-bold
           border-2 transition-all duration-75 select-none
           ${isActive
-            ? 'bg-neon-purple/40 border-neon-purple text-white shadow-[0_0_20px_rgba(176,38,255,0.6)] scale-110'
+            ? 'bg-[#60a5fa]/40 border-[#60a5fa] text-white shadow-[0_0_20px_rgba(96, 165, 250,0.6)] scale-110'
             : 'bg-white/5 border-white/20 text-gray-400'}
         `}
       >

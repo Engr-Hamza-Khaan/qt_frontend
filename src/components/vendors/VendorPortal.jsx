@@ -87,7 +87,7 @@ function VendorPortal() {
 
   const stats = [
     { title: 'Total Products', value: formatNumber(summary.totalProducts), icon: Package, color: 'from-blue-500 to-indigo-600' },
-    { title: 'Inventory Units', value: formatNumber(summary.totalInventory), icon: ShoppingBag, color: 'from-purple-500 to-pink-600' },
+    { title: 'Inventory Units', value: formatNumber(summary.totalInventory), icon: ShoppingBag, color: 'from-[#60a5fa] to-pink-600' },
     { title: 'Units Sold', value: formatNumber(summary.totalSold), icon: TrendingUp, color: 'from-emerald-500 to-teal-600' },
     { title: 'Total Earnings', value: formatCurrency(summary.totalEarnings), icon: DollarSign, color: 'from-amber-500 to-orange-600' },
     { title: 'Current Balance', value: formatCurrency(summary.currentBalance), icon: Wallet, color: 'from-cyan-500 to-blue-600' },
@@ -159,7 +159,7 @@ function VendorPortal() {
           </button>
           <Link
             to="/admin/vendor-used-consoles"
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-bold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-bold rounded-xl bg-blue-500 hover:bg-blue-600 text-white shadow-sm transition"
           >
             <Gamepad2 className="w-4 h-4" />
             Used Console Ads (30d)
@@ -196,9 +196,9 @@ function VendorPortal() {
       </div>
 
       {/* 30-DAY USED CONSOLE SELLING BANNER FOR VENDORS */}
-      <div className="p-4 bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 dark:from-purple-950/30 dark:via-indigo-950/30 dark:to-blue-950/30 border border-purple-200/80 dark:border-purple-800/60 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+      <div className="p-4 bg-gradient-to-r from-blue-50 via-indigo-50 to-blue-50 dark:from-blue-950/30 dark:via-indigo-950/30 dark:to-blue-950/30 border border-blue-200/80 dark:border-blue-700/60 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-start gap-3">
-          <div className="p-2.5 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl text-[#60a5fa] dark:text-[#60a5fa] shrink-0 mt-0.5">
+          <div className="p-2.5 bg-[#60a5fa]/10 dark:bg-[#60a5fa]/20 rounded-xl text-[#60a5fa] dark:text-[#60a5fa] shrink-0 mt-0.5">
             <Gamepad2 className="w-6 h-6" />
           </div>
           <div>
@@ -206,7 +206,7 @@ function VendorPortal() {
               <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                 Sell Used Consoles (30-Day Auto-Expiring Ads)
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-900/50 text-[#60a5fa] dark:text-[#60a5fa]">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-900/50 text-[#60a5fa] dark:text-[#60a5fa]">
                 New Feature
               </span>
             </div>
@@ -218,7 +218,7 @@ function VendorPortal() {
 
         <Link
           to="/admin/vendor-used-consoles"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-500/20 transition shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-blue-500 hover:bg-blue-600 text-white shadow-md shadow-[#60a5fa]/20 transition shrink-0"
         >
           Manage Console Ads
           <ArrowRight className="w-3.5 h-3.5" />
@@ -386,8 +386,8 @@ function VendorPortal() {
                       <tr key={order.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition text-sm">
                         <td className="p-4 font-bold text-blue-600">#{order.orderNumber}</td>
                         <td className="p-4">
-                          <p className="font-medium text-slate-800 dark:text-white">{order.customer?.name || 'Guest'}</p>
-                          <p className="text-xs text-slate-400">{order.customer?.email}</p>
+                          <p className="font-medium text-slate-800 dark:text-white">QuickTurn Order</p>
+                          <p className="text-xs text-slate-400">Managed by QuickTurn</p>
                         </td>
                         <td className="p-4 text-slate-600 dark:text-slate-400">{order.itemCount}</td>
                         <td className="p-4 font-bold text-slate-800 dark:text-white">

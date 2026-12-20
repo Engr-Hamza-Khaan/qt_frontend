@@ -30,7 +30,7 @@ function CartPage() {
         {items.map((item) => (
           <div key={item.variationId} className="flex flex-col sm:flex-row gap-3 sm:gap-4 p-4 rounded-2xl store-glass-panel">
             <div className="flex gap-3 sm:gap-4 flex-1 min-w-0">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-black/30 border border-neon-purple/20 overflow-hidden shrink-0">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-black/30 border border-[#60a5fa]/20 overflow-hidden shrink-0">
                 {item.image && <img src={getMediaUrl(item.image)} alt="" className="w-full h-full object-contain p-2" />}
               </div>
               <div className="flex-1 min-w-0">
@@ -49,7 +49,7 @@ function CartPage() {
                     </span>
                   )}
                   {item.bundle && (
-                    <span className="px-2 py-0.5 rounded-md font-medium text-[10px] text-[#60a5fa] bg-purple-500/10 border border-purple-500/20">
+                    <span className="px-2 py-0.5 rounded-md font-medium text-[10px] text-[#60a5fa] bg-[#60a5fa]/10 border border-[#60a5fa]/20">
                       {item.bundle}
                     </span>
                   )}

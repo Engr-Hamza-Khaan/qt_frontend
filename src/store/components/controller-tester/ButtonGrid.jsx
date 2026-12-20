@@ -14,7 +14,7 @@ function ButtonGrid({ gamepad }) {
             className={`
               px-3 py-2 rounded-lg text-xs border transition-all duration-75
               ${isActive
-                ? 'bg-neon-purple/25 border-neon-purple/60 text-white'
+                ? 'bg-[#60a5fa]/25 border-[#60a5fa]/60 text-white'
                 : 'bg-white/5 border-white/10 text-gray-500'}
             `}
           >

@@ -22,6 +22,7 @@ const EMPTY_FORM = {
   contactPerson: '',
   address: '',
   status: 'Active',
+  maxActiveAds: 3,
   isActive: true,
 };
 
@@ -151,6 +152,7 @@ function VendorList() {
       contactPerson: vendor.contactPerson || '',
       address: vendor.address || '',
       status: vendor.status || 'Active',
+      maxActiveAds: vendor.maxActiveAds || 3,
       isActive: vendor.user?.isActive ?? true,
     });
     setShowPassword(false);
@@ -175,6 +177,7 @@ function VendorList() {
           contactPerson: form.contactPerson,
           address: form.address,
           status: form.status,
+          maxActiveAds: Number(form.maxActiveAds) || 3,
           isActive: form.isActive,
           ...(form.password ? { password: form.password } : {})
         };
@@ -194,6 +197,7 @@ function VendorList() {
           contactPerson: form.contactPerson,
           address: form.address,
           status: form.status,
+          maxActiveAds: Number(form.maxActiveAds) || 3,
         });
 
         // Prompt admin with Access Sharing card immediately after creating
@@ -521,6 +525,19 @@ function VendorList() {
                     <option value="Active">Active</option>
                     <option value="Suspended">Suspended</option>
                     <option value="Pending Approval">Pending Approval</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-500 uppercase mb-1.5">Max Live Ads (1–5)</label>
+                  <select
+                    value={form.maxActiveAds ?? 3}
+                    onChange={(e) => handleFormChange('maxActiveAds', Number(e.target.value))}
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white"
+                  >
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <option key={n} value={n}>{n} {n === 1 ? 'Live Ad' : 'Live Ads'}</option>
+                    ))}
                   </select>
                 </div>
 

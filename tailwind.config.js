@@ -46,9 +46,9 @@ export default {
         neon: {
           blue: '#3b82f6',
           cyan: '#06b6d4',
-          purple: '#b026ff',
-          'purple-light': '#d946ef',
-          'purple-dark': '#7c16c9',
+          purple: '#60a5fa',
+          'purple-light': '#93c5fd',
+          'purple-dark': '#2563eb',
         },
       },
       boxShadow: {
@@ -56,8 +56,8 @@ export default {
         'ps-glow': '0 0 45px rgba(0, 112, 209, 0.55)',
         'xbox-glow': '0 0 45px rgba(16, 124, 16, 0.55)',
         'nintendo-glow': '0 0 45px rgba(230, 0, 18, 0.55)',
-        'neon-purple': '0 0 30px rgba(176, 38, 255, 0.45)',
-        'neon-purple-lg': '0 0 50px rgba(176, 38, 255, 0.55)',
+        'neon-purple': '0 0 30px rgba(96, 165, 250, 0.45)',
+        'neon-purple-lg': '0 0 50px rgba(96, 165, 250, 0.55)',
       },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-out',

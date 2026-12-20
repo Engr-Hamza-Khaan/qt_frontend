@@ -13,7 +13,7 @@ const BRANDS = [
 
 function BrandStrip() {
   return (
-    <section className="py-8 border-y border-neon-purple/15">
+    <section className="py-8 border-y border-[#60a5fa]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <h2 className="store-section-title text-center mb-6">Shop by Platform &amp; Publisher</h2>
         <div className="flex flex-wrap justify-center gap-3">

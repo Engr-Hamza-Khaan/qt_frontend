@@ -93,7 +93,7 @@ function Sidebar({ collapsed, mobileOpen, onMobileClose, user, onLogout }) {
                           className={({ isActive: active }) =>
                             `block w-full text-left p-2.5 text-sm rounded-lg transition-all ${
                               active
-                                ? 'text-blue-600 dark:text-[#60a5fa] font-semibold bg-blue-50/80 dark:bg-neon-purple/15'
+                                ? 'text-blue-600 dark:text-[#60a5fa] font-semibold bg-blue-50/80 dark:bg-[#60a5fa]/15'
                                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                             }`
                           }

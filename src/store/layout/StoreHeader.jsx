@@ -408,8 +408,11 @@ function StoreHeader({ embedded = false }) {
     const update = () => {
       const slot = slotRef.current;
       if (!slot) return;
-      setPinned(slot.getBoundingClientRect().top <= 0);
-      if (headerRef.current) setSlotHeight(headerRef.current.offsetHeight);
+      const shouldPin = window.scrollY > 60 && slot.getBoundingClientRect().top <= 0;
+      setPinned(shouldPin);
+      if (!shouldPin && headerRef.current) {
+        setSlotHeight(headerRef.current.offsetHeight);
+      }
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -420,19 +423,28 @@ function StoreHeader({ embedded = false }) {
     };
   }, [embedded, mobileOpen, searchOpen]);
 
+  const isFloatingNavOnly = embedded && pinned && !mobileOpen && !searchOpen;
+
   const headerClass = embedded
     ? pinned
-      ? 'fixed top-0 inset-x-0 z-[100] overflow-visible bg-[#050c38]/95 backdrop-blur-xl shadow-[0_6px_24px_rgba(0,0,0,0.5)]'
+      ? isFloatingNavOnly
+        ? 'fixed top-0 inset-x-0 z-[100] overflow-visible pointer-events-none bg-[#050c38]/95 backdrop-blur-xl shadow-[0_6px_24px_rgba(0,0,0,0.5)] xl:bg-transparent xl:backdrop-blur-none xl:shadow-none'
+        : 'fixed top-0 inset-x-0 z-[100] overflow-visible bg-[#050c38]/95 backdrop-blur-xl shadow-[0_6px_24px_rgba(0,0,0,0.5)]'
       : 'relative z-[100] overflow-visible'
     : 'sticky top-0 z-[100] overflow-visible bg-[#050c38]';
 
   return (
     <div ref={slotRef} style={embedded && pinned ? { height: slotHeight } : undefined}>
     <header ref={headerRef} className={headerClass}>
-      <div className={`px-4 sm:px-6 lg:px-8 pt-4 overflow-visible ${embedded ? 'pb-2' : 'pb-4 lg:pb-6'}`}>
+      <div className={`px-4 sm:px-6 lg:px-8 overflow-visible ${embedded && pinned ? 'py-2.5' : embedded ? 'pt-4 pb-2' : 'pt-4 pb-4 lg:pb-6'}`}>
         <div className="max-w-7xl mx-auto overflow-visible store-header-shell">
-          <div className="flex items-center justify-between gap-2 sm:gap-4 overflow-visible">
-            <Link to="/" className="shrink-0 flex items-center gap-2 sm:gap-2.5 group" onClick={closeMenus} aria-label="Quick Turn Home">
+          <div className={`flex items-center gap-2 sm:gap-4 overflow-visible ${isFloatingNavOnly ? 'justify-between xl:justify-center' : 'justify-between'}`}>
+            <Link
+              to="/"
+              className={`shrink-0 flex items-center gap-2 sm:gap-2.5 group pointer-events-auto ${isFloatingNavOnly ? 'xl:hidden' : ''}`}
+              onClick={closeMenus}
+              aria-label="Quick Turn Home"
+            >
               <img
                 src={qtLogo}
                 alt="Quick Turn Logo"
@@ -448,8 +460,8 @@ function StoreHeader({ embedded = false }) {
               </div> */}
             </Link>
 
-            <div className="hidden xl:flex flex-1 justify-center min-w-0 pl-12 pr-2">
-              <nav className="store-navbar w-fit px-3 py-1.5">
+            <div className={`hidden xl:flex justify-center min-w-0 ${isFloatingNavOnly ? 'pointer-events-auto' : 'flex-1 pl-12 pr-2'}`}>
+              <nav className={`store-navbar w-fit px-3 py-1.5 ${isFloatingNavOnly ? 'shadow-[0_10px_30px_rgba(0,0,0,0.55)] backdrop-blur-xl' : ''}`}>
                 <div className="store-nav-items">
                   {storeNav.map((item) => (
                     <DesktopNavItem
@@ -463,7 +475,7 @@ function StoreHeader({ embedded = false }) {
               </nav>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className={`flex items-center gap-2 sm:gap-2.5 shrink-0 pointer-events-auto ${isFloatingNavOnly ? 'xl:hidden' : ''}`}>
               <button
                 type="button"
                 onClick={() => setSearchOpen((o) => !o)}

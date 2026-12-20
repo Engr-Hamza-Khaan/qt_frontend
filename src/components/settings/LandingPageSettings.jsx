@@ -454,8 +454,8 @@ export default function LandingPageSettings() {
       image: '/SLim.png',
       alt: 'Gaming Collection',
       activeColor: 'text-[#60a5fa]',
-      glowColor: 'from-purple-600/45 via-purple-600/25 to-transparent',
-      ambientGlow: 'bg-purple-600/35',
+      glowColor: 'from-blue-500/45 via-blue-500/25 to-transparent',
+      ambientGlow: 'bg-blue-500/35',
     };
     updateSliderConfig('slides', [...currentSlides, newSlide]);
   };
@@ -564,7 +564,7 @@ export default function LandingPageSettings() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg dark:shadow-neon-purple/20">
+          <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-500 text-white shadow-lg dark:shadow-neon-purple/20">
             <LayoutTemplate className="w-6 h-6" />
           </div>
           <div>
@@ -646,7 +646,7 @@ export default function LandingPageSettings() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                 isActive
-                  ? 'bg-purple-600 text-white shadow-md shadow-purple-500/20'
+                  ? 'bg-blue-500 text-white shadow-md shadow-[#60a5fa]/20'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -669,7 +669,7 @@ export default function LandingPageSettings() {
                 Reorder sections using the Up/Down buttons or toggle visibility ON/OFF.
               </p>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-900/30 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-200 dark:border-purple-800">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-[#60a5fa] dark:text-[#60a5fa] border border-blue-200 dark:border-blue-700">
               {form.sectionsOrder.filter((s) => s.enabled).length} of {form.sectionsOrder.length} Active
             </span>
           </div>
@@ -763,7 +763,7 @@ export default function LandingPageSettings() {
           </div>
 
           {/* Standard Slider Mode Switch Banner */}
-          <div className="p-4 sm:p-5 rounded-2xl border border-purple-200/80 dark:border-purple-800/80 bg-gradient-to-r from-purple-500/10 via-indigo-500/5 to-transparent">
+          <div className="p-4 sm:p-5 rounded-2xl border border-blue-200/80 dark:border-blue-700/80 bg-gradient-to-r from-[#60a5fa]/10 via-indigo-500/5 to-transparent">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -793,14 +793,14 @@ export default function LandingPageSettings() {
                     onChange={toggleStandardSlider}
                     className="sr-only peer"
                   />
-                  <div className="w-12 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600 dark:peer-checked:bg-purple-500" />
+                  <div className="w-12 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500 dark:peer-checked:bg-[#60a5fa]" />
                 </label>
 
                 {form.hero.useStandardSlider && (
                   <button
                     type="button"
                     onClick={() => setActiveTab('slider')}
-                    className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+                    className="px-3.5 py-1.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     <span>Manage Slides</span>
@@ -948,7 +948,7 @@ export default function LandingPageSettings() {
                     onChange={toggleStandardSlider}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600 dark:peer-checked:bg-purple-500" />
+                  <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500 dark:peer-checked:bg-[#60a5fa]" />
                 </label>
               </div>
             </div>
@@ -971,7 +971,7 @@ export default function LandingPageSettings() {
                     onClick={() => updateSliderConfig('type', 'standard')}
                     className={`p-3.5 rounded-xl border text-left transition ${
                       (form.hero.sliderConfig?.type || 'standard') === 'standard'
-                        ? 'border-purple-500 bg-purple-500/10 text-slate-900 dark:text-white ring-1 ring-purple-500/40'
+                        ? 'border-[#60a5fa] bg-[#60a5fa]/10 text-slate-900 dark:text-white ring-1 ring-[#60a5fa]/40'
                         : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
                     }`}
                   >
@@ -1027,7 +1027,7 @@ export default function LandingPageSettings() {
                         onClick={() => updateSliderConfig('autoplayInterval', ms)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
                           (Number(form.hero.sliderConfig?.autoplayInterval) || 5000) === ms
-                            ? 'bg-purple-600 text-white'
+                            ? 'bg-blue-500 text-white'
                             : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
                         }`}
                       >
@@ -1220,7 +1220,7 @@ export default function LandingPageSettings() {
               <button
                 type="button"
                 onClick={addSlide}
-                className="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-md shadow-purple-500/20"
+                className="px-3.5 py-2 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-md shadow-[#60a5fa]/20"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Slide</span>
@@ -1238,7 +1238,7 @@ export default function LandingPageSettings() {
                     {/* Slide Header Toolbar */}
                     <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                       <div className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-xl bg-purple-600 text-white font-bold text-xs flex items-center justify-center">
+                        <span className="w-7 h-7 rounded-xl bg-blue-500 text-white font-bold text-xs flex items-center justify-center">
                           {idx + 1}
                         </span>
                         <div>
@@ -1318,7 +1318,7 @@ export default function LandingPageSettings() {
                               key={path}
                               type="button"
                               onClick={() => updateSlide(idx, 'image', path)}
-                              className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-purple-600 hover:text-white transition"
+                              className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-blue-500 hover:text-white transition"
                             >
                               {path.includes('SLim') ? 'PS5' : path.includes('Xbox') ? 'Xbox' : 'Switch'}
                             </button>
@@ -1474,7 +1474,7 @@ export default function LandingPageSettings() {
                               { label: 'PlayStation Blue', ambient: 'bg-[#0070d1]/35', active: 'text-[#0070d1]' },
                               { label: 'Xbox Green', ambient: 'bg-[#107c10]/30', active: 'text-[#107c10]' },
                               { label: 'Nintendo Red', ambient: 'bg-[#e60012]/35', active: 'text-[#e60012]' },
-                              { label: 'Cyberpunk Purple', ambient: 'bg-purple-600/35', active: 'text-[#60a5fa]' },
+                              { label: 'Cyberpunk Purple', ambient: 'bg-blue-500/35', active: 'text-[#60a5fa]' },
                               { label: 'Amber Gold', ambient: 'bg-amber-500/35', active: 'text-amber-400' },
                             ].map((preset) => (
                               <button
@@ -1486,7 +1486,7 @@ export default function LandingPageSettings() {
                                 }}
                                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
                                   slide.ambientGlow === preset.ambient
-                                    ? 'bg-purple-600 text-white border-purple-500 shadow-sm'
+                                    ? 'bg-blue-500 text-white border-[#60a5fa] shadow-sm'
                                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
                                 }`}
                               >
@@ -1526,7 +1526,7 @@ export default function LandingPageSettings() {
               >
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-xl bg-purple-600 text-white font-bold text-xs flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-xl bg-blue-500 text-white font-bold text-xs flex items-center justify-center">
                       {idx + 1}
                     </span>
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white uppercase tracking-wider">
@@ -1659,7 +1659,7 @@ export default function LandingPageSettings() {
                   className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 space-y-3"
                 >
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#60a5fa]" />
                     {label}
                   </h3>
 
@@ -1741,7 +1741,7 @@ export default function LandingPageSettings() {
                   }
                   className="sr-only peer"
                 />
-                <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:peer-focus:ring-neon-purple peer-checked:bg-purple-600 dark:peer-checked:bg-neon-purple" />
+                <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:peer-focus:ring-[#60a5fa] peer-checked:bg-blue-500 dark:peer-checked:bg-[#60a5fa]" />
               </label>
             </div>
 

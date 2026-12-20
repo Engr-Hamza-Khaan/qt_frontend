@@ -9,8 +9,8 @@ function TriggerBar({ label, value = 0 }) {
       </div>
       <div className="h-3 rounded-full bg-white/10 overflow-hidden">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-neon-purple/60 to-neon-purple transition-none"
-          style={{ width: `${pct}%`, boxShadow: value > 0.05 ? '0 0 12px rgba(176, 38, 255, 0.5)' : 'none' }}
+          className="h-full rounded-full bg-gradient-to-r from-[#60a5fa]/60 to-[#60a5fa] transition-none"
+          style={{ width: `${pct}%`, boxShadow: value > 0.05 ? '0 0 12px rgba(96, 165, 250, 0.5)' : 'none' }}
         />
       </div>
     </div>

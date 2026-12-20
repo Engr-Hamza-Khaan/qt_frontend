@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { 
   Search, SlidersHorizontal, ChevronDown, X, ArrowUpDown,
-  AlertCircle
+  AlertCircle, Eye
 } from 'lucide-react';
 import { storeApi } from '../api';
 import ProductCard, { MarqueeTitle } from '../components/ProductCard';
@@ -34,7 +34,7 @@ function UsedConsoleGrid({ ads, loading, hasFilters, onClear }) {
           <button
             type="button"
             onClick={onClear}
-            className="mt-4 px-4 py-2 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/30 text-[#60a5fa] text-xs font-semibold transition"
+            className="mt-4 px-4 py-2 rounded-xl bg-[#60a5fa]/20 hover:bg-[#60a5fa]/30 text-[#60a5fa] text-xs font-semibold transition"
           >
             Clear All Filters
           </button>
@@ -384,13 +384,24 @@ function ShopPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Browse Active Ads button (moved here from /sell page) */}
+            {isConsoleSection && (
+              <Link
+                to="/sell?tab=browse-ads"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow-sm"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                Browse Active Ads
+              </Link>
+            )}
+
             {/* Sort Dropdown */}
             <div className="flex items-center gap-1.5 mr-1">
               <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
               <select
                 value={currentSortValue}
                 onChange={(e) => handleSortChange(e.target.value)}
-                className="bg-[#0e081c] text-xs text-gray-200 py-1.5 px-2.5 rounded-xl border border-white/15 focus:border-neon-purple/50 focus:outline-none cursor-pointer"
+                className="bg-[#0e081c] text-xs text-gray-200 py-1.5 px-2.5 rounded-xl border border-white/15 focus:border-[#60a5fa]/50 focus:outline-none cursor-pointer"
               >
                 <option value="">Sort: Newest</option>
                 <option value="price_asc">Price: Low to High</option>
@@ -419,7 +430,7 @@ function ShopPage() {
               <button
                 type="button"
                 onClick={handleResetPrice}
-                className="px-3 py-1.5 rounded-xl bg-neon-purple/20 hover:bg-rose-500/20 text-[#60a5fa] hover:text-rose-300 border border-neon-purple/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-[0_0_12px_rgba(176,38,255,0.15)]"
+                className="px-3 py-1.5 rounded-xl bg-[#60a5fa]/20 hover:bg-rose-500/20 text-[#60a5fa] hover:text-rose-300 border border-[#60a5fa]/30 text-xs font-semibold flex items-center gap-1.5 transition shadow-[0_0_12px_rgba(96, 165, 250,0.15)]"
                 title="Remove price filter"
               >
                 <span>Price: {getPriceLabel()}</span>
@@ -450,7 +461,7 @@ function ShopPage() {
           <span className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-[#60a5fa]" /> Filters
             {(hasActivePriceFilter || condition || featured || flashSale) && (
-              <span className="w-2 h-2 rounded-full bg-neon-purple animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#60a5fa] animate-pulse" />
             )}
           </span>
           <ChevronDown className={`w-4 h-4 transition ${filtersOpen ? 'rotate-180' : ''}`} />
@@ -493,7 +504,7 @@ function ShopPage() {
                     placeholder="Min"
                     value={inputMin}
                     onChange={(e) => setInputMin(e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-xs bg-black/40 border border-white/15 rounded-lg text-white placeholder-gray-500 focus:border-neon-purple focus:outline-none"
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/40 border border-white/15 rounded-lg text-white placeholder-gray-500 focus:border-[#60a5fa] focus:outline-none"
                   />
                 </div>
                 <span className="text-gray-500 text-xs self-end mb-2">-</span>
@@ -505,14 +516,14 @@ function ShopPage() {
                     placeholder="Max"
                     value={inputMax}
                     onChange={(e) => setInputMax(e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-xs bg-black/40 border border-white/15 rounded-lg text-white placeholder-gray-500 focus:border-neon-purple focus:outline-none"
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/40 border border-white/15 rounded-lg text-white placeholder-gray-500 focus:border-[#60a5fa] focus:outline-none"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-neon-purple to-indigo-600 hover:from-neon-purple-light hover:to-indigo-500 text-white font-semibold text-xs transition active:scale-95 shadow-neon-purple/30"
+                className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#60a5fa] to-indigo-600 hover:from-blue-300 hover:to-indigo-500 text-white font-semibold text-xs transition active:scale-95 shadow-neon-purple/30"
               >
                 Apply Price
               </button>
@@ -570,7 +581,7 @@ function ShopPage() {
                     type="checkbox"
                     checked={searchParams.get(key) === 'true'}
                     onChange={() => setFilter(key, searchParams.get(key) === 'true' ? '' : 'true')}
-                    className="rounded border-neon-purple/40 bg-transparent text-[#60a5fa] focus:ring-neon-purple/30"
+                    className="rounded border-[#60a5fa]/40 bg-transparent text-[#60a5fa] focus:ring-[#60a5fa]/30"
                   />
                   <span>{label}</span>
                 </label>
@@ -598,7 +609,7 @@ function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setSearchParams(new URLSearchParams())}
-                    className="mt-4 px-4 py-2 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/30 text-[#60a5fa] text-xs font-semibold transition"
+                    className="mt-4 px-4 py-2 rounded-xl bg-[#60a5fa]/20 hover:bg-[#60a5fa]/30 text-[#60a5fa] text-xs font-semibold transition"
                   >
                     Clear All Filters
                   </button>
@@ -621,7 +632,7 @@ function ShopPage() {
                         onClick={() => setFilter('page', String(p))}
                         className={`w-9 h-9 rounded-lg text-sm font-medium transition ${
                           String(p) === page
-                            ? 'bg-neon-purple text-white shadow-neon-purple'
+                            ? 'bg-[#60a5fa] text-white shadow-neon-purple'
                             : 'store-brand-chip px-0 py-0 w-9 h-9 flex items-center justify-center'
                         }`}
                       >

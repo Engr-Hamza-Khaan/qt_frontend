@@ -18,7 +18,7 @@ function TermsAgreement({ checked, onChange }) {
         required
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 rounded border-neon-purple/40 bg-transparent text-[#60a5fa] focus:ring-neon-purple/30 shrink-0"
+        className="mt-0.5 rounded border-[#60a5fa]/40 bg-transparent text-[#60a5fa] focus:ring-[#60a5fa]/30 shrink-0"
       />
       <span>
         I have read and agree to the{' '}

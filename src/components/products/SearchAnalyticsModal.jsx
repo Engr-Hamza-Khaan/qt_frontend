@@ -105,7 +105,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
         {/* Header */}
         <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] flex items-center justify-center border border-purple-500/20">
+            <div className="w-10 h-10 rounded-xl bg-[#60a5fa]/10 text-[#60a5fa] dark:text-[#60a5fa] flex items-center justify-center border border-[#60a5fa]/20">
               <TrendingUp className="w-5 h-5" />
             </div>
             <div>
@@ -166,13 +166,13 @@ export default function SearchAnalyticsModal({ open, onClose }) {
                 value={newTerm}
                 onChange={(e) => setNewTerm(e.target.value)}
                 placeholder="Add & pin a trending search term (e.g. GTA 5, PS5 Pro, RDR)..."
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 dark:text-white"
+                className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/50 dark:text-white"
               />
             </div>
             <button
               type="submit"
               disabled={addingTerm || !newTerm.trim()}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
+              className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-50"
             >
               <Plus className="w-4 h-4" />
               <span>Pin Term</span>
@@ -187,7 +187,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
             onClick={() => setActiveTab('popular')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
               activeTab === 'popular'
-                ? 'border-purple-600 text-[#60a5fa] dark:text-[#60a5fa]'
+                ? 'border-blue-500 text-[#60a5fa] dark:text-[#60a5fa]'
                 : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
             }`}
           >
@@ -235,11 +235,11 @@ export default function SearchAnalyticsModal({ open, onClose }) {
                       title={item.isPinned ? 'Unpin search term' : 'Pin search term to storefront'}
                       className={`p-1.5 rounded-lg border transition ${
                         item.isPinned
-                          ? 'bg-purple-500/20 text-[#60a5fa] border-purple-500/40 shadow-sm'
+                          ? 'bg-[#60a5fa]/20 text-[#60a5fa] border-[#60a5fa]/40 shadow-sm'
                           : 'text-slate-400 hover:text-slate-600 border-slate-200 dark:border-slate-800'
                       }`}
                     >
-                      <Pin className={`w-3.5 h-3.5 ${item.isPinned ? 'fill-purple-500' : ''}`} />
+                      <Pin className={`w-3.5 h-3.5 ${item.isPinned ? 'fill-[#60a5fa]' : ''}`} />
                     </button>
 
                     <div>
@@ -248,7 +248,7 @@ export default function SearchAnalyticsModal({ open, onClose }) {
                           {item.term}
                         </span>
                         {item.isPinned && (
-                          <span className="px-1.5 py-0.2 bg-purple-500/15 text-[#60a5fa] dark:text-[#60a5fa] text-[10px] font-bold rounded-md border border-purple-500/30">
+                          <span className="px-1.5 py-0.2 bg-[#60a5fa]/15 text-[#60a5fa] dark:text-[#60a5fa] text-[10px] font-bold rounded-md border border-[#60a5fa]/30">
                             Featured Suggestion
                           </span>
                         )}

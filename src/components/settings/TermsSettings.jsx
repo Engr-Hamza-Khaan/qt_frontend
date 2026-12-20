@@ -285,7 +285,7 @@ export default function TermsSettings() {
       {/* Top Header Card */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-4 sm:p-6">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 dark:from-purple-600 dark:to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-purple-500/20 shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 dark:from-blue-500 dark:to-indigo-700 flex items-center justify-center text-white shadow-lg shadow-[#60a5fa]/20 shrink-0">
             <ScrollText className="w-6 h-6" />
           </div>
           <div>
@@ -293,7 +293,7 @@ export default function TermsSettings() {
               <h1 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white">
                 Terms &amp; Conditions
               </h1>
-              <span className="bg-purple-100 text-[#60a5fa] dark:bg-neon-purple/20 dark:text-[#60a5fa] text-xs font-semibold px-2.5 py-0.5 rounded-full">
+              <span className="bg-blue-100 text-[#60a5fa] dark:bg-[#60a5fa]/20 dark:text-[#60a5fa] text-xs font-semibold px-2.5 py-0.5 rounded-full">
                 Interactive Modal
               </span>
             </div>
@@ -307,7 +307,7 @@ export default function TermsSettings() {
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-purple-300 dark:border-neon-purple/40 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-50 dark:hover:bg-neon-purple/15 transition flex items-center gap-2"
+            className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-blue-300 dark:border-[#60a5fa]/40 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-blue-50 dark:hover:bg-[#60a5fa]/15 transition flex items-center gap-2"
           >
             <Eye className="w-4 h-4" />
             <span>Test Customer Modal</span>
@@ -326,7 +326,7 @@ export default function TermsSettings() {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="btn-brand px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-lg shadow-purple-600/30 flex items-center gap-2"
+            className="btn-brand px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-lg shadow-blue-500/30 flex items-center gap-2"
           >
             {saving ? <LoadingSpinner size="sm" /> : <Save className="w-4 h-4" />}
             <span>Save &amp; Publish</span>
@@ -373,7 +373,7 @@ export default function TermsSettings() {
           {PRESETS.map((p) => (
             <div
               key={p.id}
-              className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 hover:border-purple-400 dark:hover:border-neon-purple/50 transition flex items-start justify-between gap-3 group"
+              className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 hover:border-[#60a5fa] dark:hover:border-[#60a5fa]/50 transition flex items-start justify-between gap-3 group"
             >
               <div>
                 <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -389,7 +389,7 @@ export default function TermsSettings() {
               <button
                 type="button"
                 onClick={() => handleApplyPreset(p)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-100 dark:bg-neon-purple/20 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-200 dark:hover:bg-neon-purple/30 transition shrink-0"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-100 dark:bg-[#60a5fa]/20 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-blue-200 dark:hover:bg-[#60a5fa]/30 transition shrink-0"
               >
                 Apply Preset
               </button>
@@ -522,7 +522,7 @@ export default function TermsSettings() {
           </div>
 
           {/* Quick Tips Box */}
-          <div className="p-4 rounded-xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200/60 dark:border-purple-900/40 text-xs text-[#60a5fa] dark:text-[#60a5fa] space-y-2">
+          <div className="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 text-xs text-[#60a5fa] dark:text-[#60a5fa] space-y-2">
             <div className="flex items-center gap-1.5 font-bold">
               <ShieldCheck className="w-4 h-4 text-[#60a5fa] dark:text-[#60a5fa]" />
               <span>Storefront Modal Integration</span>
@@ -603,7 +603,7 @@ export default function TermsSettings() {
                   return (
                     <div
                       key={sec.id || idx}
-                      className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900/60 shadow-sm space-y-3 transition group hover:border-purple-300 dark:hover:border-neon-purple/40"
+                      className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900/60 shadow-sm space-y-3 transition group hover:border-blue-300 dark:hover:border-[#60a5fa]/40"
                     >
                       {/* Section Card Header */}
                       <div className="flex items-center justify-between gap-2">
@@ -688,7 +688,7 @@ export default function TermsSettings() {
                 <button
                   type="button"
                   onClick={handleAddSection}
-                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-dashed border-purple-400 dark:border-neon-purple/50 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-50 dark:hover:bg-neon-purple/10 flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-dashed border-[#60a5fa] dark:border-[#60a5fa]/50 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-blue-50 dark:hover:bg-[#60a5fa]/10 flex items-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Another Section</span>
@@ -702,16 +702,16 @@ export default function TermsSettings() {
       {/* Interactive Modal Tester / Live Preview Modal */}
       {showPreviewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-[#0b0816] border border-purple-500/30 shadow-2xl shadow-purple-900/40 text-gray-200 overflow-hidden">
+          <div className="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-[#0b0816] border border-[#60a5fa]/30 shadow-2xl shadow-blue-900/40 text-gray-200 overflow-hidden">
             {/* Modal Top Bar */}
-            <div className="p-4 sm:p-5 border-b border-purple-500/20 bg-purple-950/40 flex items-center justify-between">
+            <div className="p-4 sm:p-5 border-b border-[#60a5fa]/20 bg-blue-950/40 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-neon-purple/20 border border-neon-purple/40 flex items-center justify-center text-[#60a5fa] shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#60a5fa]/20 border border-[#60a5fa]/40 flex items-center justify-center text-[#60a5fa] shrink-0">
                   <ScrollText className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-neon-purple/25 text-[#60a5fa] border border-neon-purple/30">
+                    <span className="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#60a5fa]/25 text-[#60a5fa] border border-[#60a5fa]/30">
                       {form.bannerBadge || 'Quickturn Gaming Policies'}
                     </span>
                     <span className="text-xs text-gray-400">Updated: {form.lastUpdated}</span>
@@ -723,12 +723,12 @@ export default function TermsSettings() {
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="hidden sm:flex items-center gap-1 bg-black/40 p-1 rounded-lg border border-purple-500/20">
+                <div className="hidden sm:flex items-center gap-1 bg-black/40 p-1 rounded-lg border border-[#60a5fa]/20">
                   <button
                     type="button"
                     onClick={() => setPreviewDevice('desktop')}
                     className={`p-1.5 rounded text-xs font-semibold flex items-center gap-1 ${
-                      previewDevice === 'desktop' ? 'bg-neon-purple/30 text-white' : 'text-gray-400'
+                      previewDevice === 'desktop' ? 'bg-[#60a5fa]/30 text-white' : 'text-gray-400'
                     }`}
                   >
                     <Monitor className="w-3.5 h-3.5" />
@@ -737,7 +737,7 @@ export default function TermsSettings() {
                     type="button"
                     onClick={() => setPreviewDevice('mobile')}
                     className={`p-1.5 rounded text-xs font-semibold flex items-center gap-1 ${
-                      previewDevice === 'mobile' ? 'bg-neon-purple/30 text-white' : 'text-gray-400'
+                      previewDevice === 'mobile' ? 'bg-[#60a5fa]/30 text-white' : 'text-gray-400'
                     }`}
                   >
                     <Smartphone className="w-3.5 h-3.5" />
@@ -757,11 +757,11 @@ export default function TermsSettings() {
             {/* Modal Body */}
             <div
               className={`flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 mx-auto w-full transition-all ${
-                previewDevice === 'mobile' ? 'max-w-sm border-x border-purple-500/20' : 'max-w-none'
+                previewDevice === 'mobile' ? 'max-w-sm border-x border-[#60a5fa]/20' : 'max-w-none'
               }`}
             >
               {form.subtitle && (
-                <div className="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/20 text-xs sm:text-sm text-[#60a5fa] leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-blue-950/30 border border-[#60a5fa]/20 text-xs sm:text-sm text-[#60a5fa] leading-relaxed">
                   {form.subtitle}
                 </div>
               )}
@@ -771,10 +771,10 @@ export default function TermsSettings() {
                 {form.sections.map((sec, idx) => (
                   <div
                     key={sec.id || idx}
-                    className="p-4 rounded-xl bg-white/[0.03] border border-purple-500/15 hover:border-purple-500/30 transition space-y-1.5"
+                    className="p-4 rounded-xl bg-white/[0.03] border border-[#60a5fa]/15 hover:border-[#60a5fa]/30 transition space-y-1.5"
                   >
                     <h4 className="text-sm font-bold text-white font-display flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-neon-purple" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#60a5fa]" />
                       <span>{sec.heading}</span>
                     </h4>
                     <p className="text-xs sm:text-sm text-gray-300/90 leading-relaxed pl-3.5">
@@ -785,7 +785,7 @@ export default function TermsSettings() {
               </div>
 
               {/* Contact Footer in Modal */}
-              <div className="p-4 rounded-xl bg-black/40 border border-purple-500/20 text-xs text-gray-400 space-y-2">
+              <div className="p-4 rounded-xl bg-black/40 border border-[#60a5fa]/20 text-xs text-gray-400 space-y-2">
                 <h5 className="font-bold text-gray-200">Need clarification or support?</h5>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                   {form.contactEmail && (
@@ -805,7 +805,7 @@ export default function TermsSettings() {
             </div>
 
             {/* Modal Bottom Actions */}
-            <div className="p-4 sm:p-5 border-t border-purple-500/20 bg-purple-950/30 flex items-center justify-between gap-3">
+            <div className="p-4 sm:p-5 border-t border-[#60a5fa]/20 bg-blue-950/30 flex items-center justify-between gap-3">
               <span className="text-xs text-gray-400 hidden sm:inline">
                 Live Storefront Customer Modal Preview
               </span>
@@ -823,7 +823,7 @@ export default function TermsSettings() {
                     setShowPreviewModal(false);
                     handleSave();
                   }}
-                  className="btn-brand px-5 py-2 rounded-xl text-xs font-semibold shadow-lg shadow-purple-600/30"
+                  className="btn-brand px-5 py-2 rounded-xl text-xs font-semibold shadow-lg shadow-blue-500/30"
                 >
                   Save These Settings
                 </button>

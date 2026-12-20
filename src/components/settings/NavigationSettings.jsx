@@ -42,7 +42,7 @@ function Toggle({ checked, onChange, label }) {
   return (
     <label className="relative inline-flex items-center cursor-pointer shrink-0" title={label}>
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="sr-only peer" />
-      <div className="w-9 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-purple-600 dark:peer-checked:bg-purple-500" />
+      <div className="w-9 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-500 dark:peer-checked:bg-[#60a5fa]" />
     </label>
   );
 }
@@ -152,7 +152,7 @@ function NavigationSettings() {
             <button
               type="button"
               onClick={() => updateItem(item.id, { dropdown: [...item.dropdown, { label: '', to: '/shop', enabled: true, children: [] }] })}
-              className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-xs font-semibold flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" /> Add Link
             </button>

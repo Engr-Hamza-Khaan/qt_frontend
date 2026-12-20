@@ -3,6 +3,7 @@ import StoreHeader from './StoreHeader';
 import StoreFooter from './StoreFooter';
 import CartDrawer from '../components/CartDrawer';
 import SupportChatbot from '../components/SupportChatbot';
+import ScrollToTopButton from '../components/ScrollToTopButton';
 import AnnouncementBar from '../../components/ui/AnnouncementBar';
 import TermsModal from '../components/TermsModal';
 import WebsitePopup from '../components/WebsitePopup';
@@ -20,6 +21,7 @@ function StoreLayout() {
       </main>
       <StoreFooter />
       <CartDrawer />
+      {!isHome && <ScrollToTopButton />}
       <SupportChatbot />
       <TermsModal />
       <WebsitePopup />

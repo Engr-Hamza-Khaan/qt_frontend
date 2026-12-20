@@ -34,8 +34,8 @@ const PRESET_THEMES = [
   {
     id: 'neon-purple',
     name: 'Neon Purple (Signature)',
-    gradient: 'from-purple-950 via-[#7c16c9] to-purple-950',
-    border: 'border-neon-purple/50',
+    gradient: 'from-blue-950 via-[#2563eb] to-blue-950',
+    border: 'border-[#60a5fa]/50',
   },
   {
     id: 'cyber-flame',
@@ -85,7 +85,7 @@ export default function AnnouncementBarSettings() {
     link: '/shop',
     linkText: 'Shop Deals',
     preset: 'neon-purple',
-    customBg: '#7c16c9',
+    customBg: '#2563eb',
     textColor: '#ffffff',
     dismissable: true,
     showInAdmin: false,
@@ -142,7 +142,7 @@ export default function AnnouncementBarSettings() {
       link: '/shop',
       linkText: 'Shop Deals',
       preset: 'neon-purple',
-      customBg: '#7c16c9',
+      customBg: '#2563eb',
       textColor: '#ffffff',
       dismissable: true,
       showInAdmin: false,
@@ -161,7 +161,7 @@ export default function AnnouncementBarSettings() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg dark:shadow-neon-purple/20">
+            <div className="p-2.5 rounded-xl bg-gradient-to-br from-blue-500 to-blue-500 text-white shadow-lg dark:shadow-neon-purple/20">
               <Megaphone className="w-6 h-6" />
             </div>
             <div>
@@ -316,7 +316,7 @@ export default function AnnouncementBarSettings() {
               )}
 
               {/* Simulated Store Navbar Header */}
-              <div className="p-3 sm:p-4 bg-[#08050f] border-b border-purple-900/30 flex items-center justify-between text-xs text-slate-300">
+              <div className="p-3 sm:p-4 bg-[#08050f] border-b border-blue-900/30 flex items-center justify-between text-xs text-slate-300">
                 <div className="flex items-center gap-2 font-bold text-white">
                   <span className="text-[#60a5fa]">QT</span> QUICKTURN STORE
                 </div>
@@ -346,7 +346,7 @@ export default function AnnouncementBarSettings() {
           <div className="glass-card p-5 sm:p-6 space-y-6">
             <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200/50 dark:border-slate-700/50">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-[#60a5fa] dark:text-[#60a5fa]">
+                <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-[#60a5fa] dark:text-[#60a5fa]">
                   <Settings className="w-5 h-5" />
                 </div>
                 <div>
@@ -375,7 +375,7 @@ export default function AnnouncementBarSettings() {
                   onChange={(e) => setForm({ ...form, active: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-12 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:peer-focus:ring-neon-purple peer-checked:bg-purple-600 dark:peer-checked:bg-neon-purple shadow-inner" />
+                <div className="w-12 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:peer-focus:ring-[#60a5fa] peer-checked:bg-blue-500 dark:peer-checked:bg-[#60a5fa] shadow-inner" />
               </label>
             </div>
 
@@ -407,7 +407,7 @@ export default function AnnouncementBarSettings() {
                     key={idx}
                     type="button"
                     onClick={() => setForm({ ...form, text: presetText })}
-                    className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100 dark:hover:bg-neon-purple/20 hover:text-[#60a5fa] dark:hover:text-[#60a5fa] transition text-left border border-slate-200/60 dark:border-slate-700/60"
+                    className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-[#60a5fa]/20 hover:text-[#60a5fa] dark:hover:text-[#60a5fa] transition text-left border border-slate-200/60 dark:border-slate-700/60"
                   >
                     {presetText.slice(0, 42)}...
                   </button>
@@ -497,7 +497,7 @@ export default function AnnouncementBarSettings() {
                     onClick={() => setForm({ ...form, icon: item.id })}
                     className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1.5 ${
                       isSelected
-                        ? 'border-purple-600 dark:border-neon-purple bg-purple-50 dark:bg-neon-purple/20 text-[#60a5fa] dark:text-[#60a5fa] shadow-sm'
+                        ? 'border-blue-500 dark:border-[#60a5fa] bg-blue-50 dark:bg-[#60a5fa]/20 text-[#60a5fa] dark:text-[#60a5fa] shadow-sm'
                         : 'border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -529,7 +529,7 @@ export default function AnnouncementBarSettings() {
                     onClick={() => setForm({ ...form, preset: theme.id })}
                     className={`w-full p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 ${
                       isSelected
-                        ? 'border-purple-600 dark:border-neon-purple ring-2 ring-purple-500/20 bg-slate-50 dark:bg-slate-800/80'
+                        ? 'border-blue-500 dark:border-[#60a5fa] ring-2 ring-[#60a5fa]/20 bg-slate-50 dark:bg-slate-800/80'
                         : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
                     }`}
                   >
@@ -609,7 +609,7 @@ export default function AnnouncementBarSettings() {
                   type="checkbox"
                   checked={form.dismissable}
                   onChange={(e) => setForm({ ...form, dismissable: e.target.checked })}
-                  className="w-4 h-4 rounded text-[#60a5fa] focus:ring-purple-500 border-slate-300"
+                  className="w-4 h-4 rounded text-[#60a5fa] focus:ring-[#60a5fa] border-slate-300"
                 />
               </label>
             </div>

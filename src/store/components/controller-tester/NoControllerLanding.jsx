@@ -34,9 +34,9 @@ export default function NoControllerLanding({ onStartDemo }) {
       </div>
 
       {/* Repair CTA Card */}
-      <div className="p-5 sm:p-6 rounded-2xl border border-purple-500/30 bg-[#120a2e]/60 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-2xl border border-[#60a5fa]/30 bg-[#120a2e]/60 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-[#60a5fa] shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#60a5fa]/20 border border-[#60a5fa]/40 flex items-center justify-center text-[#60a5fa] shrink-0">
             <Wrench className="w-5 h-5" />
           </div>
           <div>
@@ -51,7 +51,7 @@ export default function NoControllerLanding({ onStartDemo }) {
 
         <Link
           to="/repair"
-          className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(168,85,247,0.4)] text-center whitespace-nowrap"
+          className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-[#60a5fa] hover:to-indigo-500 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(96, 165, 250,0.4)] text-center whitespace-nowrap"
         >
           REQUEST REPAIR
         </Link>

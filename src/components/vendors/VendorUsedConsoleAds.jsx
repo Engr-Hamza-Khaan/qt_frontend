@@ -49,6 +49,7 @@ export default function VendorUsedConsoleAds() {
   const [activeTab, setActiveTab] = useState('list'); // 'list' or 'create'
   const [ads, setAds] = useState([]);
   const [counts, setCounts] = useState({ total: 0, active: 0, expired: 0, disabled: 0, sold: 0 });
+  const [adLimit, setAdLimit] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [actionLoadingId, setActionLoadingId] = useState(null);
@@ -99,6 +100,7 @@ export default function VendorUsedConsoleAds() {
       if (res.success) {
         setAds(res.data || []);
         if (res.counts) setCounts(res.counts);
+        if (res.adLimit) setAdLimit(res.adLimit);
       }
     } catch (err) {
       setError(err.message || 'Failed to load your console ads');
@@ -271,7 +273,7 @@ export default function VendorUsedConsoleAds() {
     // Active
     const days = ad.daysRemaining ?? 30;
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#60a5fa]/15 text-[#60a5fa] dark:text-[#60a5fa] border border-[#60a5fa]/30">
         <Clock className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: '6s' }} />
         Active • {days} {days === 1 ? 'Day' : 'Days'} Left
       </span>
@@ -288,7 +290,7 @@ export default function VendorUsedConsoleAds() {
               <Gamepad2 className="w-7 h-7 text-[#60a5fa] dark:text-[#60a5fa]" />
               Used Console Selling (30-Day Ads)
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-purple-100 dark:bg-purple-900/40 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-200 dark:border-purple-800">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-blue-100 dark:bg-blue-900/40 text-[#60a5fa] dark:text-[#60a5fa] border border-blue-200 dark:border-blue-700">
               Supplier Portal
             </span>
           </div>
@@ -321,7 +323,7 @@ export default function VendorUsedConsoleAds() {
             <button
               type="button"
               onClick={() => setActiveTab('create')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-500/20 transition"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl bg-blue-500 hover:bg-blue-600 text-white shadow-md shadow-[#60a5fa]/20 transition"
             >
               <Plus className="w-4 h-4" />
               Post 30-Day Console Ad
@@ -339,8 +341,8 @@ export default function VendorUsedConsoleAds() {
       </div>
 
       {/* 30-DAY AUTO-EXPIRY POLICY BANNER */}
-      <div className="p-4 bg-gradient-to-r from-purple-50 via-indigo-50 to-blue-50 dark:from-purple-950/20 dark:via-indigo-950/20 dark:to-blue-950/20 border border-purple-200/80 dark:border-purple-800/60 rounded-2xl flex items-start gap-3 shadow-sm">
-        <div className="p-2 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl text-[#60a5fa] dark:text-[#60a5fa] shrink-0 mt-0.5">
+      <div className="p-4 bg-gradient-to-r from-blue-50 via-indigo-50 to-blue-50 dark:from-blue-950/20 dark:via-indigo-950/20 dark:to-blue-950/20 border border-blue-200/80 dark:border-blue-700/60 rounded-2xl flex items-start gap-3 shadow-sm">
+        <div className="p-2 bg-[#60a5fa]/10 dark:bg-[#60a5fa]/20 rounded-xl text-[#60a5fa] dark:text-[#60a5fa] shrink-0 mt-0.5">
           <Clock className="w-5 h-5" />
         </div>
         <div className="text-xs text-[#60a5fa] dark:text-[#60a5fa]/90 leading-relaxed space-y-1">
@@ -380,12 +382,19 @@ export default function VendorUsedConsoleAds() {
       )}
 
       {/* QUICK STATS CARDS */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className={`grid grid-cols-2 ${adLimit ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-4`}>
         {[
           { label: 'Total Ads', value: counts.total, color: 'text-slate-800 dark:text-white', bg: 'from-blue-500/10 to-indigo-500/10', border: 'border-blue-500/20' },
-          { label: 'Live on Store', value: counts.active, color: 'text-[#60a5fa] dark:text-[#60a5fa]', bg: 'from-purple-500/10 to-pink-500/10', border: 'border-purple-500/20' },
+          { label: 'Live on Store', value: counts.active, color: 'text-[#60a5fa] dark:text-[#60a5fa]', bg: 'from-[#60a5fa]/10 to-pink-500/10', border: 'border-[#60a5fa]/20' },
           { label: 'Expired (Needs Renewal)', value: counts.expired, color: 'text-red-600 dark:text-red-400', bg: 'from-red-500/10 to-orange-500/10', border: 'border-red-500/20' },
-          { label: 'Sold Consoles', value: counts.sold, color: 'text-emerald-600 dark:text-emerald-400', bg: 'from-emerald-500/10 to-teal-500/10', border: 'border-emerald-500/20' }
+          { label: 'Sold Consoles', value: counts.sold, color: 'text-emerald-600 dark:text-emerald-400', bg: 'from-emerald-500/10 to-teal-500/10', border: 'border-emerald-500/20' },
+          ...(adLimit ? [{
+            label: 'Live Ad Limit',
+            value: `${adLimit.used} / ${adLimit.max}`,
+            color: adLimit.remaining > 0 ? 'text-blue-600 dark:text-blue-400' : 'text-amber-600 dark:text-amber-400',
+            bg: adLimit.remaining > 0 ? 'from-sky-500/10 to-blue-500/10' : 'from-amber-500/10 to-orange-500/10',
+            border: adLimit.remaining > 0 ? 'border-sky-500/20' : 'border-amber-500/20'
+          }] : [])
         ].map((stat, i) => (
           <div
             key={i}
@@ -424,7 +433,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.platform}
                     onChange={(e) => setForm({ ...form, platform: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     {PLATFORM_OPTIONS.map((p) => (
                       <option key={p} value={p}>{p}</option>
@@ -439,7 +448,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.brand}
                     onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     {BRAND_OPTIONS.map((b) => (
                       <option key={b} value={b}>{b}</option>
@@ -454,7 +463,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.variant}
                     onChange={(e) => setForm({ ...form, variant: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     {VARIANT_OPTIONS.map((v) => (
                       <option key={v} value={v}>{v}</option>
@@ -473,7 +482,7 @@ export default function VendorUsedConsoleAds() {
                     placeholder="e.g. CFI-2000, CUH-7200"
                     value={form.modelNumber}
                     onChange={(e) => setForm({ ...form, modelNumber: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   />
                 </div>
 
@@ -484,7 +493,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.storage}
                     onChange={(e) => setForm({ ...form, storage: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     {STORAGE_OPTIONS.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -501,7 +510,7 @@ export default function VendorUsedConsoleAds() {
                     placeholder="e.g. Glacier White, Midnight Black"
                     value={form.color}
                     onChange={(e) => setForm({ ...form, color: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   />
                 </div>
 
@@ -512,7 +521,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.edition}
                     onChange={(e) => setForm({ ...form, edition: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     {EDITION_OPTIONS.map((ed) => (
                       <option key={ed} value={ed}>{ed}</option>
@@ -537,7 +546,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.placement}
                     onChange={(e) => setForm({ ...form, placement: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     {PLACEMENT_OPTIONS.map((p) => (
                       <option key={p} value={p}>{p}</option>
@@ -552,7 +561,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.condition}
                     onChange={(e) => setForm({ ...form, condition: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 font-semibold text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 font-semibold text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     {CONDITION_OPTIONS.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -571,7 +580,7 @@ export default function VendorUsedConsoleAds() {
                     placeholder="e.g. 145000"
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white font-mono font-bold text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white font-mono font-bold text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   />
                 </div>
               </div>
@@ -585,7 +594,7 @@ export default function VendorUsedConsoleAds() {
                   placeholder="e.g. 1x DualSense Controller, HDMI 2.1 Cable, Power Cord, Original Packaging Box"
                   value={form.accessoriesIncluded}
                   onChange={(e) => setForm({ ...form, accessoriesIncluded: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                 />
               </div>
 
@@ -598,7 +607,7 @@ export default function VendorUsedConsoleAds() {
                   placeholder="Describe cosmetic condition, warranty seal status, controller condition, or included bonus items..."
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none leading-relaxed"
                 />
               </div>
             </div>
@@ -633,7 +642,7 @@ export default function VendorUsedConsoleAds() {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadingPhotos}
-                      className="w-24 h-24 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 flex flex-col items-center justify-center text-slate-400 hover:text-[#60a5fa] transition text-xs font-medium gap-1"
+                      className="w-24 h-24 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-[#60a5fa] flex flex-col items-center justify-center text-slate-400 hover:text-[#60a5fa] transition text-xs font-medium gap-1"
                     >
                       {uploadingPhotos ? (
                         <RefreshCw className="w-5 h-5 animate-spin" />
@@ -656,7 +665,7 @@ export default function VendorUsedConsoleAds() {
                 </div>
               </div>
 
-              <div>
+              {/* <div>
                 <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
                   <Film className="w-3.5 h-3.5 text-red-500" />
                   YouTube Video Demonstration (Optional)
@@ -666,9 +675,9 @@ export default function VendorUsedConsoleAds() {
                   placeholder="https://www.youtube.com/watch?v=..."
                   value={form.embedMedia}
                   onChange={(e) => setForm({ ...form, embedMedia: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                 />
-              </div>
+              </div> */}
             </div>
 
             {/* SELLER LOCATION & WHATSAPP CONTACT */}
@@ -688,7 +697,7 @@ export default function VendorUsedConsoleAds() {
                     placeholder="Karachi, Lahore, Islamabad, etc."
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   />
                 </div>
 
@@ -701,7 +710,7 @@ export default function VendorUsedConsoleAds() {
                     placeholder="+92 300 1234567"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   />
                 </div>
 
@@ -712,7 +721,7 @@ export default function VendorUsedConsoleAds() {
                   <select
                     value={form.preferredContact}
                     onChange={(e) => setForm({ ...form, preferredContact: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#60a5fa] outline-none"
                   >
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="Phone">Phone Call</option>
@@ -740,7 +749,7 @@ export default function VendorUsedConsoleAds() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 text-sm font-bold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-500/25 transition disabled:opacity-50 flex items-center gap-2"
+                  className="px-6 py-2.5 text-sm font-bold rounded-xl bg-blue-500 hover:bg-blue-600 text-white shadow-md shadow-[#60a5fa]/25 transition disabled:opacity-50 flex items-center gap-2"
                 >
                   {submitting ? (
                     <>
@@ -777,7 +786,7 @@ export default function VendorUsedConsoleAds() {
                   onClick={() => setStatusFilter(tab.id)}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition ${
                     statusFilter === tab.id
-                      ? 'bg-purple-600 text-white shadow-sm shadow-purple-500/20'
+                      ? 'bg-blue-500 text-white shadow-sm shadow-[#60a5fa]/20'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
@@ -792,7 +801,7 @@ export default function VendorUsedConsoleAds() {
                 placeholder="Search console, model, specs..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-purple-500 w-48 sm:w-60"
+                className="px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-[#60a5fa] w-48 sm:w-60"
               />
               <button
                 type="submit"
@@ -828,7 +837,7 @@ export default function VendorUsedConsoleAds() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('create')}
-                        className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-purple-600 text-white hover:bg-purple-700 transition"
+                        className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-blue-500 text-white hover:bg-blue-600 transition"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         Post Your First Console Ad
@@ -857,7 +866,7 @@ export default function VendorUsedConsoleAds() {
                                 {ad.productName || 'Used Console'}
                               </p>
                               <div className="flex items-center gap-1.5 mt-1">
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-100 dark:bg-purple-900/40 text-[#60a5fa] dark:text-[#60a5fa]">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 dark:bg-blue-900/40 text-[#60a5fa] dark:text-[#60a5fa]">
                                   {ad.platform}
                                 </span>
                                 <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -925,16 +934,20 @@ export default function VendorUsedConsoleAds() {
                         {/* ACTIONS */}
                         <td className="p-4 text-right">
                           <div className="inline-flex items-center gap-1">
-                            {/* EXTEND 30 DAYS BUTTON */}
+                            {/* REACTIVATE / EXTEND 30 DAYS BUTTON */}
                             <button
                               type="button"
                               onClick={() => handleAction(ad.id, 'extend')}
                               disabled={isBusy}
-                              title="Extend ad duration by 30 days"
-                              className="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-50 dark:bg-purple-950/40 text-[#60a5fa] dark:text-[#60a5fa] hover:bg-purple-100 dark:hover:bg-purple-900/60 transition flex items-center gap-1 border border-purple-200 dark:border-purple-800/60"
+                              title={ad.adStatus === 'Active' && !ad.isExpired ? 'Extend ad duration by 30 days' : 'Reactivate ad for 30 days'}
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition flex items-center gap-1 border ${
+                                ad.adStatus === 'Active' && !ad.isExpired
+                                  ? 'bg-blue-50 dark:bg-blue-950/40 text-[#60a5fa] hover:bg-blue-100 dark:hover:bg-blue-900/60 border-blue-200 dark:border-blue-700/60'
+                                  : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border-emerald-200 dark:border-emerald-800/60'
+                              }`}
                             >
                               <RefreshCw className={`w-3 h-3 ${isBusy ? 'animate-spin' : ''}`} />
-                              +30 Days
+                              {ad.adStatus === 'Active' && !ad.isExpired ? '+30 Days' : 'Reactivate'}
                             </button>
 
                             {/* TOGGLE PAUSE/ACTIVE */}
@@ -999,7 +1012,7 @@ export default function VendorUsedConsoleAds() {
           <div className="p-6 space-y-6">
             <div className="flex items-start justify-between">
               <div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-[#60a5fa] dark:text-[#60a5fa] border border-purple-500/30">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#60a5fa]/15 text-[#60a5fa] dark:text-[#60a5fa] border border-[#60a5fa]/30">
                   #AD-{selectedAd.id.slice(0, 8).toUpperCase()}
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-2">
@@ -1070,7 +1083,7 @@ export default function VendorUsedConsoleAds() {
 
             {/* ACCESSORIES */}
             {selectedAd.accessoriesIncluded && (
-              <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40 text-xs">
+              <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-700/40 text-xs">
                 <span className="font-bold text-[#60a5fa] dark:text-[#60a5fa] block mb-0.5">
                   Accessories Included:
                 </span>
@@ -1163,7 +1176,7 @@ export default function VendorUsedConsoleAds() {
                 <button
                   type="button"
                   onClick={() => handleAction(selectedAd.id, 'extend')}
-                  className="px-4 py-2 text-xs font-bold rounded-xl bg-purple-600 text-white hover:bg-purple-700 transition flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 text-xs font-bold rounded-xl bg-blue-500 text-white hover:bg-blue-600 transition flex items-center gap-1.5 shadow-sm"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Extend +30 Days

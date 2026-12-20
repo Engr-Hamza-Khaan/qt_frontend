@@ -643,7 +643,7 @@ function ServiceTickets() {
                           {/* Photos */}
                           <td className="p-4 align-top text-center">
                             {hasPhotos ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] text-xs font-semibold">
+                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#60a5fa]/10 text-[#60a5fa] dark:text-[#60a5fa] text-xs font-semibold">
                                 <Camera className="w-3.5 h-3.5" />
                                 {rep.mediaUrls.length}
                               </span>
@@ -809,7 +809,7 @@ function ServiceTickets() {
                                 </span>
                               )}
                               {sell.storage && (
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-purple-50 dark:bg-purple-950/40 text-[#60a5fa] dark:text-[#60a5fa]">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-blue-50 dark:bg-blue-950/40 text-[#60a5fa] dark:text-[#60a5fa]">
                                   {sell.storage}
                                 </span>
                               )}
@@ -874,7 +874,7 @@ function ServiceTickets() {
                           {/* Photos */}
                           <td className="p-4 align-top text-center">
                             {hasPhotos ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-500/10 text-[#60a5fa] dark:text-[#60a5fa] text-xs font-semibold">
+                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#60a5fa]/10 text-[#60a5fa] dark:text-[#60a5fa] text-xs font-semibold">
                                 <Camera className="w-3.5 h-3.5" />
                                 {sell.mediaUrls.length}
                               </span>
@@ -904,7 +904,7 @@ function ServiceTickets() {
                                 onClick={() => handleOpenTicket(sell)}
                                 className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-sm transition"
                               >
-                                Review Ad
+                                Review
                               </button>
                               {sell.listingType === 'Used Console Ad' && (
                                 <button
@@ -1311,7 +1311,7 @@ function ServiceTickets() {
 
                 {/* 30-Day Ad Lifecycle Management Panel (For Sells / Ads) */}
                 {activeTab !== 'repairs' && (
-                  <div className="md:col-span-2 p-4 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-transparent rounded-2xl border border-blue-500/20 space-y-3">
+                  <div className="md:col-span-2 p-4 bg-gradient-to-r from-blue-500/10 via-[#60a5fa]/10 to-transparent rounded-2xl border border-blue-500/20 space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/50 dark:border-slate-800 pb-2">
                       <div className="flex items-center gap-2">
                         <Clock className="w-4 h-4 text-blue-500" />

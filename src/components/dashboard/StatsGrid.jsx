@@ -24,8 +24,8 @@ function StatsGrid({ cards = {} }) {
       value: formatNumber(cards.totalOrders),
       sub: cards.pendingOrders ? `${cards.pendingOrders} pending` : null,
       icon: ShoppingCart,
-      color: 'from-purple-500 to-pink-600',
-      bgColor: 'bg-purple-50 dark:bg-purple-900/20',
+      color: 'from-[#60a5fa] to-pink-600',
+      bgColor: 'bg-blue-50 dark:bg-blue-900/20',
       textColor: 'text-[#60a5fa] dark:text-[#60a5fa]',
     },
     {
